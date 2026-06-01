@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 
 const EXAMPLE_QUESTIONS = [
   'Who should I schedule on Wednesday?',
@@ -10,53 +10,108 @@ const EXAMPLE_QUESTIONS = [
 export default function AskSection() {
   const [question, setQuestion] = useState('')
   const [answer, setAnswer] = useState('')
+  const [isError, setIsError] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const textareaRef = useRef(null)
 
   async function handleAsk() {
     if (!question.trim()) return
     setLoading(true)
     setAnswer('')
+    setIsError(false)
 
     try {
-      const res = await fetch('/ask', {
+      const res = await fetch('http://127.0.0.1:5000/ask', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question }),
       })
+
       const data = await res.json()
+
+      if (!res.ok) {
+        setIsError(true)
+        setAnswer(data.error || 'Server error.')
+        return
+      }
+
       setAnswer(data.answer)
     } catch {
-      setAnswer('Error connecting to server.')
+      setIsError(true)
+      setAnswer('Error connecting to Flask server.')
     } finally {
       setLoading(false)
     }
   }
 
+  function handleKeyDown(e) {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault()
+      handleAsk()
+    }
+  }
+
+  function handleCopy() {
+    navigator.clipboard.writeText(answer)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
   return (
-    <section className="card">
-      <h2>Ask SalesInsight AI</h2>
+    <section className="card ask-card">
+      <div className="ask-header">
+        <div>
+          <span className="ask-eyebrow">AI Assistant</span>
+          <h2>Ask SalesInsight AI</h2>
+        </div>
+        <span className="ask-hint">Ctrl + Enter to send</span>
+      </div>
 
       <div className="examples">
         {EXAMPLE_QUESTIONS.map((q) => (
-          <button key={q} onClick={() => setQuestion(q)}>
+          <button key={q} onClick={() => { setQuestion(q); textareaRef.current?.focus() }}>
             {q}
           </button>
         ))}
       </div>
 
-      <textarea
-        value={question}
-        onChange={(e) => setQuestion(e.target.value)}
-        placeholder="Ask a question about your business data..."
-      />
-      <button onClick={handleAsk} disabled={loading}>
-        {loading ? 'Analyzing...' : 'Ask'}
+      <div className="textarea-wrapper">
+        <textarea
+          ref={textareaRef}
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="Ask a question about your business data..."
+        />
+        <span className="char-count">{question.length > 0 ? `${question.length} chars` : ''}</span>
+      </div>
+
+      <button
+        className="primary-btn ask-btn"
+        onClick={handleAsk}
+        disabled={loading || !question.trim()}
+      >
+        {loading ? <span className="loading-dots"><span /><span /><span /></span> : '✦ Ask AI'}
       </button>
 
       {answer && (
-        <div id="answerBox">
-          <h3>AI Response</h3>
-          <p>{answer}</p>
+        <div className={`answer-box ${isError ? 'answer-error' : ''}`}>
+          <div className="answer-header">
+            <div className={`ai-avatar ${isError ? 'ai-avatar-error' : ''}`}>
+              {isError ? '!' : 'AI'}
+            </div>
+            <div style={{ flex: 1 }}>
+              <h3>{isError ? 'Error' : 'SalesInsight AI'}</h3>
+              <p>{isError ? 'Something went wrong' : 'Based on your uploaded data'}</p>
+            </div>
+            {!isError && (
+              <button className="copy-btn" onClick={handleCopy}>
+                {copied ? '✓ Copied' : 'Copy'}
+              </button>
+            )}
+          </div>
+          <p className="answer-text">{answer}</p>
         </div>
       )}
     </section>

@@ -1,0 +1,206 @@
+from tools.csv_to_documents import GENERATORS
+from flask import Flask, request, jsonify
+from flask_cors import CORS
+from dotenv import load_dotenv
+from pathlib import Path
+from io import StringIO, BytesIO
+import boto3
+import pandas as pd
+import os
+import sys
+from services.bedrock_kb_service import query_knowledge_base
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
+
+app = Flask(__name__)
+CORS(app)
+
+
+@app.route("/ask", methods=["POST"])
+def ask():
+    try:
+        data = request.get_json()
+        question = data.get("question", "")
+
+        if not question.strip():
+            return jsonify({"error": "Question is required"}), 400
+
+        answer = query_knowledge_base(question)
+
+        return jsonify({
+            "answer": answer
+        })
+
+    except Exception as e:
+        return jsonify({
+            "error": str(e)
+        }), 500
+
+
+AWS_REGION = os.getenv("AWS_REGION", "us-east-1")
+S3_BUCKET_NAME = os.getenv("S3_BUCKET_NAME", "user2-mid-project-bucket")
+
+print("AWS_REGION:", AWS_REGION)
+print("S3_BUCKET_NAME:", S3_BUCKET_NAME)
+
+s3_client = boto3.client("s3", region_name=AWS_REGION)
+
+
+@app.route("/")
+def health_check():
+    return jsonify({"message": "SalesInsight AI backend is running"})
+
+
+@app.route("/upload", methods=["POST"])
+def upload_files():
+    try:
+        required_files = [
+            "branches",
+            "employees",
+            "products",
+            "branch_inventory",
+            "shifts",
+            "shift_requests",
+            "sales",
+            "daily_branch_cash",
+        ]
+
+        uploaded_files = []
+        missing_files = []
+
+        for file_key in required_files:
+            file = request.files.get(file_key)
+
+            if file and file.filename:
+                raw_bytes = file.read()
+
+                s3_client.upload_fileobj(
+                    BytesIO(raw_bytes),
+                    S3_BUCKET_NAME,
+                    f"raw/{file_key}.csv",
+                    ExtraArgs={"ContentType": "text/csv"},
+                )
+
+                generator = GENERATORS.get(file_key)
+                if generator:
+                    df = pd.read_csv(StringIO(raw_bytes.decode("utf-8-sig")))
+                    doc_text = generator(df)
+                    s3_client.put_object(
+                        Bucket=S3_BUCKET_NAME,
+                        Key=f"documents/{file_key}.txt",
+                        Body=doc_text.encode("utf-8"),
+                        ContentType="text/plain",
+                    )
+
+                uploaded_files.append(file_key)
+            else:
+                missing_files.append(file_key)
+
+        return jsonify({
+            "message": f"Uploaded {len(uploaded_files)} file(s) — raw CSV + text document synced to S3.",
+            "uploaded": uploaded_files,
+            "missing": missing_files,
+        })
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/employees/add", methods=["POST"])
+def add_employee():
+    try:
+        data = request.get_json()
+
+        required_fields = [
+            "full_name",
+            "gender",
+            "age",
+            "role",
+            "branch_id",
+            "branch_city",
+            "tenure_months",
+            "performance_score",
+            "status",
+        ]
+
+        missing = [field for field in required_fields if field not in data]
+
+        if missing:
+            return jsonify({
+                "error": "Missing required fields",
+                "missing_fields": missing,
+            }), 400
+
+        s3_key = "raw/employees.csv"
+
+        obj = s3_client.get_object(
+            Bucket=S3_BUCKET_NAME,
+            Key=s3_key
+        )
+
+        csv_content = obj["Body"].read().decode("utf-8-sig")
+        df = pd.read_csv(StringIO(csv_content))
+
+        next_employee_id = int(df["employee_id"].max()) + 1
+
+        new_employee = {
+            "employee_id": next_employee_id,
+            "full_name": data["full_name"],
+            "gender": data["gender"],
+            "age": int(data["age"]),
+            "role": data["role"],
+            "branch_id": int(data["branch_id"]),
+            "branch_city": data["branch_city"],
+            "tenure_months": int(data["tenure_months"]),
+            "performance_score": float(data["performance_score"]),
+            "status": data["status"],
+        }
+
+        df = pd.concat([df, pd.DataFrame([new_employee])], ignore_index=True)
+
+        csv_buffer = StringIO()
+        df.to_csv(csv_buffer, index=False)
+
+        s3_client.put_object(
+            Bucket=S3_BUCKET_NAME,
+            Key=s3_key,
+            Body=csv_buffer.getvalue(),
+            ContentType="text/csv",
+        )
+
+        return jsonify({
+            "message": "Employee added successfully",
+            "employee": new_employee,
+            "s3_file": s3_key,
+        })
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/employees", methods=["GET"])
+def get_employees():
+    try:
+        s3_key = "raw/employees.csv"
+
+        obj = s3_client.get_object(
+            Bucket=S3_BUCKET_NAME,
+            Key=s3_key
+        )
+
+        csv_content = obj["Body"].read().decode("utf-8-sig")
+        df = pd.read_csv(StringIO(csv_content))
+
+        return jsonify({
+            "employees": df.to_dict(orient="records")
+        })
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)

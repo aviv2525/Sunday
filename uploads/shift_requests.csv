@@ -1,5 +1,0 @@
-employee_id,employee_name,submitted_date,requested_day,request_type,reason,status
-2,Sarah Levy,2026-05-25,2026-05-29,day_off,medical appointment,pending
-5,Oren Shapiro,2026-05-24,2026-05-28,swap_shift,personal reason,approved
-3,Tom Mizrahi,2026-05-23,2026-05-27,early_leave,family event,pending
-6,Noa Katz,2026-05-22,2026-05-30,day_off,vacation,approved
