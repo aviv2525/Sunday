@@ -20,7 +20,6 @@ AWS_REGION = os.getenv("AWS_REGION", "us-east-1")
 KNOWLEDGE_BASE_ID = os.getenv("KNOWLEDGE_BASE_ID")
 BEDROCK_MODEL_ARN = os.getenv("BEDROCK_MODEL_ARN")
 
-
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 print("BASE_DIR =", BASE_DIR)

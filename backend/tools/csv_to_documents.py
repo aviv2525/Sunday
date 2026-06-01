@@ -1,336 +1,351 @@
 import pandas as pd
 from pathlib import Path
+from tools.business_analysis_tools import (
+    get_promotion_candidates,
+    get_transfer_recommendations,
+    recommend_schedule_for_branch,
+)
 
 
 def _fmt(val):
     try:
-        return f"{float(val):,.0f}"
+        return f"{float(val):,.2f}".rstrip("0").rstrip(".")
     except (ValueError, TypeError):
         return str(val)
 
 
-def _pct(part, total):
-    try:
-        return f"{(float(part) / float(total) * 100):.1f}%"
-    except (ValueError, TypeError, ZeroDivisionError):
-        return "N/A"
-
-
-# ---------------------------------------------------------------------------
-# BRANCHES
-# ---------------------------------------------------------------------------
-
 def generate_branches_document(df: pd.DataFrame) -> str:
     lines = ["BRANCH PERFORMANCE SUMMARY", "=" * 50, ""]
-
-    has_revenue = "monthly_revenue_ils" in df.columns
-
-    if has_revenue:
-        avg_revenue = df["monthly_revenue_ils"].mean()
-        top_branch = df.loc[df["monthly_revenue_ils"].idxmax()]
-        lines.append(f"Overall average monthly revenue across all branches: {_fmt(avg_revenue)} ILS.")
-        lines.append(f"The highest-performing branch is {top_branch.get('city', 'N/A')} with {_fmt(top_branch['monthly_revenue_ils'])} ILS/month.")
-        lines.append("")
-
     for _, row in df.iterrows():
-        city = row.get("city", row.get("branch_city", "N/A"))
-        region = row.get("region", "N/A")
-        sqm = row.get("square_meters", None)
-        revenue = row.get("monthly_revenue_ils", None)
-        rent = row.get("monthly_rent_ils", None)
-        emp = row.get("employee_count", "N/A")
-
-        lines.append(f"Branch: {city} ({region} region)")
-
-        if sqm and revenue:
-            rev_per_sqm = float(revenue) / float(sqm)
-            lines.append(f"  Store size is {_fmt(sqm)} sqm, generating {_fmt(rev_per_sqm)} ILS per sqm monthly.")
-        elif sqm:
-            lines.append(f"  Store size: {_fmt(sqm)} sqm.")
-
-        if revenue:
-            lines.append(f"  Monthly revenue: {_fmt(revenue)} ILS.")
-            if has_revenue:
-                lines.append(f"  This is {'above' if float(revenue) >= avg_revenue else 'below'} the chain average ({_fmt(avg_revenue)} ILS).")
-
-        if rent and revenue:
-            rent_ratio = float(rent) / float(revenue) * 100
-            lines.append(f"  Monthly rent: {_fmt(rent)} ILS ({rent_ratio:.1f}% of revenue).")
-
-        lines.append(f"  Employees: {emp}.")
-        lines.append("")
-
+        lines += [
+            f"Branch: {row.get('city', row.get('branch_city', 'N/A'))}",
+            f"Region: {row.get('region', 'N/A')}",
+            f"Store Size: {row.get('square_meters', 'N/A')} sqm",
+            f"Monthly Revenue: {_fmt(row.get('monthly_revenue_ils', 'N/A'))} ILS",
+            f"Monthly Rent: {_fmt(row.get('monthly_rent_ils', 'N/A'))} ILS",
+            f"Employees: {row.get('employee_count', 'N/A')}",
+            "",
+        ]
     return "\n".join(lines)
 
-
-# ---------------------------------------------------------------------------
-# EMPLOYEES
-# ---------------------------------------------------------------------------
 
 def generate_employees_document(df: pd.DataFrame) -> str:
     lines = ["EMPLOYEE PERFORMANCE SUMMARY", "=" * 50, ""]
-
-    has_score = "performance_score" in df.columns
-
-    if has_score:
-        avg_score = df["performance_score"].mean()
-        lines.append(f"Team average performance score: {avg_score:.2f}.")
-        top = df.loc[df["performance_score"].idxmax()]
-        lines.append(f"Top performer: {top.get('full_name', top.get('name', 'N/A'))} with a score of {top['performance_score']}.")
-        lines.append("")
-
-    ordered = df.sort_values("performance_score", ascending=False) if has_score else df
-
+    ordered = df.sort_values(
+        "performance_score", ascending=False) if "performance_score" in df.columns else df
     for _, row in ordered.iterrows():
-        name = row.get("full_name", row.get("name", "N/A"))
-        role = row.get("role", "N/A")
-        branch = row.get("branch_city", "N/A")
-        score = row.get("performance_score", None)
-        tenure = row.get("tenure_months", None)
-        status = row.get("status", "N/A")
-
-        lines.append(f"Employee: {name}")
-        lines.append(f"  Role: {role} at the {branch} branch.")
-
-        if score is not None and has_score:
-            tier = "top performer" if float(score) >= avg_score * 1.1 else ("below average" if float(score) < avg_score * 0.9 else "average performer")
-            lines.append(f"  Performance score: {score} — {tier} relative to team average ({avg_score:.2f}).")
-
-        if tenure is not None:
-            years = int(tenure) // 12
-            months = int(tenure) % 12
-            tenure_str = f"{years}y {months}m" if years > 0 else f"{months} months"
-            lines.append(f"  Tenure: {tenure_str} with the company.")
-
-        lines.append(f"  Status: {status}.")
-        lines.append("")
-
+        lines += [
+            f"Employee: {row.get('full_name', row.get('name', 'N/A'))}",
+            f"Role: {row.get('role', 'N/A')}",
+            f"Branch: {row.get('branch_city', 'N/A')}",
+            f"Performance Score: {row.get('performance_score', 'N/A')}",
+            f"Tenure: {row.get('tenure_months', 'N/A')} months",
+            f"Status: {row.get('status', 'N/A')}",
+            "",
+        ]
     return "\n".join(lines)
 
-
-# ---------------------------------------------------------------------------
-# PRODUCTS
-# ---------------------------------------------------------------------------
 
 def generate_products_document(df: pd.DataFrame) -> str:
     lines = ["PRODUCT CATALOG SUMMARY", "=" * 50, ""]
-
-    has_cost = "cost_price" in df.columns
-    has_sell = "sell_price" in df.columns
-
-    if has_cost and has_sell:
-        df["_margin"] = df["sell_price"] - df["cost_price"]
-        best = df.loc[df["_margin"].idxmax()]
-        lines.append(f"Highest-margin product: {best.get('product_name', best.get('name', 'N/A'))} with {_fmt(best['_margin'])} ILS margin.")
-        lines.append("")
-
     for _, row in df.iterrows():
-        name = row.get("product_name", row.get("name", "N/A"))
-        category = row.get("category", "N/A")
-        cost = row.get("cost_price", None)
-        sell = row.get("sell_price", None)
-
-        lines.append(f"Product: {name} (category: {category})")
-
-        if cost is not None and sell is not None:
-            margin = float(sell) - float(cost)
-            margin_pct = _pct(margin, sell)
-            lines.append(f"  Sells for {_fmt(sell)} ILS, costs {_fmt(cost)} ILS.")
-            lines.append(f"  Gross margin: {_fmt(margin)} ILS ({margin_pct} of sell price).")
-        elif sell is not None:
-            lines.append(f"  Sell price: {_fmt(sell)} ILS.")
-
-        lines.append("")
-
+        lines += [
+            f"Product: {row.get('product_name', row.get('name', 'N/A'))}",
+            f"Category: {row.get('category', 'N/A')}",
+            f"Cost Price: {_fmt(row.get('cost_price', 'N/A'))} ILS",
+            f"Sell Price: {_fmt(row.get('sell_price', 'N/A'))} ILS",
+            "",
+        ]
     return "\n".join(lines)
 
-
-# ---------------------------------------------------------------------------
-# INVENTORY
-# ---------------------------------------------------------------------------
 
 def generate_branch_inventory_document(df: pd.DataFrame) -> str:
     lines = ["INVENTORY SUMMARY", "=" * 50, ""]
-
-    has_stock = "stock_units" in df.columns
-    has_reorder = "reorder_point" in df.columns
-
-    if has_stock and has_reorder:
+    if "stock_units" in df.columns and "reorder_point" in df.columns:
         low = df[df["stock_units"] <= df["reorder_point"]]
-        ok = df[df["stock_units"] > df["reorder_point"]]
-        lines.append(f"Total SKUs tracked: {len(df)}. Items needing reorder: {len(low)}. Adequately stocked: {len(ok)}.")
-        lines.append("")
-
-        if len(low) > 0:
-            lines.append("Items requiring immediate replenishment:")
-            for _, row in low.iterrows():
-                branch = row.get("branch_id", "N/A")
-                product = row.get("product_id", "N/A")
-                stock = row.get("stock_units", "N/A")
-                reorder = row.get("reorder_point", "N/A")
-                deficit = int(reorder) - int(stock) if str(stock).isdigit() and str(reorder).isdigit() else "N/A"
-                lines.append(f"  Branch {branch} / Product {product}: {stock} units in stock (reorder point: {reorder}, deficit: {deficit} units).")
-            lines.append("")
-
-        if len(ok) > 0:
-            lines.append("Items with adequate stock levels:")
-            for _, row in ok.iterrows():
-                lines.append(f"  Branch {row.get('branch_id','N/A')} / Product {row.get('product_id','N/A')}: {row.get('stock_units','N/A')} units.")
-            lines.append("")
     else:
-        for _, row in df.iterrows():
-            lines.append(str(row.to_dict()))
-            lines.append("")
-
+        low = df
+    lines.append(f"Low-Stock Items: {len(low)}")
+    lines.append("")
+    for _, row in low.iterrows():
+        lines += [
+            f"Branch ID: {row.get('branch_id', 'N/A')}",
+            f"Product ID: {row.get('product_id', 'N/A')}",
+            f"Current Stock: {row.get('stock_units', 'N/A')}",
+            f"Reorder Point: {row.get('reorder_point', 'N/A')}",
+            "Status: Requires replenishment",
+            "",
+        ]
     return "\n".join(lines)
 
-
-# ---------------------------------------------------------------------------
-# SHIFTS
-# ---------------------------------------------------------------------------
 
 def generate_shifts_document(df: pd.DataFrame) -> str:
     lines = ["SHIFT SUMMARY", "=" * 50, ""]
-
-    if "employee_id" not in df.columns:
-        return "\n".join(lines)
-
-    total_shifts = len(df)
-    lines.append(f"Total shifts recorded: {total_shifts}.")
-
-    if "branch_id" in df.columns:
-        branch_counts = df.groupby("branch_id").size().sort_values(ascending=False)
-        lines.append("Shifts per branch:")
-        for branch_id, count in branch_counts.items():
-            lines.append(f"  Branch {branch_id}: {count} shifts ({_pct(count, total_shifts)} of total).")
-    lines.append("")
-
-    counts = (
-        df.groupby("employee_id")
-        .size()
-        .reset_index(name="shift_count")
-        .sort_values("shift_count", ascending=False)
-    )
-    avg_shifts = counts["shift_count"].mean()
-    lines.append(f"Average shifts per employee: {avg_shifts:.1f}.")
-    lines.append("")
-
-    lines.append("Shift count by employee:")
-    for _, row in counts.iterrows():
-        workload = "high workload" if row["shift_count"] > avg_shifts * 1.2 else ("low workload" if row["shift_count"] < avg_shifts * 0.8 else "normal workload")
-        lines.append(f"  Employee {row['employee_id']}: {row['shift_count']} shifts — {workload}.")
-    lines.append("")
-
+    if "employee_id" in df.columns:
+        counts = (
+            df.groupby("employee_id")
+            .size()
+            .reset_index(name="shift_count")
+            .sort_values("shift_count", ascending=False)
+        )
+        for _, row in counts.iterrows():
+            lines += [
+                f"Employee ID: {row['employee_id']}",
+                f"Worked Shifts: {row['shift_count']}",
+                "",
+            ]
     return "\n".join(lines)
 
-
-# ---------------------------------------------------------------------------
-# SHIFT REQUESTS
-# ---------------------------------------------------------------------------
 
 def generate_shift_requests_document(df: pd.DataFrame) -> str:
     lines = ["SHIFT REQUEST SUMMARY", "=" * 50, ""]
-
-    lines.append(f"Total shift requests submitted: {len(df)}.")
-
+    lines.append(f"Total Requests: {len(df)}")
     if "status" in df.columns:
-        status_counts = df["status"].value_counts()
-        lines.append("Breakdown by status:")
-        for status, count in status_counts.items():
-            lines.append(f"  {status}: {count} requests ({_pct(count, len(df))}).")
+        for status, group in df.groupby("status"):
+            lines.append(f"  {status}: {len(group)}")
     lines.append("")
-
     for _, row in df.iterrows():
-        emp = row.get("employee_id", "N/A")
-        date = row.get("requested_date", row.get("date", "N/A"))
-        status = row.get("status", "N/A")
-        reason = row.get("reason", row.get("notes", None))
-
-        lines.append(f"  Employee {emp} requested shift on {date} — status: {status}." + (f" Reason: {reason}." if reason else ""))
-
-    lines.append("")
+        lines += [
+            f"Employee ID: {row.get('employee_id', 'N/A')}",
+            f"Date: {row.get('requested_date', row.get('date', 'N/A'))}",
+            f"Status: {row.get('status', 'N/A')}",
+            "",
+        ]
     return "\n".join(lines)
 
 
-# ---------------------------------------------------------------------------
-# SALES
-# ---------------------------------------------------------------------------
-
 def generate_sales_document(df: pd.DataFrame) -> str:
     lines = ["SALES SUMMARY", "=" * 50, ""]
-
     if "branch_id" not in df.columns:
         return "\n".join(lines)
-
     agg = {}
     for col in ("revenue", "profit", "quantity"):
         if col in df.columns:
             agg[col] = (col, "sum")
-
     if not agg:
         return "\n".join(lines)
-
     summary = df.groupby("branch_id").agg(**agg).reset_index()
-
-    if "revenue" in summary.columns:
-        total_revenue = summary["revenue"].sum()
-        best = summary.loc[summary["revenue"].idxmax()]
-        lines.append(f"Total chain revenue: {_fmt(total_revenue)} ILS.")
-        lines.append(f"Best-performing branch by revenue: Branch {best['branch_id']} with {_fmt(best['revenue'])} ILS ({_pct(best['revenue'], total_revenue)} of chain total).")
-        lines.append("")
-
     for _, row in summary.iterrows():
-        lines.append(f"Branch {row['branch_id']}:")
+        lines.append(f"Branch ID: {row['branch_id']}")
         if "revenue" in row:
-            lines.append(f"  Revenue: {_fmt(row['revenue'])} ILS ({_pct(row['revenue'], total_revenue)} of total).")
-        if "profit" in row and "revenue" in row:
-            margin = _pct(row["profit"], row["revenue"])
-            lines.append(f"  Profit: {_fmt(row['profit'])} ILS (profit margin: {margin}).")
+            lines.append(f"Total Revenue: {_fmt(row['revenue'])} ILS")
+        if "profit" in row:
+            lines.append(f"Total Profit: {_fmt(row['profit'])} ILS")
         if "quantity" in row:
-            lines.append(f"  Units sold: {int(row['quantity'])}.")
+            lines.append(f"Total Units Sold: {int(row['quantity'])}")
         lines.append("")
-
     return "\n".join(lines)
 
-
-# ---------------------------------------------------------------------------
-# CASH
-# ---------------------------------------------------------------------------
 
 def generate_daily_branch_cash_document(df: pd.DataFrame) -> str:
     lines = ["CASH RECONCILIATION SUMMARY", "=" * 50, ""]
-
-    total_days = len(df)
-    lines.append(f"Total daily cash records: {total_days}.")
-
     if "cash_issue" in df.columns:
         issues = df[df["cash_issue"] == True]
-        clean = df[df["cash_issue"] == False]
-        lines.append(f"Days with discrepancies: {len(issues)} ({_pct(len(issues), total_days)}).")
-        lines.append(f"Days reconciled correctly: {len(clean)}.")
+        lines.append(f"Total Cash Issues: {len(issues)}")
         lines.append("")
+        for _, row in issues.iterrows():
+            lines += [
+                f"Branch ID: {row.get('branch_id', 'N/A')}",
+                f"Date: {row.get('date', 'N/A')}",
+                f"Expected Cash: {_fmt(row.get('expected_cash', 'N/A'))} ILS",
+                f"Actual Cash: {_fmt(row.get('actual_cash', 'N/A'))} ILS",
+                f"Difference: {_fmt(row.get('cash_difference', 'N/A'))} ILS",
+                "",
+            ]
+    return "\n".join(lines)
 
-        if len(issues) > 0:
-            lines.append("Discrepancy details:")
-            for _, row in issues.iterrows():
-                branch = row.get("branch_id", "N/A")
-                date = row.get("date", "N/A")
-                expected = row.get("expected_cash", None)
-                actual = row.get("actual_cash", None)
-                diff = row.get("cash_difference", None)
 
-                lines.append(f"  Branch {branch} on {date}:")
-                if expected and actual:
-                    severity = "minor" if abs(float(diff or 0)) < 100 else ("moderate" if abs(float(diff or 0)) < 500 else "severe")
-                    lines.append(f"    Expected {_fmt(expected)} ILS, found {_fmt(actual)} ILS — difference of {_fmt(diff)} ILS ({severity} discrepancy).")
-                lines.append("")
+# ---------------------------------------------------------------------------
+# BUSINESS INSIGHTS: PROMOTION
+# ---------------------------------------------------------------------------
+
+def generate_promotion_document() -> str:
+    candidates = get_promotion_candidates(top_n=5)
+
+    lines = ["PROMOTION RECOMMENDATIONS", "=" * 50, ""]
+
+    if not candidates:
+        lines.append(
+            "No promotion candidates were found based on the current data.")
+        return "\n".join(lines)
+
+    lines.append(
+        "The following employees are recommended as potential candidates for promotion "
+        "to branch manager based on calculated business performance, sales contribution, "
+        "profit contribution, tenure, and shift history."
+    )
+    lines.append("")
+
+    for index, emp in enumerate(candidates, start=1):
+        lines.append(f"{index}. {emp['full_name']}")
+        lines.append(f"   Current branch: {emp['branch_city']}")
+        lines.append(f"   Current role: {emp['role']}")
+        lines.append(f"   Tenure: {emp['tenure_months']} months")
+        lines.append(
+            f"   Total sales generated: {_fmt(emp['total_sales'])} ILS")
+        lines.append(
+            f"   Total profit generated: {_fmt(emp['total_profit'])} ILS")
+        lines.append(f"   Shifts worked: {emp['shifts_worked']}")
+        lines.append(
+            f"   Average sales per shift: {_fmt(emp['sales_per_shift'])} ILS")
+        lines.append(
+            f"   Average profit per shift: {_fmt(emp['profit_per_shift'])} ILS")
+        lines.append(
+            f"   Calculated performance score: {emp['calculated_performance_score']}")
+        lines.append(
+            "   Recommendation: This employee should be considered for promotion "
+            "because their calculated performance indicates strong business impact."
+        )
+        lines.append("")
 
     return "\n".join(lines)
 
 
 # ---------------------------------------------------------------------------
-# REGISTRY
+# BUSINESS INSIGHTS: TRANSFER / BRANCH IMPROVEMENT
 # ---------------------------------------------------------------------------
+
+def generate_transfer_document() -> str:
+    insights = get_transfer_recommendations()
+
+    weakest_branches = insights.get("weakest_branches", [])
+    candidates = insights.get("recommended_transfer_candidates", [])
+
+    lines = ["TRANSFER AND BRANCH IMPROVEMENT RECOMMENDATIONS", "=" * 50, ""]
+
+    lines.append(
+        "This document identifies weaker branches and potential employee transfer "
+        "candidates based on sales, profit, rent efficiency, employee productivity, "
+        "and cash reconciliation indicators."
+    )
+    lines.append("")
+
+    if weakest_branches:
+        lines.append("Branches requiring management attention:")
+        lines.append("")
+
+        for index, branch in enumerate(weakest_branches, start=1):
+            lines.append(f"{index}. {branch['city']} branch")
+            lines.append(f"   Region: {branch['region']}")
+            lines.append(
+                f"   Monthly revenue: {_fmt(branch['monthly_revenue_ils'])} ILS")
+            lines.append(
+                f"   Monthly rent: {_fmt(branch['monthly_rent_ils'])} ILS")
+            lines.append(f"   Active employees: {branch['active_employees']}")
+            lines.append(
+                f"   Revenue per employee: {_fmt(branch['revenue_per_employee'])} ILS")
+            lines.append(
+                f"   Revenue per square meter: {_fmt(branch['revenue_per_sqm'])} ILS")
+            lines.append(f"   Cash issues: {branch['cash_issues']}")
+            lines.append(
+                f"   Branch health score: {branch['branch_health_score']}")
+            lines.append(
+                "   Recommendation: This branch should be reviewed for operational "
+                "improvement, staffing support, inventory adjustments, or possible "
+                "strategic changes."
+            )
+            lines.append("")
+    else:
+        lines.append("No weak branches were identified.")
+        lines.append("")
+
+    if candidates:
+        lines.append("Recommended employee transfer candidates:")
+        lines.append("")
+
+        for index, emp in enumerate(candidates, start=1):
+            lines.append(f"{index}. {emp['full_name']}")
+            lines.append(f"   Current branch: {emp['branch_city']}")
+            lines.append(f"   Current role: {emp['role']}")
+            lines.append(f"   Tenure: {emp['tenure_months']} months")
+            lines.append(f"   Total sales: {_fmt(emp['total_sales'])} ILS")
+            lines.append(f"   Total profit: {_fmt(emp['total_profit'])} ILS")
+            lines.append(
+                f"   Average sales per shift: {_fmt(emp['sales_per_shift'])} ILS")
+            lines.append(
+                f"   Calculated performance score: {emp['calculated_performance_score']}")
+            lines.append(
+                "   Recommendation: This employee may have a positive impact if transferred "
+                "to a weaker branch, especially if the target branch needs stronger sales performance."
+            )
+            lines.append("")
+    else:
+        lines.append("No transfer candidates were identified.")
+
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# BUSINESS INSIGHTS: SCHEDULING / CHEMISTRY
+# ---------------------------------------------------------------------------
+
+def generate_schedule_document() -> str:
+    # כרגע ברירת מחדל לדמו. בהמשך נוכל להפוך את זה דינמי לפי סניף ויום.
+    recommendation = recommend_schedule_for_branch(
+        branch_city="Tel Aviv",
+        target_weekday="Wednesday"
+    )
+
+    lines = ["SCHEDULING AND EMPLOYEE CHEMISTRY RECOMMENDATIONS", "=" * 50, ""]
+
+    lines.append(
+        "This document provides scheduling recommendations based on historical shifts, "
+        "employee availability, sales results, profit results, and cash reconciliation outcomes."
+    )
+    lines.append("")
+
+    lines.append(f"Branch: {recommendation.get('branch', 'N/A')}")
+    lines.append(f"Target weekday: {recommendation.get('weekday', 'N/A')}")
+    lines.append(
+        f"Summary: {recommendation.get('message', 'No summary available.')}")
+    lines.append("")
+
+    recommended_pairs = recommendation.get("recommended_pairs", [])
+    recommended_employees = recommendation.get("recommended_employees", [])
+
+    if recommended_pairs:
+        lines.append("Recommended employee pairs:")
+        lines.append("")
+
+        for index, pair in enumerate(recommended_pairs, start=1):
+            lines.append(
+                f"{index}. {pair['employee_a_name']} + {pair['employee_b_name']}")
+            lines.append(f"   Shifts together: {pair['shifts_together']}")
+            lines.append(
+                f"   Average sales together: {_fmt(pair['avg_sales_together'])} ILS")
+            lines.append(
+                f"   Average profit together: {_fmt(pair['avg_profit_together'])} ILS")
+            lines.append(
+                f"   Cash issues together: {pair['cash_issues_together']}")
+            lines.append(f"   Chemistry score: {pair['chemistry_score']}")
+            lines.append(
+                "   Recommendation: This pair should be considered for scheduling together "
+                "because their historical shifts show strong combined performance."
+            )
+            lines.append("")
+
+    elif recommended_employees:
+        lines.append("Recommended employees:")
+        lines.append("")
+
+        for index, emp in enumerate(recommended_employees, start=1):
+            lines.append(f"{index}. {emp['full_name']}")
+            lines.append(f"   Role: {emp['role']}")
+            lines.append(
+                f"   Calculated performance score: {emp['calculated_performance_score']}")
+            lines.append(
+                f"   Average sales per shift: {_fmt(emp['sales_per_shift'])} ILS")
+            lines.append(
+                "   Recommendation: This employee is recommended based on individual performance "
+                "because there is not enough shared shift history for chemistry analysis."
+            )
+            lines.append("")
+    else:
+        lines.append(
+            "No scheduling recommendation could be generated from the current data.")
+
+    return "\n".join(lines)
+
 
 GENERATORS = {
     "branches":          generate_branches_document,
@@ -345,7 +360,7 @@ GENERATORS = {
 
 
 # ---------------------------------------------------------------------------
-# Standalone: python csv_to_documents.py
+# Standalone usage: python csv_to_documents.py
 # ---------------------------------------------------------------------------
 
 DATA_DIR = Path("data")
@@ -364,6 +379,17 @@ def main():
         out = OUTPUT_DIR / f"{key}.txt"
         out.write_text(text, encoding="utf-8")
         print(f"Created: {out}")
+        business_documents = {
+            "promotion_recommendations.txt": generate_promotion_document(),
+            "transfer_recommendations.txt": generate_transfer_document(),
+            "schedule_recommendations.txt": generate_schedule_document(),
+        }
+
+    for filename, text in business_documents.items():
+        out = OUTPUT_DIR / filename
+        out.write_text(text, encoding="utf-8")
+        print(f"Created: {out}")
+
     print("\nDone.")
 
 

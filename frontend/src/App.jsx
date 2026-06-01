@@ -38,7 +38,7 @@ function SidebarUpload() {
     try {
       const formData = new FormData();
       Object.keys(files).forEach((key) => formData.append(key, files[key]));
-      const res = await fetch("http://127.0.0.1:5000/upload", { method: "POST", body: formData });
+      const res = await fetch("/upload", { method: "POST", body: formData });
       const data = await res.json();
       setResult({ ok: res.ok, message: data.message || JSON.stringify(data) });
     } catch {

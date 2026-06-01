@@ -1,5 +1,5 @@
 from tools.csv_to_documents import GENERATORS
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from dotenv import load_dotenv
 from pathlib import Path
@@ -9,6 +9,9 @@ import pandas as pd
 import os
 import sys
 from services.bedrock_kb_service import query_knowledge_base
+from tools.business_analysis_tools import get_promotion_candidates
+
+REACT_BUILD_DIR = os.path.join(os.path.dirname(__file__), "static", "react")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -40,6 +43,32 @@ def ask():
         }), 500
 
 
+@app.route("/debug/env")
+def debug_env():
+    return jsonify({
+        "AWS_REGION": AWS_REGION,
+        "S3_BUCKET_NAME": S3_BUCKET_NAME
+    })
+
+
+@app.route("/debug/pandas")
+def debug_pandas():
+    try:
+        from tools.business_analysis_tools import get_promotion_candidates
+
+        result = get_promotion_candidates()
+
+        return jsonify({
+            "message": "Pandas tool executed successfully",
+            "promotion_candidates": result
+        })
+
+    except Exception as e:
+        return jsonify({
+            "error": str(e)
+        }), 500
+
+
 AWS_REGION = os.getenv("AWS_REGION", "us-east-1")
 S3_BUCKET_NAME = os.getenv("S3_BUCKET_NAME", "user2-mid-project-bucket")
 
@@ -49,9 +78,47 @@ print("S3_BUCKET_NAME:", S3_BUCKET_NAME)
 s3_client = boto3.client("s3", region_name=AWS_REGION)
 
 
-@app.route("/")
-def health_check():
-    return jsonify({"message": "SalesInsight AI backend is running"})
+@app.route("/", defaults={"path": ""})
+@app.route("/<path:path>")
+def serve_react(path):
+    if path and os.path.exists(os.path.join(REACT_BUILD_DIR, path)):
+        return send_from_directory(REACT_BUILD_DIR, path)
+    return send_from_directory(REACT_BUILD_DIR, "index.html")
+
+
+@app.route("/generate-business-documents", methods=["POST", "GET"])
+def generate_business_documents():
+    try:
+        from tools.csv_to_documents import (
+            generate_promotion_document,
+            generate_transfer_document,
+            generate_schedule_document,
+        )
+
+        business_documents = {
+            "promotion_recommendations.txt": generate_promotion_document(),
+            "transfer_recommendations.txt": generate_transfer_document(),
+            "schedule_recommendations.txt": generate_schedule_document(),
+        }
+
+        uploaded_documents = []
+
+        for filename, text in business_documents.items():
+            s3_client.put_object(
+                Bucket=S3_BUCKET_NAME,
+                Key=f"documents/{filename}",
+                Body=text.encode("utf-8"),
+                ContentType="text/plain",
+            )
+            uploaded_documents.append(f"documents/{filename}")
+
+        return jsonify({
+            "message": "Business insight documents generated and uploaded to S3",
+            "uploaded_documents": uploaded_documents,
+        })
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 
 @app.route("/upload", methods=["POST"])
@@ -88,6 +155,7 @@ def upload_files():
                 if generator:
                     df = pd.read_csv(StringIO(raw_bytes.decode("utf-8-sig")))
                     doc_text = generator(df)
+
                     s3_client.put_object(
                         Bucket=S3_BUCKET_NAME,
                         Key=f"documents/{file_key}.txt",
@@ -99,10 +167,32 @@ def upload_files():
             else:
                 missing_files.append(file_key)
 
+        # Generate advanced business insight documents AFTER all CSVs are uploaded
+        from tools.csv_to_documents import (
+            generate_promotion_document,
+            generate_transfer_document,
+            generate_schedule_document,
+        )
+
+        business_documents = {
+            "promotion_recommendations.txt": generate_promotion_document(),
+            "transfer_recommendations.txt": generate_transfer_document(),
+            "schedule_recommendations.txt": generate_schedule_document(),
+        }
+
+        for filename, text in business_documents.items():
+            s3_client.put_object(
+                Bucket=S3_BUCKET_NAME,
+                Key=f"documents/{filename}",
+                Body=text.encode("utf-8"),
+                ContentType="text/plain",
+            )
+
         return jsonify({
-            "message": f"Uploaded {len(uploaded_files)} file(s) — raw CSV + text document synced to S3.",
+            "message": f"Uploaded {len(uploaded_files)} file(s) — raw CSV + text documents synced to S3.",
             "uploaded": uploaded_files,
             "missing": missing_files,
+            "generated_business_documents": list(business_documents.keys()),
         })
 
     except Exception as e:
@@ -203,4 +293,4 @@ def get_employees():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(host="0.0.0.0", port=5000)

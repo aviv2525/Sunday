@@ -1,16 +1,20 @@
 .env
 .gitignore
 .dockerignore
+.vscode/
+.idea/
+*.md
 
+# Python
 __pycache__/
 *.py[cod]
-
 venv/
 .venv/
 env/
 
-frontend/
-.vscode/
-.idea/
+# Frontend — כלול את frontend/ אבל דלג על node_modules ו-dist
+frontend/node_modules/
+frontend/dist/
 
-*.md
+# Uploads (לא צריך בתוך ה-image)
+backend/uploads/
