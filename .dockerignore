@@ -1,20 +1,40 @@
 .env
+.env.*
+.git/
 .gitignore
 .dockerignore
 .vscode/
 .idea/
 *.md
+*.log
+*.pem
+
+docker-compose*.yml
 
 # Python
-__pycache__/
+**/__pycache__/
 *.py[cod]
 venv/
 .venv/
 env/
+.pytest_cache/
+.mypy_cache/
 
-# Frontend — כלול את frontend/ אבל דלג על node_modules ו-dist
+# Frontend
 frontend/node_modules/
 frontend/dist/
 
-# Uploads (לא צריך בתוך ה-image)
+# Uploads
 backend/uploads/
+
+# Generated files
+generated_documents/
+backend/generated_documents/
+
+# Build
+build/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
