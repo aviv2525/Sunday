@@ -1,116 +1,187 @@
 # SalesInsight AI
 
-An AI-powered business analytics assistant for retail store managers.  
-Ask questions in natural language and get data-driven answers based on your store's CSV data.
+## Overview
 
-## What it does
+SalesInsight AI is an AI-powered retail business intelligence platform built with Amazon Bedrock, Flask, Docker, and Amazon EC2.
 
-- Upload CSVs for employees, schedules, shift requests, products, and daily sales
-- Ask free-form questions: *"Who should I schedule on Wednesday?"*, *"Was there a cash shortage this week?"*
-- AI uses **tool calling** to fetch the relevant data from your CSVs in real time
-- Displays which tools were invoked for each answer (RAG transparency)
-- Add new employees directly from the UI
+The system allows retail managers and business owners to upload operational business data, generate analytical insights, and ask natural-language questions about employee performance, branch profitability, scheduling recommendations, and business operations.
 
-## Tech Stack
+The application combines Amazon Bedrock Knowledge Bases with custom Pandas-based business analytics to provide intelligent recommendations and decision support.
 
-| Component | Technology |
-|-----------|-----------|
-| Web Framework | Flask (Python) |
-| AI Model | Gemini 2.5 Flash (Google) |
-| Tools / Function Calling | Google GenAI SDK |
-| Embeddings (RAG demo) | HuggingFace — IBM Granite |
-| Vector Search (RAG demo) | FAISS |
-| Data Processing | Pandas |
-| Containerization | Docker / docker-compose |
+---
 
-## Project Structure
+## Key Features
 
-```
-salesinsight-ai/
-├── app.py                  # Flask app + Gemini tool use logic
-├── rag_example.py          # Standalone RAG demo (HuggingFace + FAISS + Gemini)
-├── templates/index.html    # Frontend UI
-├── static/style.css        # Styles
-├── uploads/                # CSV data files (sample data included)
-│   ├── employees.csv
-│   ├── products.csv
-│   ├── work_schedule.csv
-│   ├── shift_requests.csv
-│   └── daily_sales_cash.csv
-├── .env.example            # API key template
-├── requirements.txt
-├── Dockerfile
-└── docker-compose.yml
-```
+### Branch Manager Features
 
-## How to Run
+* Upload weekly business data
+* Employee scheduling recommendations
+* Employee chemistry analysis
+* Shift planning support
+* Employee management
 
-### Option 1 — Python (local)
+### Business Owner Features
 
-```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd salesinsight-ai
+* Promotion recommendations
+* Branch performance analysis
+* Branch improvement recommendations
+* Employee transfer recommendations
+* Profitability insights
+* Natural language business queries
 
-# 2. Install dependencies
-pip install -r requirements.txt
+---
 
-# 3. Set your API keys
-cp .env.example .env
-# Edit .env and fill in your GEMINI_API_KEY and HF_TOKEN
+## Architecture
 
-# 4. Run
-python app.py
+```text
+CSV Business Data
+        ↓
+Pandas Analytics Engine
+        ↓
+Business Insight Documents
+        ↓
+Amazon S3
+        ↓
+Amazon Bedrock Knowledge Base
+        ↓
+Flask API (boto3)
+        ↓
+React Frontend
+        ↓
+Docker Container
+        ↓
+Amazon EC2
 ```
 
-Open `http://localhost:5000`
+---
 
-### Option 2 — Docker
+## Technologies Used
 
-```bash
-# 1. Set your API keys
-cp .env.example .env
-# Edit .env and fill in your GEMINI_API_KEY and HF_TOKEN
+| Component            | Technology                    |
+| -------------------- | ----------------------------- |
+| Frontend             | React                         |
+| Backend              | Flask                         |
+| AI Platform          | Amazon Bedrock                |
+| Foundation Model     | Claude Haiku 4.5              |
+| Knowledge Base       | Amazon Bedrock Knowledge Base |
+| Storage              | Amazon S3                     |
+| Analytics            | Pandas                        |
+| Cloud Infrastructure | Amazon EC2                    |
+| Containerization     | Docker                        |
+| AWS SDK              | boto3                         |
 
-# 2. Build and run
-docker-compose up --build
-```
+---
 
-Open `http://localhost:5000`
+## Business Intelligence Pipeline
 
-## How it works
+The system extends traditional Retrieval-Augmented Generation (RAG) by generating business insights from structured retail datasets.
 
-1. User types a question in the browser
-2. Flask sends the question to Gemini with 5 tool definitions
-3. Gemini decides which tool(s) to call (e.g. `get_work_schedule`, `get_daily_sales`)
-4. Flask executes the tools — reads the relevant CSV with Pandas and returns the data
-5. Gemini analyzes the data and writes a natural language answer
-6. The UI displays the answer and shows which tools were used
+### Promotion Recommendations
 
-## RAG Demo (rag_example.py)
+Identifies employees suitable for promotion based on:
 
-A standalone script demonstrating the full RAG pipeline:
-- Loads all CSVs and converts each row to a text chunk
-- Generates Pandas analytics summaries as additional chunks
-- Embeds everything with HuggingFace (IBM Granite)
-- Stores vectors in a FAISS index
-- Answers questions by retrieving relevant chunks and sending them to Gemini
+* Sales contribution
+* Profit contribution
+* Shift performance
+* Employee tenure
 
-```bash
-python rag_example.py
-```
+### Transfer Recommendations
+
+Identifies:
+
+* Underperforming branches
+* Employees suitable for transfer
+* Branches requiring operational improvements
+
+### Scheduling Recommendations
+
+Provides staffing recommendations based on:
+
+* Historical shift performance
+* Employee availability
+* Employee collaboration patterns
+* Cash reconciliation results
+
+---
 
 ## Example Questions
 
-- Who should I schedule on Wednesday?
-- Was there any cash shortage this week?
-- Who had the best sales performance?
-- Which employees have pending shift requests?
-- What is our most profitable product category?
+### Promotion
 
-## API Keys
+* Who should be promoted to branch manager?
+* Which employee has the strongest performance?
 
-| Key | Where to get |
-|-----|-------------|
-| `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/) |
-| `HF_TOKEN` | [HuggingFace Settings](https://huggingface.co/settings/tokens) |
+### Branch Analysis
+
+* Which branch should be prioritized for improvement?
+* Which branch is the least profitable?
+
+### Scheduling
+
+* Which employees should work together in Tel Aviv on Wednesday?
+* Who should be scheduled next week?
+
+---
+
+## Deployment
+
+The application is containerized using Docker and deployed on Amazon EC2.
+
+Public URL used during testing:
+
+http://98.81.207.74:5000
+
+---
+
+## AWS Services
+
+* Amazon Bedrock
+* Amazon Bedrock Knowledge Base
+* Amazon S3
+* Amazon EC2
+* IAM
+* boto3
+
+---
+
+## Project Structure
+
+```text
+backend/
+├── app.py
+├── services/
+│   ├── bedrock_kb_service.py
+│   └── s3_data_loader.py
+├── tools/
+│   ├── business_analysis_tools.py
+│   └── csv_to_documents.py
+
+frontend/
+├── src/
+├── public/
+
+Dockerfile
+docker-compose.yml
+requirements.txt
+```
+
+---
+
+## Future Improvements
+
+* Dynamic scheduling recommendations per branch
+* Automated weekly data synchronization
+* Seller and manager dashboards
+* Advanced branch forecasting
+* Business KPI dashboards
+* Multi-tenant retail support
+
+---
+
+## Author
+
+Aviv Malul
+
+Computer Science Student
+
+Oz VeRuach – Amazon Bedrock Project
