@@ -9,6 +9,7 @@ import pandas as pd
 import os
 import sys
 from services.bedrock_kb_service import query_knowledge_base
+from services.bedrock_agent_service import query_agent
 from tools.business_analysis_tools import get_promotion_candidates
 
 REACT_BUILD_DIR = os.path.join(os.path.dirname(__file__), "static", "react")
@@ -22,6 +23,26 @@ app = Flask(__name__)
 CORS(app)
 
 
+# @app.route("/ask", methods=["POST"])
+# def ask():
+#     try:
+#         data = request.get_json()
+#         question = data.get("question", "")
+
+#         if not question.strip():
+#             return jsonify({"error": "Question is required"}), 400
+
+#         answer = query_knowledge_base(question)
+
+#         return jsonify({
+#             "answer": answer
+#         })
+
+#     except Exception as e:
+#         return jsonify({
+#             "error": str(e)
+#         }), 500
+
 @app.route("/ask", methods=["POST"])
 def ask():
     try:
@@ -31,7 +52,7 @@ def ask():
         if not question.strip():
             return jsonify({"error": "Question is required"}), 400
 
-        answer = query_knowledge_base(question)
+        answer = query_agent(question)
 
         return jsonify({
             "answer": answer
@@ -271,6 +292,18 @@ def add_employee():
         return jsonify({"error": str(e)}), 500
 
 
+@app.route("/branches", methods=["GET"])
+def get_branches():
+    try:
+        obj = s3_client.get_object(Bucket=S3_BUCKET_NAME, Key="raw/branches.csv")
+        csv_content = obj["Body"].read().decode("utf-8-sig")
+        df = pd.read_csv(StringIO(csv_content))
+        branches = df[["branch_id", "branch_city"]].drop_duplicates().sort_values("branch_id")
+        return jsonify({"branches": branches.to_dict(orient="records")})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
 @app.route("/employees", methods=["GET"])
 def get_employees():
     try:
@@ -287,6 +320,115 @@ def get_employees():
         return jsonify({
             "employees": df.to_dict(orient="records")
         })
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/agent/action/add-employee", methods=["POST"])
+def agent_action_add_employee():
+    """
+    Bedrock Agent Action Group handler for adding an employee.
+    Accepts both direct JSON and the Bedrock Action Group invocation format.
+    """
+    try:
+        body = request.get_json()
+
+        # Support Bedrock Action Group format: { "parameters": [{"name": ..., "value": ...}] }
+        if "parameters" in body:
+            params = {p["name"]: p["value"] for p in body["parameters"]}
+        else:
+            params = body
+
+        required_fields = [
+            "full_name", "gender", "age", "role",
+            "branch_id", "branch_city", "tenure_months",
+            "performance_score", "status",
+        ]
+        missing = [f for f in required_fields if f not in params]
+        if missing:
+            return jsonify({"error": "Missing fields", "missing_fields": missing}), 400
+
+        s3_key = "raw/employees.csv"
+        obj = s3_client.get_object(Bucket=S3_BUCKET_NAME, Key=s3_key)
+        csv_content = obj["Body"].read().decode("utf-8-sig")
+        df = pd.read_csv(StringIO(csv_content))
+
+        next_id = int(df["employee_id"].max()) + 1
+        new_employee = {
+            "employee_id": next_id,
+            "full_name": params["full_name"],
+            "gender": params["gender"],
+            "age": int(params["age"]),
+            "role": params["role"],
+            "branch_id": int(params["branch_id"]),
+            "branch_city": params["branch_city"],
+            "tenure_months": int(params["tenure_months"]),
+            "performance_score": float(params["performance_score"]),
+            "status": params["status"],
+        }
+
+        df = pd.concat([df, pd.DataFrame([new_employee])], ignore_index=True)
+        csv_buffer = StringIO()
+        df.to_csv(csv_buffer, index=False)
+        s3_client.put_object(
+            Bucket=S3_BUCKET_NAME,
+            Key=s3_key,
+            Body=csv_buffer.getvalue(),
+            ContentType="text/csv",
+        )
+
+        return jsonify({
+            "message": f"Employee '{params['full_name']}' added with ID {next_id}.",
+            "employee": new_employee,
+        })
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/uploads/status", methods=["GET"])
+def uploads_status():
+    try:
+        required_files = [
+            "branches", "employees", "products", "branch_inventory",
+            "shifts", "shift_requests", "sales", "daily_branch_cash",
+        ]
+        response = s3_client.list_objects_v2(
+            Bucket=S3_BUCKET_NAME, Prefix="raw/")
+        existing_keys = {obj["Key"] for obj in response.get("Contents", [])}
+        uploaded = [
+            k for k in required_files if f"raw/{k}.csv" in existing_keys]
+        return jsonify({"uploaded": uploaded, "count": len(uploaded), "total": len(required_files)})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/employees/<int:employee_id>", methods=["DELETE"])
+def delete_employee(employee_id):
+    try:
+        s3_key = "raw/employees.csv"
+
+        obj = s3_client.get_object(Bucket=S3_BUCKET_NAME, Key=s3_key)
+        csv_content = obj["Body"].read().decode("utf-8-sig")
+        df = pd.read_csv(StringIO(csv_content))
+
+        if employee_id not in df["employee_id"].values:
+            return jsonify({"error": "Employee not found"}), 404
+
+        df = df[df["employee_id"] != employee_id]
+
+        csv_buffer = StringIO()
+        df.to_csv(csv_buffer, index=False)
+
+        s3_client.put_object(
+            Bucket=S3_BUCKET_NAME,
+            Key=s3_key,
+            Body=csv_buffer.getvalue(),
+            ContentType="text/csv",
+        )
+
+        return jsonify({"message": f"Employee {employee_id} deleted successfully"})
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500

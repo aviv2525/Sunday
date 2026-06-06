@@ -2,55 +2,71 @@
 
 ## Overview
 
-SalesInsight AI is an AI-powered retail business intelligence platform built with Amazon Bedrock, Flask, Docker, and Amazon EC2.
+SalesInsight AI is an AI-powered retail business intelligence platform built with Amazon Bedrock, Flask, React, Docker, Amazon S3, AWS Lambda, and Amazon EC2.
 
-The system allows retail managers and business owners to upload operational business data, generate analytical insights, and ask natural-language questions about employee performance, branch profitability, scheduling recommendations, and business operations.
+The platform enables retail managers and business owners to analyze operational data, generate business insights, manage employees, and interact with company data using natural language.
 
-The application combines Amazon Bedrock Knowledge Bases with custom Pandas-based business analytics to provide intelligent recommendations and decision support.
+The system combines structured business analytics with Amazon Bedrock Agents, Knowledge Bases, and Action Groups to provide both decision support and real-time business operations.
 
 ---
 
 ## Key Features
 
-### Branch Manager Features
+### AI Business Assistant
 
-* Upload weekly business data
-* Employee scheduling recommendations
-* Employee chemistry analysis
-* Shift planning support
-* Employee management
-
-### Business Owner Features
-
-* Promotion recommendations
-* Branch performance analysis
-* Branch improvement recommendations
-* Employee transfer recommendations
-* Profitability insights
 * Natural language business queries
+* Employee performance analysis
+* Promotion recommendations
+* Branch profitability analysis
+* Scheduling recommendations
+* Employee transfer recommendations
+
+### Employee Management
+
+* View employee records
+* Add employees through the web interface
+* Add employees through natural language commands
+* Automatic synchronization with the Knowledge Base
+
+### Cloud-Native Architecture
+
+* Amazon Bedrock Agent
+* Amazon Bedrock Knowledge Base
+* AWS Lambda Action Groups
+* Amazon S3 storage
+* Dockerized deployment on Amazon EC2
 
 ---
 
 ## Architecture
 
 ```text
-CSV Business Data
-        ↓
-Pandas Analytics Engine
-        ↓
-Business Insight Documents
-        ↓
-Amazon S3
-        ↓
-Amazon Bedrock Knowledge Base
-        ↓
-Flask API (boto3)
-        ↓
 React Frontend
-        ↓
-Docker Container
-        ↓
-Amazon EC2
+       ↓
+Flask API
+       ↓
+Amazon Bedrock Agent
+       ↓
+Knowledge Base + Action Groups
+       ↓
+───────────────────────────────
+Business Questions
+       ↓
+Knowledge Base Retrieval
+       ↓
+Business Insights
+───────────────────────────────
+Employee Actions
+       ↓
+Lambda #1 (Add Employee)
+       ↓
+Amazon S3
+       ↓
+Lambda #2 (Knowledge Base Sync)
+       ↓
+Bedrock Ingestion Job
+       ↓
+Updated Knowledge Base
 ```
 
 ---
@@ -59,11 +75,13 @@ Amazon EC2
 
 | Component            | Technology                    |
 | -------------------- | ----------------------------- |
-| Frontend             | React                         |
+| Frontend             | React (Vite)                  |
 | Backend              | Flask                         |
 | AI Platform          | Amazon Bedrock                |
 | Foundation Model     | Claude Haiku 4.5              |
+| AI Agent             | Amazon Bedrock Agent          |
 | Knowledge Base       | Amazon Bedrock Knowledge Base |
+| Action Groups        | AWS Lambda                    |
 | Storage              | Amazon S3                     |
 | Analytics            | Pandas                        |
 | Cloud Infrastructure | Amazon EC2                    |
@@ -72,54 +90,63 @@ Amazon EC2
 
 ---
 
-## Business Intelligence Pipeline
+## AI Tools & Action Groups
 
-The system extends traditional Retrieval-Augmented Generation (RAG) by generating business insights from structured retail datasets.
+### Analytics Tools
 
-### Promotion Recommendations
+The system generates business insight documents from retail datasets using Pandas.
 
-Identifies employees suitable for promotion based on:
+| Tool                   | Purpose                                |
+| ---------------------- | -------------------------------------- |
+| Promotion Analysis     | Promotion recommendations              |
+| Transfer Analysis      | Employee transfer suggestions          |
+| Schedule Analysis      | Employee chemistry and scheduling      |
+| Branch Health Analysis | Profitability and performance insights |
 
-* Sales contribution
-* Profit contribution
-* Shift performance
-* Employee tenure
+### Action Group: Add Employee
 
-### Transfer Recommendations
+The Bedrock Agent can create employees using natural language.
 
-Identifies:
+Example:
 
-* Underperforming branches
-* Employees suitable for transfer
-* Branches requiring operational improvements
+> Add a new employee named Daniel Cohen, male, age 24, role Sales Associate, to the Tel Aviv branch.
 
-### Scheduling Recommendations
+Process:
 
-Provides staffing recommendations based on:
+```text
+Agent
+↓
+Action Group
+↓
+Lambda #1
+↓
+employees.csv updated
+↓
+employees.txt updated
+↓
+Lambda #2
+↓
+Knowledge Base Sync
+```
 
-* Historical shift performance
-* Employee availability
-* Employee collaboration patterns
-* Cash reconciliation results
+The new employee becomes available in future Knowledge Base queries without requiring manual synchronization.
 
 ---
 
 ## Example Questions
 
-### Promotion
+### Business Analysis
 
-* Who should be promoted to branch manager?
-* Which employee has the strongest performance?
+* Which branch is underperforming?
+* Which employees should be promoted?
+* What is the most profitable branch?
+* Which employees work best together?
 
-### Branch Analysis
+### Employee Management
 
-* Which branch should be prioritized for improvement?
-* Which branch is the least profitable?
-
-### Scheduling
-
-* Which employees should work together in Tel Aviv on Wednesday?
-* Who should be scheduled next week?
+* Add a new employee named Daniel Cohen, age 24, Sales Associate in Tel Aviv.
+* Show all employees in the Haifa branch.
+* Who is Aviv Lais?
 
 ---
 
@@ -127,16 +154,20 @@ Provides staffing recommendations based on:
 
 The application is containerized using Docker and deployed on Amazon EC2.
 
-Public URL used during testing:
+```bash
+docker build -t salesinsight-ai .
+docker run -p 5000:5000 salesinsight-ai
+```
 
-http://98.81.207.74:5000
+Production deployment is hosted on Amazon EC2 and integrated with Amazon Bedrock services.
 
 ---
 
-## AWS Services
+## AWS Services Used
 
-* Amazon Bedrock
+* Amazon Bedrock Agent
 * Amazon Bedrock Knowledge Base
+* AWS Lambda
 * Amazon S3
 * Amazon EC2
 * IAM
@@ -147,34 +178,38 @@ http://98.81.207.74:5000
 ## Project Structure
 
 ```text
-backend/
-├── app.py
-├── services/
-│   ├── bedrock_kb_service.py
-│   └── s3_data_loader.py
-├── tools/
-│   ├── business_analysis_tools.py
-│   └── csv_to_documents.py
-
-frontend/
-├── src/
-├── public/
-
-Dockerfile
-docker-compose.yml
-requirements.txt
+salesinsight-ai/
+├── backend/
+│   ├── app.py
+│   ├── services/
+│   │   ├── bedrock_agent_service.py
+│   │   ├── s3_data_loader.py
+│   │   └── csv_to_documents.py
+│   └── tools/
+│       └── business_analysis_tools.py
+│
+├── frontend/
+│   └── src/
+│       ├── components/
+│       │   ├── AskSection.jsx
+│       │   └── EmployeeSection.jsx
+│
+├── Dockerfile
+├── docker-compose.yml
+├── README.md
+└── .env.example
 ```
 
 ---
 
 ## Future Improvements
 
-* Dynamic scheduling recommendations per branch
-* Automated weekly data synchronization
-* Seller and manager dashboards
-* Advanced branch forecasting
-* Business KPI dashboards
-* Multi-tenant retail support
+* Employee deletion Action Group
+* Employee update Action Group
+* Automated KPI dashboards
+* Branch forecasting models
+* Real-time operational alerts
+* Multi-store support
 
 ---
 
@@ -182,6 +217,6 @@ requirements.txt
 
 Aviv Malul
 
-Computer Science Student
+Software Developer | AI & Cloud Enthusiast
 
 Oz VeRuach – Amazon Bedrock Project

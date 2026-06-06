@@ -5,6 +5,10 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
+      "/employees": "http://127.0.0.1:5000",
+      "/branches": "http://127.0.0.1:5000",
+      "/ask": "http://127.0.0.1:5000",
+      "/employees/add": "http://127.0.0.1:5000",
       '/upload': 'http://localhost:5000',
       '/ask': 'http://localhost:5000',
     },

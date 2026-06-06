@@ -1,103 +1,167 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import AskSection from "./components/AskSection";
+import EmployeeSection from "./components/EmployeeSection";
 import "./App.css";
 
-const FILE_FIELDS = [
-  { name: "branches",          label: "Branches" },
-  { name: "employees",         label: "Employees" },
-  { name: "products",          label: "Products" },
-  { name: "branch_inventory",  label: "Branch Inventory" },
-  { name: "shifts",            label: "Shifts" },
-  { name: "shift_requests",    label: "Shift Requests" },
-  { name: "sales",             label: "Sales" },
-  { name: "daily_branch_cash", label: "Daily Branch Cash" },
+const KNOWN_FIELDS = [
+  "branches", "employees", "products", "branch_inventory",
+  "shifts", "shift_requests", "sales", "daily_branch_cash",
 ];
 
+function guessField(filename) {
+  const base = filename.toLowerCase().replace(/\.csv$/i, "").replace(/[\s-]/g, "_");
+  return KNOWN_FIELDS.find((f) => base.includes(f)) ?? base;
+}
+
 const NAV_ITEMS = [
-  { href: "#overview", label: "Overview",    icon: "◈" },
-  { href: "#ask",      label: "Ask AI",      icon: "✦" },
-  { href: "#aws",      label: "AWS Flow",    icon: "⬡" },
+  { href: "#overview",  label: "Overview",  icon: "◈" },
+  { href: "#ask",       label: "Ask AI",    icon: "✦" },
+  { href: "#employees", label: "Employees", icon: "◉" },
+  { href: "#aws",       label: "AWS Flow",  icon: "⬡" },
 ];
 
 function SidebarUpload() {
-  const [files, setFiles] = useState({});
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploaded, setUploaded] = useState([]);
+  const [notice, setNotice] = useState(null);
+  const inputRef = useRef(null);
 
-  const handleFileChange = (e) => {
-    setFiles((prev) => ({ ...prev, [e.target.name]: e.target.files[0] }));
-    setResult(null);
-  };
-
-  const selectedCount = Object.values(files).filter(Boolean).length;
-
-  const handleUpload = async () => {
-    if (selectedCount === 0) return;
-    setLoading(true);
-    setResult(null);
+  const handleFiles = async (fileList) => {
+    const csvs = Array.from(fileList).filter((f) => f.name.endsWith(".csv"));
+    if (csvs.length === 0) return;
+    setUploading(true);
+    setNotice(null);
     try {
       const formData = new FormData();
-      Object.keys(files).forEach((key) => formData.append(key, files[key]));
+      csvs.forEach((f) => formData.append(guessField(f.name), f));
       const res = await fetch("/upload", { method: "POST", body: formData });
       const data = await res.json();
-      setResult({ ok: res.ok, message: data.message || JSON.stringify(data) });
+      if (res.ok) {
+        const newCats = data.uploaded ?? [];
+        setUploaded((prev) => [...new Set([...prev, ...newCats])]);
+        setNotice({ ok: true, message: `${newCats.length} file(s) uploaded` });
+      } else {
+        setNotice({ ok: false, message: data.error || "Upload failed." });
+      }
     } catch {
-      setResult({ ok: false, message: "Cannot reach server." });
+      setNotice({ ok: false, message: "Cannot reach server." });
     } finally {
-      setLoading(false);
+      setUploading(false);
     }
   };
 
   return (
     <div className="sidebar-upload">
-      {FILE_FIELDS.map(({ name, label }) => {
-        const picked = files[name];
-        return (
-          <label key={name} className={`sidebar-file-row ${picked ? "picked" : ""}`}>
-            <span className="sidebar-file-icon">{picked ? "✓" : "+"}</span>
-            <span className="sidebar-file-label">{picked ? picked.name : label}</span>
-            <input type="file" name={name} accept=".csv" onChange={handleFileChange} style={{ display: "none" }} />
-          </label>
-        );
-      })}
-
+      <input
+        ref={inputRef}
+        type="file"
+        accept=".csv"
+        multiple
+        style={{ display: "none" }}
+        onChange={(e) => { handleFiles(e.target.files); e.target.value = ""; }}
+      />
       <button
         className="sidebar-upload-btn"
-        onClick={handleUpload}
-        disabled={loading || selectedCount === 0}
+        onClick={() => inputRef.current?.click()}
+        disabled={uploading}
       >
-        {loading ? "Uploading…" : `Upload${selectedCount > 0 ? ` (${selectedCount})` : ""}`}
+        {uploading ? "Uploading…" : "↑  Upload CSV files"}
       </button>
 
-      {result && (
-        <div className={`sidebar-upload-result ${result.ok ? "ok" : "err"}`}>
-          {result.ok ? "✓ " : "✗ "}{result.message}
+      {notice && (
+        <div className={`sidebar-upload-result ${notice.ok ? "ok" : "err"}`}>
+          {notice.ok ? "✓ " : "✗ "}{notice.message}
+        </div>
+      )}
+
+      {uploaded.length > 0 && (
+        <div className="sidebar-uploaded-list">
+          {uploaded.map((cat) => (
+            <span key={cat} className="sidebar-uploaded-pill">
+              ✓ {cat.replace(/_/g, " ")}
+            </span>
+          ))}
         </div>
       )}
     </div>
   );
 }
 
+function SystemStatus() {
+  const [api, setApi] = useState("checking");
+  const [fileCount, setFileCount] = useState(null);
+
+  useEffect(() => {
+    fetch("/uploads/status")
+      .then((r) => r.json())
+      .then((d) => { setApi("connected"); setFileCount(d.count ?? 0); })
+      .catch(() => setApi("offline"));
+  }, []);
+
+  const rows = [
+    {
+      label: "Flask API",
+      value: api === "connected" ? "Connected" : api === "checking" ? "Checking…" : "Offline",
+      color: api === "connected" ? "green" : api === "checking" ? "yellow" : "red",
+    },
+    {
+      label: "S3 Files",
+      value: fileCount === null ? "…" : `${fileCount} / 8`,
+      color: "blue",
+    },
+    {
+      label: "Bedrock Agent",
+      value: "Ready",
+      color: "purple",
+    },
+  ];
+
+  return (
+    <div className="hero-card">
+      <p>System Status</p>
+      <div className="hero-status-rows">
+        {rows.map(({ label, value, color }) => (
+          <div key={label} className="hero-status-row">
+            <span className={`hero-status-dot hero-status-dot-${color}`} />
+            <span className="hero-status-label">{label}</span>
+            <span className="hero-status-value">{value}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const STAT_CARDS = [
-  { label: "Branches",     value: "8",       sub: "Across multiple regions", accent: "#2563eb", icon: "◈" },
-  { label: "Employees",    value: "82",      sub: "Assigned to branches",    accent: "#7c3aed", icon: "◉" },
-  { label: "Data Sources", value: "8",       sub: "CSV files uploaded to S3",accent: "#0891b2", icon: "⊞" },
-  { label: "AI Layer",     value: "Bedrock", sub: "Knowledge Base + boto3",  accent: "#059669", icon: "✦" },
+  { label: "Branches",     value: "8",       sub: "Across multiple regions",  accent: "#2563eb", icon: "◈" },
+  { label: "Employees",    value: "82",      sub: "Assigned to branches",     accent: "#7c3aed", icon: "◉" },
+  { label: "Data Sources", value: "8",       sub: "CSV files uploaded to S3", accent: "#0891b2", icon: "⊞" },
+  { label: "AI Layer",     value: "Bedrock", sub: "Agent + Knowledge Base",  accent: "#059669", icon: "✦" },
 ];
 
 const FLOW_STEPS = [
-  { label: "CSV Files",   icon: "⊞", step: "01" },
-  { label: "S3 Bucket",   icon: "☁", step: "02" },
-  { label: "Bedrock KB",  icon: "✦", step: "03" },
-  { label: "Flask API",   icon: "⚙", step: "04" },
-  { label: "React UI",    icon: "◈", step: "05" },
+  { label: "CSV Files",      icon: "⊞", step: "01" },
+  { label: "S3 Bucket",      icon: "☁", step: "02" },
+  { label: "Bedrock Agent",  icon: "✦", step: "03" },
+  { label: "Flask API",      icon: "⚙", step: "04" },
+  { label: "React UI",       icon: "◈", step: "05" },
 ];
 
 function App() {
-  const [uploadOpen, setUploadOpen] = useState(false);
+  const [employeeOpen, setEmployeeOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(
+    () => localStorage.getItem("darkMode") === "true"
+  );
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", darkMode);
+    localStorage.setItem("darkMode", darkMode);
+  }, [darkMode]);
 
   return (
     <div className="app-shell">
+      {employeeOpen && <EmployeeSection onClose={() => setEmployeeOpen(false)} />}
+
       <aside className="sidebar">
         <div className="logo">
           <span className="logo-icon">SI</span>
@@ -108,29 +172,35 @@ function App() {
         </div>
 
         <nav>
-          {NAV_ITEMS.map(({ href, label, icon }) => (
-            <a key={href} href={href}>
-              <span className="nav-icon">{icon}</span>
-              {label}
-            </a>
-          ))}
+          {NAV_ITEMS.map(({ href, label, icon }) =>
+            label === "Employees" ? (
+              <a key={href} href="#" onClick={(e) => { e.preventDefault(); setEmployeeOpen(true); }}>
+                <span className="nav-icon">{icon}</span>
+                {label}
+              </a>
+            ) : (
+              <a key={href} href={href}>
+                <span className="nav-icon">{icon}</span>
+                {label}
+              </a>
+            )
+          )}
 
-          <a
-            href="#upload"
-            onClick={(e) => { e.preventDefault(); setUploadOpen((p) => !p); }}
-            className={uploadOpen ? "nav-active" : ""}
-          >
-            <span className="nav-icon">↑</span>
-            <span style={{ flex: 1 }}>Data Upload</span>
-            <span className="nav-chevron">{uploadOpen ? "▲" : "▼"}</span>
-          </a>
-
-          {uploadOpen && <SidebarUpload />}
+          <div className="nav-divider" />
+          <span className="nav-section-label">Data Upload</span>
+          <SidebarUpload />
         </nav>
 
         <div className="sidebar-footer">
           <span className="status-dot"></span>
-          Flask API Connected
+          <span style={{ flex: 1 }}>Flask API Connected</span>
+          <button
+            className="dark-toggle"
+            onClick={() => setDarkMode((d) => !d)}
+            title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {darkMode ? "◑" : "◐"}
+          </button>
         </div>
       </aside>
 
@@ -142,15 +212,7 @@ function App() {
             <p>AI-powered decision support for retail chains, branch managers, and business owners.</p>
           </div>
 
-          <div className="hero-card">
-            <p>Current Mode</p>
-            <h3>Demo Environment</h3>
-            <div className="hero-stack">
-              {["React", "Flask", "AWS S3", "Bedrock"].map((item) => (
-                <span key={item} className="hero-stack-pill">{item}</span>
-              ))}
-            </div>
-          </div>
+          <SystemStatus />
         </section>
 
         <section className="stats-grid">
