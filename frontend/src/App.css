@@ -311,6 +311,28 @@ nav a.nav-active {
   color: white;
 }
 
+/* ── Animated counter pulse ── */
+@keyframes card-ring {
+  0%, 100% { box-shadow: 0 4px 20px rgba(15,23,42,0.06); }
+  35%       { box-shadow: 0 0 0 3px var(--accent-color), 0 8px 30px rgba(15,23,42,0.1); }
+}
+
+@keyframes num-pop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.18); }
+  75%  { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+.stat-card-pulse {
+  animation: card-ring 0.7s ease !important;
+}
+
+.stat-card-pulse h3 {
+  animation: num-pop 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  display: inline-block;
+}
+
 /* ── Stat cards ── */
 .stats-grid {
   display: grid;

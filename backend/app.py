@@ -39,7 +39,6 @@ def ask():
         })
 
     except Exception as e:
-        print("ASK ERROR:", repr(e))
         return jsonify({
             "error": str(e)
         }), 500
@@ -74,8 +73,6 @@ def debug_pandas():
 AWS_REGION = os.getenv("AWS_REGION", "us-east-1")
 S3_BUCKET_NAME = os.getenv("S3_BUCKET_NAME", "user2-mid-project-bucket")
 
-print("AWS_REGION:", AWS_REGION)
-print("S3_BUCKET_NAME:", S3_BUCKET_NAME)
 
 s3_client = boto3.client("s3", region_name=AWS_REGION)
 lambda_client = boto3.client("lambda", region_name=AWS_REGION)
@@ -214,10 +211,10 @@ def debug_agent():
 def add_employee():
     try:
         data = request.get_json()
-        print("[/employees/add] Incoming request:", data)
 
         required_fields = ["full_name", "gender", "age", "role", "branch_city"]
-        missing = [f for f in required_fields if not data.get(f) and data.get(f) != 0]
+        missing = [f for f in required_fields if not data.get(
+            f) and data.get(f) != 0]
         if missing:
             return jsonify({"error": "Missing required fields", "missing": missing}), 400
 
@@ -226,16 +223,20 @@ def add_employee():
             "actionGroup": "ui_employee_management",
             "function": "add_employee-user2",
             "parameters": [
-                {"name": "full_name",   "type": "string", "value": str(data["full_name"])},
-                {"name": "gender",      "type": "string", "value": str(data["gender"])},
-                {"name": "age",         "type": "number", "value": str(int(data["age"]))},
-                {"name": "role",        "type": "string", "value": str(data["role"])},
-                {"name": "branch_city", "type": "string", "value": str(data["branch_city"])},
+                {"name": "full_name",   "type": "string",
+                    "value": str(data["full_name"])},
+                {"name": "gender",      "type": "string",
+                    "value": str(data["gender"])},
+                {"name": "age",         "type": "number",
+                    "value": str(int(data["age"]))},
+                {"name": "role",        "type": "string",
+                    "value": str(data["role"])},
+                {"name": "branch_city", "type": "string",
+                    "value": str(data["branch_city"])},
             ],
             "sessionAttributes": {},
             "promptSessionAttributes": {},
         }
-        print("[/employees/add] Lambda payload:", payload)
 
         response = lambda_client.invoke(
             FunctionName="action_group_add_employee-user2-zqcod",
@@ -244,17 +245,14 @@ def add_employee():
         )
 
         result = json.loads(response["Payload"].read())
-        print("[/employees/add] Lambda result:", result)
 
         if response.get("FunctionError"):
             error_msg = result.get("errorMessage", "Lambda execution failed")
-            print("[/employees/add] Lambda error:", error_msg)
             return jsonify({"error": error_msg}), 500
 
         return jsonify({"message": "Employee added successfully", "lambda_result": result})
 
     except Exception as e:
-        print("[/employees/add] Exception:", repr(e))
         return jsonify({"error": str(e)}), 500
 
 
@@ -284,7 +282,8 @@ def get_employees():
 
         csv_content = obj["Body"].read().decode("utf-8-sig")
         df = pd.read_csv(StringIO(csv_content))
-        df[df.select_dtypes(include="number").columns] = df.select_dtypes(include="number").fillna(0)
+        df[df.select_dtypes(include="number").columns] = df.select_dtypes(
+            include="number").fillna(0)
         df = df.fillna("")
 
         return jsonify({

@@ -2,168 +2,321 @@
 
 ## Overview
 
-SalesInsight AI is an AI-powered retail business intelligence platform built with Amazon Bedrock, Flask, React, Docker, Amazon S3, AWS Lambda, and Amazon EC2.
+SalesInsight AI is an AI-powered retail business intelligence platform built with Amazon Bedrock, Flask, React, AWS Lambda, Amazon S3, Pandas, Docker, and Amazon EC2.
 
-The platform enables retail managers and business owners to analyze operational data, generate business insights, manage employees, and interact with company data using natural language.
+The platform enables retail managers and business owners to analyze operational data, manage employees, generate business insights, and interact with company information using natural language.
 
-The system combines structured business analytics with Amazon Bedrock Agents, Knowledge Bases, and Action Groups to provide both decision support and real-time business operations.
+Unlike traditional dashboards, SalesInsight AI allows users to ask business questions in plain English and receive answers grounded in real company data through Retrieval-Augmented Generation (RAG).
 
 ---
 
-## Key Features
+# Project Goal
 
-### AI Business Assistant
+This project was developed as part of the AI-Augmented Software Engineering Training program.
 
-* Natural language business queries
-* Employee performance analysis
-* Promotion recommendations
-* Branch profitability analysis
-* Scheduling recommendations
-* Employee transfer recommendations
+The goal is to demonstrate a complete end-to-end AI application that combines:
 
-### Employee Management
-
-* View employee records
-* Add employees through the web interface
-* Add employees through natural language commands
-* Automatic synchronization with the Knowledge Base
-
-### Cloud-Native Architecture
-
+* Flask Web Application
 * Amazon Bedrock Agent
-* Amazon Bedrock Knowledge Base
-* AWS Lambda Action Groups
-* Amazon S3 storage
-* Dockerized deployment on Amazon EC2
+* Retrieval-Augmented Generation (RAG)
+* AWS Tools / Action Groups
+* Python Data Processing (Pandas)
+* Docker Deployment
+* Cloud-Native AWS Services
+
+The system helps managers make faster and more informed decisions without manually searching through spreadsheets and reports.
 
 ---
 
-## Architecture
+# Key Features
 
-```text
-React Frontend
-       ↓
-Flask API
-       ↓
-Amazon Bedrock Agent
-       ↓
-Knowledge Base + Action Groups
-       ↓
-───────────────────────────────
-Business Questions
-       ↓
-Knowledge Base Retrieval
-       ↓
-Business Insights
-───────────────────────────────
-Employee Actions
-       ↓
-Lambda #1 (Add Employee)
-       ↓
-Amazon S3
-       ↓
-Lambda #2 (Knowledge Base Sync)
-       ↓
-Bedrock Ingestion Job
-       ↓
-Updated Knowledge Base
-```
+## AI Business Assistant
+
+Users can ask natural language questions such as:
+
+* Which employees work best together?
+* Who should work on Wednesday in Tel Aviv?
+* Which employees are promotion candidates?
+* What is the most profitable branch?
+* Which branch is underperforming?
+* Was there any cash shortage this week?
+* Show all employees in the Haifa branch.
 
 ---
 
-## Technologies Used
+## Employee Management
 
-| Component            | Technology                    |
-| -------------------- | ----------------------------- |
-| Frontend             | React (Vite)                  |
-| Backend              | Flask                         |
-| AI Platform          | Amazon Bedrock                |
-| Foundation Model     | Claude Haiku 4.5              |
-| AI Agent             | Amazon Bedrock Agent          |
-| Knowledge Base       | Amazon Bedrock Knowledge Base |
-| Action Groups        | AWS Lambda                    |
-| Storage              | Amazon S3                     |
-| Analytics            | Pandas                        |
-| Cloud Infrastructure | Amazon EC2                    |
-| Containerization     | Docker                        |
-| AWS SDK              | boto3                         |
+Employees can be added in two ways:
 
----
+### Web Interface
 
-## AI Tools & Action Groups
+Managers can add employees directly from the Employee Management page.
 
-### Analytics Tools
-
-The system generates business insight documents from retail datasets using Pandas.
-
-| Tool                   | Purpose                                |
-| ---------------------- | -------------------------------------- |
-| Promotion Analysis     | Promotion recommendations              |
-| Transfer Analysis      | Employee transfer suggestions          |
-| Schedule Analysis      | Employee chemistry and scheduling      |
-| Branch Health Analysis | Profitability and performance insights |
-
-### Action Group: Add Employee
-
-The Bedrock Agent can create employees using natural language.
+### Natural Language Commands
 
 Example:
 
-> Add a new employee named Daniel Cohen, male, age 24, role Sales Associate, to the Tel Aviv branch.
+```text
+Add a new employee named Daniel Cohen, male, age 24, role Sales Associate, to the Tel Aviv branch.
+```
 
-Process:
+The Bedrock Agent automatically invokes the employee management Action Group.
+
+---
+
+## Automatic Knowledge Base Updates
+
+When employee information changes:
+
+1. Employee data is updated.
+2. Business documents are regenerated.
+3. Knowledge Base synchronization starts automatically.
+4. New information becomes searchable through RAG.
+
+No manual synchronization is required.
+
+---
+
+# System Architecture
 
 ```text
-Agent
-↓
-Action Group
-↓
+User
+ │
+ ▼
+React Frontend
+ │
+ ▼
+Flask API
+ │
+ ▼
+Amazon Bedrock Agent
+ │
+ ├── Knowledge Base (RAG)
+ │
+ └── Action Groups
+       │
+       ├── Add Employee
+       └── Knowledge Base Sync
+```
+
+---
+
+# Employee Creation Flow
+
+```text
+User
+ │
+ ▼
+React Form / Natural Language Command
+ │
+ ▼
+Flask API
+ │
+ ▼
+Bedrock Agent
+ │
+ ▼
+Add Employee Action Group
+ │
+ ▼
 Lambda #1
-↓
+ │
+ ▼
 employees.csv updated
-↓
-employees.txt updated
-↓
+ │
+ ▼
+Business documents regenerated
+ │
+ ▼
 Lambda #2
-↓
+ │
+ ▼
 Knowledge Base Sync
+ │
+ ▼
+Updated Knowledge Base
+ │
+ ▼
+Employee becomes searchable
 ```
 
-The new employee becomes available in future Knowledge Base queries without requiring manual synchronization.
+---
+
+# Business Data Flow
+
+## Stage 1 – Upload Business Data
+
+Managers upload CSV files containing:
+
+* Employees
+* Branches
+* Sales
+* Shift Requests
+* Inventory
+* Daily Cash Reports
+* Promotion Data
+* Employee Chemistry Data
 
 ---
 
-## Example Questions
+## Stage 2 – Data Processing
 
-### Business Analysis
+Python and Pandas process the uploaded business data.
 
-* Which branch is underperforming?
-* Which employees should be promoted?
-* What is the most profitable branch?
-* Which employees work best together?
+The system:
 
-### Employee Management
+* Cleans data
+* Validates records
+* Calculates business metrics
+* Generates structured business documents
 
-* Add a new employee named Daniel Cohen, age 24, Sales Associate in Tel Aviv.
-* Show all employees in the Haifa branch.
-* Who is Aviv Lais?
+Example:
 
----
+Raw CSV:
 
-## Deployment
-
-The application is containerized using Docker and deployed on Amazon EC2.
-
-```bash
-docker build -t salesinsight-ai .
-docker run -p 5000:5000 salesinsight-ai
+```csv
+Yael Bar,88.4,24
 ```
 
-Production deployment is hosted on Amazon EC2 and integrated with Amazon Bedrock services.
+Generated Business Document:
+
+```text
+Yael Bar is a Sales Associate in the Tel Aviv branch.
+Performance score: 88.4.
+Tenure: 24 months.
+```
 
 ---
 
-## AWS Services Used
+## Stage 3 – Knowledge Base Generation
+
+Generated documents are stored in Amazon S3.
+
+Amazon Bedrock Knowledge Base:
+
+* Creates embeddings
+* Builds vector indexes
+* Enables semantic retrieval
+
+This forms the RAG layer of the application.
+
+---
+
+## Stage 4 – User Question
+
+Example:
+
+```text
+Who should work Wednesday in Tel Aviv?
+```
+
+---
+
+## Stage 5 – Retrieval (RAG)
+
+The Bedrock Knowledge Base retrieves only the most relevant business documents.
+
+Examples:
+
+* Employee availability
+* Promotion recommendations
+* Performance metrics
+* Chemistry scores
+* Branch performance reports
+
+---
+
+## Stage 6 – Agent Reasoning
+
+The Bedrock Agent combines:
+
+* User question
+* Retrieved business documents
+* Tool outputs
+* Conversation context
+
+The LLM then generates a business-focused natural language response.
+
+---
+
+# Important Design Decision
+
+Business analytics are calculated before reaching the LLM.
+
+Pandas is responsible for:
+
+* Performance metrics
+* Employee rankings
+* Scheduling recommendations
+* Promotion analysis
+* Branch performance calculations
+
+The LLM does not calculate these metrics.
+
+Instead, it explains and summarizes information that already exists in the business data.
+
+This approach significantly reduces hallucinations and improves reliability.
+
+---
+
+# AI Tools & Action Groups
+
+## Business Analytics Tools
+
+The system generates business insight documents from retail datasets using Pandas.
+
+| Analysis               | Purpose                                |
+| ---------------------- | -------------------------------------- |
+| Promotion Analysis     | Promotion recommendations              |
+| Schedule Analysis      | Employee chemistry and scheduling      |
+| Branch Health Analysis | Profitability and performance insights |
+| Employee Analysis      | Performance evaluation                 |
+| Sales Analysis         | Revenue and operational trends         |
+
+---
+
+## Action Group: Add Employee
+
+Creates employees using either:
+
+* Natural language commands
+* Employee Management UI
+
+Example:
+
+```text
+Add a new employee named Daniel Cohen, age 24, Sales Associate in Tel Aviv.
+```
+
+---
+
+## Action Group: Knowledge Base Sync
+
+Automatically updates the Bedrock Knowledge Base whenever business data changes.
+
+---
+
+# Technologies Used
+
+| Component            | Technology                    |
+| -------------------- | ----------------------------- |
+| Frontend             | React + Vite                  |
+| Backend              | Flask                         |
+| AI Platform          | Amazon Bedrock                |
+| Foundation Model     | Claude                        |
+| AI Agent             | Amazon Bedrock Agent          |
+| Knowledge Base       | Amazon Bedrock Knowledge Base |
+| Action Groups        | AWS Lambda                    |
+| Data Processing      | Pandas                        |
+| Storage              | Amazon S3                     |
+| Cloud Infrastructure | Amazon EC2                    |
+| Containerization     | Docker                        |
+| AWS SDK              | boto3                         |
+| Version Control      | GitHub                        |
+
+---
+
+# AWS Services Used
 
 * Amazon Bedrock Agent
 * Amazon Bedrock Knowledge Base
@@ -175,7 +328,7 @@ Production deployment is hosted on Amazon EC2 and integrated with Amazon Bedrock
 
 ---
 
-## Project Structure
+# Project Structure
 
 ```text
 salesinsight-ai/
@@ -185,6 +338,7 @@ salesinsight-ai/
 │   │   ├── bedrock_agent_service.py
 │   │   ├── s3_data_loader.py
 │   │   └── csv_to_documents.py
+│   │
 │   └── tools/
 │       └── business_analysis_tools.py
 │
@@ -192,7 +346,8 @@ salesinsight-ai/
 │   └── src/
 │       ├── components/
 │       │   ├── AskSection.jsx
-│       │   └── EmployeeSection.jsx
+│       │   ├── EmployeeSection.jsx
+│       │   └── UploadSection.jsx
 │
 ├── Dockerfile
 ├── docker-compose.yml
@@ -202,21 +357,78 @@ salesinsight-ai/
 
 ---
 
-## Future Improvements
+# Running the Project
 
-* Employee deletion Action Group
-* Employee update Action Group
-* Automated KPI dashboards
-* Branch forecasting models
-* Real-time operational alerts
-* Multi-store support
+## Backend
+
+```bash
+cd backend
+pip install -r requirements.txt
+python app.py
+```
+
+## Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
 ---
 
-## Author
+## Docker
 
-Aviv Malul
+```bash
+docker build -t salesinsight-ai .
+docker run -p 5000:5000 salesinsight-ai
+```
+
+---
+
+# Demonstrated Course Requirements
+
+✅ Flask Application
+
+✅ Retrieval-Augmented Generation (RAG)
+
+✅ Amazon Bedrock Agent
+
+✅ Action Groups / Tool Usage
+
+✅ AWS Lambda Integration
+
+✅ Pandas Data Processing
+
+✅ Docker
+
+✅ GitHub Repository
+
+✅ Cloud Deployment
+
+✅ Live AI Demonstration
+
+---
+
+# Future Improvements
+
+* Employee Update Action Group
+* Employee Delete Action Group
+* Multi-session Chat History
+* KPI Dashboards
+* Forecasting Models
+* Real-Time Alerts
+* Mobile Application
+
+---
+
+# Author
+
+**Aviv Malul**
+
+B.Sc. Computer Science
 
 Software Developer | AI & Cloud Enthusiast
 
 Oz VeRuach – Amazon Bedrock Project
+

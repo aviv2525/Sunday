@@ -16,7 +16,7 @@ function getBranchCity(b) {
   return b.branch_city ?? b.city ?? "";
 }
 
-export default function EmployeeSection({ onClose }) {
+export default function EmployeeSection({ onClose, onEmployeeAdded }) {
   const [password, setPassword] = useState("");
   const [authenticated, setAuthenticated] = useState(false);
   const [authError, setAuthError] = useState(false);
@@ -93,6 +93,7 @@ export default function EmployeeSection({ onClose }) {
         setForm(EMPTY_FORM);
         setAddOpen(false);
         fetchEmployees();
+        onEmployeeAdded?.();
       } else {
         setNotice({ ok: false, message: data.error || `Server error ${res.status}` });
       }

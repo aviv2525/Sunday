@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback, Fragment } from "react";
 import AskSection from "./components/AskSection";
 import EmployeeSection from "./components/EmployeeSection";
 import "./App.css";
@@ -20,7 +20,77 @@ const NAV_ITEMS = [
   { href: "#aws",       label: "AWS Flow",  icon: "⬡" },
 ];
 
-function SidebarUpload() {
+// Smoothly counts from previous value to new value
+function AnimatedNumber({ value }) {
+  const [displayed, setDisplayed] = useState(0);
+  const prevRef = useRef(0);
+  const rafRef = useRef(null);
+
+  useEffect(() => {
+    const end = value ?? 0;
+    const start = prevRef.current;
+    if (end === start) return;
+
+    const duration = 700;
+    const startTime = performance.now();
+
+    cancelAnimationFrame(rafRef.current);
+    const tick = (now) => {
+      const t = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplayed(Math.round(start + (end - start) * eased));
+      if (t < 1) {
+        rafRef.current = requestAnimationFrame(tick);
+      } else {
+        prevRef.current = end;
+      }
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [value]);
+
+  return <>{displayed}</>;
+}
+
+// Stat card with pulse animation when its numeric value changes
+function StatCard({ label, value, sub, accent, icon, animate }) {
+  const [pulse, setPulse] = useState(false);
+  const prevRef = useRef(null);
+
+  useEffect(() => {
+    if (
+      typeof prevRef.current === "number" &&
+      typeof value === "number" &&
+      value !== prevRef.current
+    ) {
+      setPulse(true);
+      const t = setTimeout(() => setPulse(false), 700);
+      prevRef.current = value;
+      return () => clearTimeout(t);
+    }
+    prevRef.current = value;
+  }, [value]);
+
+  return (
+    <div
+      className={`stat-card${pulse ? " stat-card-pulse" : ""}`}
+      style={{ "--accent-color": accent }}
+    >
+      <div className="stat-icon" style={{ background: `${accent}18`, color: accent }}>{icon}</div>
+      <p>{label}</p>
+      <h3>
+        {!animate
+          ? value
+          : value === null
+            ? "…"
+            : <AnimatedNumber value={value} />}
+      </h3>
+      <span>{sub}</span>
+    </div>
+  );
+}
+
+function SidebarUpload({ onUploaded }) {
   const [uploading, setUploading] = useState(false);
   const [uploaded, setUploaded] = useState([]);
   const [notice, setNotice] = useState(null);
@@ -40,6 +110,7 @@ function SidebarUpload() {
         const newCats = data.uploaded ?? [];
         setUploaded((prev) => [...new Set([...prev, ...newCats])]);
         setNotice({ ok: true, message: `${newCats.length} file(s) uploaded` });
+        onUploaded?.();
       } else {
         setNotice({ ok: false, message: data.error || "Upload failed." });
       }
@@ -87,26 +158,17 @@ function SidebarUpload() {
   );
 }
 
-function SystemStatus() {
-  const [api, setApi] = useState("checking");
-  const [fileCount, setFileCount] = useState(null);
-
-  useEffect(() => {
-    fetch("/uploads/status")
-      .then((r) => r.json())
-      .then((d) => { setApi("connected"); setFileCount(d.count ?? 0); })
-      .catch(() => setApi("offline"));
-  }, []);
-
+// Receives live counts from App instead of fetching independently
+function SystemStatus({ fileCount, apiStatus }) {
   const rows = [
     {
       label: "Flask API",
-      value: api === "connected" ? "Connected" : api === "checking" ? "Checking…" : "Offline",
-      color: api === "connected" ? "green" : api === "checking" ? "yellow" : "red",
+      value: apiStatus === "connected" ? "Connected" : apiStatus === "checking" ? "Checking…" : "Offline",
+      color: apiStatus === "connected" ? "green" : apiStatus === "checking" ? "yellow" : "red",
     },
     {
       label: "S3 Files",
-      value: fileCount === null ? "…" : `${fileCount} / 8`,
+      value: fileCount === null ? "…" : <AnimatedNumber value={fileCount} />,
       color: "blue",
     },
     {
@@ -132,19 +194,12 @@ function SystemStatus() {
   );
 }
 
-const STAT_CARDS = [
-  { label: "Branches",     value: "8",       sub: "Across multiple regions",  accent: "#2563eb", icon: "◈" },
-  { label: "Employees",    value: "82",      sub: "Assigned to branches",     accent: "#7c3aed", icon: "◉" },
-  { label: "Data Sources", value: "8",       sub: "CSV files uploaded to S3", accent: "#0891b2", icon: "⊞" },
-  { label: "AI Layer",     value: "Bedrock", sub: "Agent + Knowledge Base",  accent: "#059669", icon: "✦" },
-];
-
 const FLOW_STEPS = [
-  { label: "CSV Files",      icon: "⊞", step: "01" },
-  { label: "S3 Bucket",      icon: "☁", step: "02" },
-  { label: "Bedrock Agent",  icon: "✦", step: "03" },
-  { label: "Flask API",      icon: "⚙", step: "04" },
-  { label: "React UI",       icon: "◈", step: "05" },
+  { label: "CSV Files",     icon: "⊞", step: "01" },
+  { label: "S3 Bucket",     icon: "☁", step: "02" },
+  { label: "Bedrock Agent", icon: "✦", step: "03" },
+  { label: "Flask API",     icon: "⚙", step: "04" },
+  { label: "React UI",      icon: "◈", step: "05" },
 ];
 
 function App() {
@@ -152,15 +207,56 @@ function App() {
   const [darkMode, setDarkMode] = useState(
     () => localStorage.getItem("darkMode") === "true"
   );
+  const [employeeCount, setEmployeeCount] = useState(null);
+  const [fileCount, setFileCount] = useState(null);
+  const [apiStatus, setApiStatus] = useState("checking");
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
     localStorage.setItem("darkMode", darkMode);
   }, [darkMode]);
 
+  const fetchEmployeeCount = useCallback(async () => {
+    try {
+      const res = await fetch("/employees");
+      const data = await res.json();
+      setEmployeeCount((data.employees ?? []).length);
+    } catch {
+      // keep previous count on error
+    }
+  }, []);
+
+  const fetchFileCount = useCallback(async () => {
+    try {
+      const res = await fetch("/uploads/status");
+      const data = await res.json();
+      setFileCount(data.count ?? 0);
+      setApiStatus("connected");
+    } catch {
+      setApiStatus("offline");
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchEmployeeCount();
+    fetchFileCount();
+  }, [fetchEmployeeCount, fetchFileCount]);
+
+  const statCards = [
+    { label: "Branches",     value: 8,             sub: "Across multiple regions",  accent: "#2563eb", icon: "◈", animate: false },
+    { label: "Employees",    value: employeeCount,  sub: "Assigned to branches",     accent: "#7c3aed", icon: "◉", animate: true  },
+    { label: "Data Sources", value: fileCount,      sub: "CSV files uploaded to S3", accent: "#0891b2", icon: "⊞", animate: true  },
+    { label: "AI Layer",     value: "Bedrock",      sub: "Agent + Knowledge Base",   accent: "#059669", icon: "✦", animate: false },
+  ];
+
   return (
     <div className="app-shell">
-      {employeeOpen && <EmployeeSection onClose={() => setEmployeeOpen(false)} />}
+      {employeeOpen && (
+        <EmployeeSection
+          onClose={() => setEmployeeOpen(false)}
+          onEmployeeAdded={fetchEmployeeCount}
+        />
+      )}
 
       <aside className="sidebar">
         <div className="logo">
@@ -188,7 +284,7 @@ function App() {
 
           <div className="nav-divider" />
           <span className="nav-section-label">Data Upload</span>
-          <SidebarUpload />
+          <SidebarUpload onUploaded={fetchFileCount} />
         </nav>
 
         <div className="sidebar-footer">
@@ -212,17 +308,12 @@ function App() {
             <p>AI-powered decision support for retail chains, branch managers, and business owners.</p>
           </div>
 
-          <SystemStatus />
+          <SystemStatus fileCount={fileCount} apiStatus={apiStatus} />
         </section>
 
         <section className="stats-grid">
-          {STAT_CARDS.map(({ label, value, sub, accent, icon }) => (
-            <div key={label} className="stat-card" style={{ "--accent-color": accent }}>
-              <div className="stat-icon" style={{ background: `${accent}18`, color: accent }}>{icon}</div>
-              <p>{label}</p>
-              <h3>{value}</h3>
-              <span>{sub}</span>
-            </div>
+          {statCards.map((card) => (
+            <StatCard key={card.label} {...card} />
           ))}
         </section>
 
@@ -234,14 +325,14 @@ function App() {
           <h2>AWS Project Flow</h2>
           <div className="flow-grid">
             {FLOW_STEPS.map(({ label, icon, step }, i) => (
-              <>
-                <div key={label} className="flow-step">
+              <Fragment key={label}>
+                <div className="flow-step">
                   <span className="flow-step-num">{step}</span>
                   <span className="flow-step-icon">{icon}</span>
                   <span className="flow-step-label">{label}</span>
                 </div>
-                {i < FLOW_STEPS.length - 1 && <span key={`arrow-${i}`} className="flow-arrow">→</span>}
-              </>
+                {i < FLOW_STEPS.length - 1 && <span className="flow-arrow">→</span>}
+              </Fragment>
             ))}
           </div>
         </section>

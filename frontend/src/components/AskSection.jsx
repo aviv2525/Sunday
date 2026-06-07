@@ -1,9 +1,12 @@
 import { useState, useRef } from 'react'
+import ReactMarkdown from "react-markdown"
+
 
 const EXAMPLE_QUESTIONS = [
   'Who should I schedule on Wednesday in Tel Aviv Branch?',
   'Which employees work best together in the Tel Aviv Branch?',
   'Which employees is the strongest promotion candidate?',
+  'Was there any cash shostrongest promotion candidate?',
   'Was there any cash shortage this week in the Tel Aviv Branch?',
   'Who had the best sales performance in the Ramat Gan Branch this month?',
   'Is employee X a strong candidate for promotion to branch manager in the Tel Aviv Branch?'
@@ -113,7 +116,9 @@ export default function AskSection() {
               </button>
             )}
           </div>
-          <p className="answer-text">{answer}</p>
+          <div className="answer-text">
+            <ReactMarkdown>{String(answer || '')}</ReactMarkdown>
+          </div>
         </div>
       )}
     </section>
