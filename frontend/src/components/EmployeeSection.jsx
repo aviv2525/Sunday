@@ -1,24 +1,19 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 const ROLES = ["Cashier", "Team Leader", "Branch Manager", "Stock Controller", "Sales Associate"];
-const STATUSES = ["Active", "Inactive", "On Leave"];
 const GENDERS = ["Male", "Female", "Other"];
+const FALLBACK_CITIES = ["Tel Aviv", "Ramat Gan", "Rishon LeZion", "Jerusalem", "Haifa", "Beer Sheva", "Netanya", "Eilat"];
 
 const EMPTY_FORM = {
   full_name: "",
   gender: "Male",
   age: "",
   role: "",
-  branch_id: "",
   branch_city: "",
-  tenure_months: "",
-  performance_score: "",
-  status: "Active",
 };
 
-// branch_city → branch_id lookup, built from /branches response
-function buildCityMap(branches) {
-  return Object.fromEntries(branches.map((b) => [b.branch_city, b.branch_id]));
+function getBranchCity(b) {
+  return b.branch_city ?? b.city ?? "";
 }
 
 export default function EmployeeSection({ onClose }) {
@@ -28,7 +23,6 @@ export default function EmployeeSection({ onClose }) {
 
   const [employees, setEmployees] = useState([]);
   const [branches, setBranches] = useState([]);
-  const [cityMap, setCityMap] = useState({});
   const [loading, setLoading] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -40,11 +34,9 @@ export default function EmployeeSection({ onClose }) {
     try {
       const res = await fetch("/branches");
       const data = await res.json();
-      const list = data.branches ?? [];
-      setBranches(list);
-      setCityMap(buildCityMap(list));
+      setBranches(data.branches ?? []);
     } catch {
-      // branches list unavailable — form still works with manual input fallback
+      // branches list unavailable — form still works with manual text input
     }
   };
 
@@ -53,9 +45,13 @@ export default function EmployeeSection({ onClose }) {
     try {
       const res = await fetch("/employees");
       const data = await res.json();
-      setEmployees(data.employees ?? []);
-    } catch {
-      setNotice({ ok: false, message: "Could not load employees." });
+      if (!res.ok) {
+        setNotice({ ok: false, message: data.error || `Server error ${res.status}` });
+      } else {
+        setEmployees(data.employees ?? []);
+      }
+    } catch (err) {
+      setNotice({ ok: false, message: `Could not load employees: ${err.message}` });
     } finally {
       setLoading(false);
     }
@@ -66,6 +62,7 @@ export default function EmployeeSection({ onClose }) {
     if (password === "manager") {
       setAuthenticated(true);
       fetchEmployees();
+      fetchBranches();
     } else {
       setAuthError(true);
       setPassword("");
@@ -73,15 +70,6 @@ export default function EmployeeSection({ onClose }) {
   };
 
   const field = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
-
-  const handleCityChange = (e) => {
-    const city = e.target.value;
-    setForm((f) => ({
-      ...f,
-      branch_city: city,
-      branch_id: cityMap[city] ?? "",
-    }));
-  };
 
   const handleAdd = async (e) => {
     e.preventDefault();
@@ -92,11 +80,11 @@ export default function EmployeeSection({ onClose }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...form,
+          full_name: form.full_name,
+          gender: form.gender,
           age: Number(form.age),
-          branch_id: Number(form.branch_id),
-          tenure_months: Number(form.tenure_months),
-          performance_score: parseFloat(form.performance_score),
+          role: form.role,
+          branch_city: form.branch_city,
         }),
       });
       const data = await res.json();
@@ -106,10 +94,10 @@ export default function EmployeeSection({ onClose }) {
         setAddOpen(false);
         fetchEmployees();
       } else {
-        setNotice({ ok: false, message: data.error || "Failed to add employee." });
+        setNotice({ ok: false, message: data.error || `Server error ${res.status}` });
       }
-    } catch {
-      setNotice({ ok: false, message: "Could not reach server." });
+    } catch (err) {
+      setNotice({ ok: false, message: `Could not reach server: ${err.message}` });
     } finally {
       setSaving(false);
     }
@@ -128,8 +116,8 @@ export default function EmployeeSection({ onClose }) {
       } else {
         setNotice({ ok: false, message: data.error || "Failed to delete." });
       }
-    } catch {
-      setNotice({ ok: false, message: "Could not reach server." });
+    } catch (err) {
+      setNotice({ ok: false, message: `Could not reach server: ${err.message}` });
     } finally {
       setDeletingId(null);
     }
@@ -202,50 +190,28 @@ export default function EmployeeSection({ onClose }) {
                   </label>
                   <label>
                     Age
-                    <input type="number" required min={18} max={70} value={form.age} onChange={field("age")} placeholder="e.g. 28" />
+                    <input type="number" required min={18} max={70} step={1} value={form.age} onChange={field("age")} placeholder="e.g. 28" />
                   </label>
                   <label>
                     Role
-                    <input required value={form.role} onChange={field("role")} placeholder="e.g. Cashier" list="roles-list" />
-                    <datalist id="roles-list">
-                      {ROLES.map((r) => <option key={r} value={r} />)}
-                    </datalist>
+                    <select required value={form.role} onChange={field("role")}>
+                      <option value="">Select role…</option>
+                      {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
+                    </select>
                   </label>
                   <label>
                     Branch City
-                    {branches.length > 0 ? (
-                      <select required value={form.branch_city} onChange={handleCityChange}>
-                        <option value="">Select city…</option>
-                        {branches.map((b) => (
-                          <option key={b.branch_id} value={b.branch_city}>{b.branch_city}</option>
-                        ))}
-                      </select>
-                    ) : (
-                      <input required value={form.branch_city} onChange={field("branch_city")} placeholder="e.g. Tel Aviv" />
-                    )}
-                  </label>
-                  <label style={{ opacity: 0.5 }}>
-                    Branch ID
-                    <input
-                      readOnly
-                      value={form.branch_id || "auto"}
-                      tabIndex={-1}
-                      style={{ cursor: "default", background: "rgba(0,0,0,0.04)" }}
-                    />
-                  </label>
-                  <label>
-                    Tenure (months)
-                    <input type="number" required min={0} value={form.tenure_months} onChange={field("tenure_months")} placeholder="e.g. 12" />
-                  </label>
-                  <label>
-                    Performance Score
-                    <input type="number" required min={0} max={5} step={0.1} value={form.performance_score} onChange={field("performance_score")} placeholder="0.0 – 5.0" />
-                  </label>
-                  <label>
-                    Status
-                    <select value={form.status} onChange={field("status")}>
-                      {STATUSES.map((s) => <option key={s}>{s}</option>)}
-                    </select>
+                    {(() => {
+                      const cities = branches.length > 0
+                        ? branches.map((b) => getBranchCity(b)).filter(Boolean)
+                        : FALLBACK_CITIES;
+                      return (
+                        <select required value={form.branch_city} onChange={field("branch_city")}>
+                          <option value="">Select city…</option>
+                          {cities.map((city) => <option key={city} value={city}>{city}</option>)}
+                        </select>
+                      );
+                    })()}
                   </label>
                 </div>
                 <button className="primary-btn" type="submit" disabled={saving} style={{ marginTop: 16 }}>

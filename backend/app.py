@@ -6,15 +6,16 @@ from pathlib import Path
 from io import StringIO, BytesIO
 import boto3
 import pandas as pd
+import json
 import os
 import sys
-from services.bedrock_kb_service import query_knowledge_base
+# from tools.business_analysis_tools import get_promotion_candidates
 from services.bedrock_agent_service import query_agent
-from tools.business_analysis_tools import get_promotion_candidates
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 
 REACT_BUILD_DIR = os.path.join(os.path.dirname(__file__), "static", "react")
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
@@ -22,26 +23,6 @@ load_dotenv(BASE_DIR / ".env")
 app = Flask(__name__)
 CORS(app)
 
-
-# @app.route("/ask", methods=["POST"])
-# def ask():
-#     try:
-#         data = request.get_json()
-#         question = data.get("question", "")
-
-#         if not question.strip():
-#             return jsonify({"error": "Question is required"}), 400
-
-#         answer = query_knowledge_base(question)
-
-#         return jsonify({
-#             "answer": answer
-#         })
-
-#     except Exception as e:
-#         return jsonify({
-#             "error": str(e)
-#         }), 500
 
 @app.route("/ask", methods=["POST"])
 def ask():
@@ -53,12 +34,12 @@ def ask():
             return jsonify({"error": "Question is required"}), 400
 
         answer = query_agent(question)
-
         return jsonify({
             "answer": answer
         })
 
     except Exception as e:
+        print("ASK ERROR:", repr(e))
         return jsonify({
             "error": str(e)
         }), 500
@@ -97,6 +78,7 @@ print("AWS_REGION:", AWS_REGION)
 print("S3_BUCKET_NAME:", S3_BUCKET_NAME)
 
 s3_client = boto3.client("s3", region_name=AWS_REGION)
+lambda_client = boto3.client("lambda", region_name=AWS_REGION)
 
 
 @app.route("/", defaults={"path": ""})
@@ -220,85 +202,71 @@ def upload_files():
         return jsonify({"error": str(e)}), 500
 
 
+@app.route("/debug/agent")
+def debug_agent():
+    return jsonify({
+        "BEDROCK_AGENT_ID": os.getenv("BEDROCK_AGENT_ID"),
+        "BEDROCK_AGENT_ALIAS_ID": os.getenv("BEDROCK_AGENT_ALIAS_ID")
+    })
+
+
 @app.route("/employees/add", methods=["POST"])
 def add_employee():
     try:
         data = request.get_json()
+        print("[/employees/add] Incoming request:", data)
 
-        required_fields = [
-            "full_name",
-            "gender",
-            "age",
-            "role",
-            "branch_id",
-            "branch_city",
-            "tenure_months",
-            "performance_score",
-            "status",
-        ]
-
-        missing = [field for field in required_fields if field not in data]
-
+        required_fields = ["full_name", "gender", "age", "role", "branch_city"]
+        missing = [f for f in required_fields if not data.get(f) and data.get(f) != 0]
         if missing:
-            return jsonify({
-                "error": "Missing required fields",
-                "missing_fields": missing,
-            }), 400
+            return jsonify({"error": "Missing required fields", "missing": missing}), 400
 
-        s3_key = "raw/employees.csv"
-
-        obj = s3_client.get_object(
-            Bucket=S3_BUCKET_NAME,
-            Key=s3_key
-        )
-
-        csv_content = obj["Body"].read().decode("utf-8-sig")
-        df = pd.read_csv(StringIO(csv_content))
-
-        next_employee_id = int(df["employee_id"].max()) + 1
-
-        new_employee = {
-            "employee_id": next_employee_id,
-            "full_name": data["full_name"],
-            "gender": data["gender"],
-            "age": int(data["age"]),
-            "role": data["role"],
-            "branch_id": int(data["branch_id"]),
-            "branch_city": data["branch_city"],
-            "tenure_months": int(data["tenure_months"]),
-            "performance_score": float(data["performance_score"]),
-            "status": data["status"],
+        payload = {
+            "messageVersion": "1.0",
+            "actionGroup": "ui_employee_management",
+            "function": "add_employee-user2",
+            "parameters": [
+                {"name": "full_name",   "type": "string", "value": str(data["full_name"])},
+                {"name": "gender",      "type": "string", "value": str(data["gender"])},
+                {"name": "age",         "type": "number", "value": str(int(data["age"]))},
+                {"name": "role",        "type": "string", "value": str(data["role"])},
+                {"name": "branch_city", "type": "string", "value": str(data["branch_city"])},
+            ],
+            "sessionAttributes": {},
+            "promptSessionAttributes": {},
         }
+        print("[/employees/add] Lambda payload:", payload)
 
-        df = pd.concat([df, pd.DataFrame([new_employee])], ignore_index=True)
-
-        csv_buffer = StringIO()
-        df.to_csv(csv_buffer, index=False)
-
-        s3_client.put_object(
-            Bucket=S3_BUCKET_NAME,
-            Key=s3_key,
-            Body=csv_buffer.getvalue(),
-            ContentType="text/csv",
+        response = lambda_client.invoke(
+            FunctionName="action_group_add_employee-user2-zqcod",
+            InvocationType="RequestResponse",
+            Payload=json.dumps(payload),
         )
 
-        return jsonify({
-            "message": "Employee added successfully",
-            "employee": new_employee,
-            "s3_file": s3_key,
-        })
+        result = json.loads(response["Payload"].read())
+        print("[/employees/add] Lambda result:", result)
+
+        if response.get("FunctionError"):
+            error_msg = result.get("errorMessage", "Lambda execution failed")
+            print("[/employees/add] Lambda error:", error_msg)
+            return jsonify({"error": error_msg}), 500
+
+        return jsonify({"message": "Employee added successfully", "lambda_result": result})
 
     except Exception as e:
+        print("[/employees/add] Exception:", repr(e))
         return jsonify({"error": str(e)}), 500
 
 
 @app.route("/branches", methods=["GET"])
 def get_branches():
     try:
-        obj = s3_client.get_object(Bucket=S3_BUCKET_NAME, Key="raw/branches.csv")
+        obj = s3_client.get_object(
+            Bucket=S3_BUCKET_NAME, Key="raw/branches.csv")
         csv_content = obj["Body"].read().decode("utf-8-sig")
         df = pd.read_csv(StringIO(csv_content))
-        branches = df[["branch_id", "branch_city"]].drop_duplicates().sort_values("branch_id")
+        branches = df[["branch_id", "branch_city"]
+                      ].drop_duplicates().sort_values("branch_id")
         return jsonify({"branches": branches.to_dict(orient="records")})
     except Exception as e:
         return jsonify({"error": str(e)}), 500
@@ -316,6 +284,8 @@ def get_employees():
 
         csv_content = obj["Body"].read().decode("utf-8-sig")
         df = pd.read_csv(StringIO(csv_content))
+        df[df.select_dtypes(include="number").columns] = df.select_dtypes(include="number").fillna(0)
+        df = df.fillna("")
 
         return jsonify({
             "employees": df.to_dict(orient="records")
