@@ -35,17 +35,10 @@ def ensure_file_exists_locally(filename: str, local_dir: Path, s3_prefix: str = 
             should_download = True
 
     if should_download:
-        print(f"Downloading {s3_key} from S3...")
-
         s3_client.download_file(
             S3_BUCKET_NAME,
             s3_key,
             str(local_path)
         )
-    else:
-        print(f"Using local cached file: {local_path}")
 
     return local_path
-
-    if __name__ == "__main__":
-        print(get_promotion_candidates())

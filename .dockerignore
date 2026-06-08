@@ -10,6 +10,8 @@
 *.pem
 
 docker-compose*.yml
+package.json
+package-lock.json
 
 # Python
 **/__pycache__/
@@ -25,6 +27,7 @@ frontend/node_modules/
 frontend/dist/
 
 # Uploads
+uploads/
 backend/uploads/
 
 # Generated files

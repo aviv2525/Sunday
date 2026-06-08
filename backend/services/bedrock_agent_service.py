@@ -27,15 +27,12 @@ def query_agent(question: str) -> str:
         agentId=BEDROCK_AGENT_ID,
         agentAliasId=BEDROCK_AGENT_ALIAS_ID,
         sessionId="salesinsight-debug-v1",
-        inputText=question,
-        enableTrace=True
+        inputText=question
     )
 
     answer = ""
 
     for event in response["completion"]:
-        print("AGENT EVENT:", event)
-
         if "chunk" in event:
             chunk = event["chunk"]
             answer += chunk["bytes"].decode("utf-8")
