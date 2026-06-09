@@ -356,6 +356,67 @@ def agent_action_add_employee():
         return jsonify({"error": str(e)}), 500
 
 
+@app.route("/dashboard", methods=["GET"])
+def get_dashboard_data():
+    result = {}
+
+    # Top products by revenue & profit (sales.csv)
+    try:
+        obj = s3_client.get_object(Bucket=S3_BUCKET_NAME, Key="raw/sales.csv")
+        sales_df = pd.read_csv(StringIO(obj["Body"].read().decode("utf-8-sig")))
+
+        grouped = (
+            sales_df.groupby(["product_name", "category"])
+            .agg(
+                total_sales=("total_sales_ils", "sum"),
+                total_profit=("gross_profit_ils", "sum"),
+                quantity=("quantity", "sum"),
+            )
+            .reset_index()
+        )
+
+        result["top_by_sales"] = (
+            grouped.sort_values("total_sales", ascending=False)
+            .head(5)
+            .to_dict(orient="records")
+        )
+        result["top_by_profit"] = (
+            grouped.sort_values("total_profit", ascending=False)
+            .head(5)
+            .to_dict(orient="records")
+        )
+    except Exception:
+        result["top_by_sales"] = []
+        result["top_by_profit"] = []
+
+    # Branch monthly revenue (branches.csv)
+    try:
+        obj = s3_client.get_object(Bucket=S3_BUCKET_NAME, Key="raw/branches.csv")
+        branches_df = pd.read_csv(StringIO(obj["Body"].read().decode("utf-8-sig")))
+        branch_data = (
+            branches_df[["city", "monthly_revenue_ils", "employee_count"]]
+            .sort_values("monthly_revenue_ils", ascending=False)
+        )
+        result["branch_revenue"] = branch_data.to_dict(orient="records")
+    except Exception:
+        result["branch_revenue"] = []
+
+    # Employee status distribution (employees.csv)
+    try:
+        obj = s3_client.get_object(Bucket=S3_BUCKET_NAME, Key="raw/employees.csv")
+        emp_df = pd.read_csv(StringIO(obj["Body"].read().decode("utf-8-sig")))
+        emp_df = emp_df.fillna("")
+        status_counts = emp_df["status"].str.lower().value_counts().reset_index()
+        status_counts.columns = ["status", "count"]
+        result["employee_status"] = status_counts.to_dict(orient="records")
+        result["employee_total"] = len(emp_df)
+    except Exception:
+        result["employee_status"] = []
+        result["employee_total"] = 0
+
+    return jsonify(result)
+
+
 @app.route("/uploads/status", methods=["GET"])
 def uploads_status():
     try:

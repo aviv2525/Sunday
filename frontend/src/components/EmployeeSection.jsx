@@ -127,10 +127,11 @@ export default function EmployeeSection({ onClose, onEmployeeAdded }) {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} title="Close">✕</button>
 
         {!authenticated ? (
-          <div className="modal-auth">
+          <>
+            <button className="modal-close" onClick={onClose} title="Close">✕</button>
+            <div className="modal-auth">
             <div className="modal-auth-icon">◉</div>
             <h2>Employee Management</h2>
             <p>Enter manager password to access employee data</p>
@@ -149,6 +150,7 @@ export default function EmployeeSection({ onClose, onEmployeeAdded }) {
               </button>
             </form>
           </div>
+          </>
         ) : (
           <>
             <div className="section-heading">
@@ -167,6 +169,7 @@ export default function EmployeeSection({ onClose, onEmployeeAdded }) {
                 >
                   {addOpen ? "✕ Cancel" : "+ Add Employee"}
                 </button>
+                <button className="modal-close" onClick={onClose} title="Close" style={{ position: "static", flexShrink: 0 }}>✕</button>
               </div>
             </div>
 

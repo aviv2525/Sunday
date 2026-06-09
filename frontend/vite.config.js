@@ -10,6 +10,8 @@ export default defineConfig({
       "/ask": "http://127.0.0.1:5000",
       "/employees/add": "http://127.0.0.1:5000",
       "/upload": "http://127.0.0.1:5000",
+      "/dashboard": "http://127.0.0.1:5000",
+      "/uploads": "http://127.0.0.1:5000",
     },
   },
 });

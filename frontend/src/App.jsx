@@ -1,6 +1,7 @@
-import { useState, useRef, useEffect, useCallback, Fragment } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import AskSection from "./components/AskSection";
 import EmployeeSection from "./components/EmployeeSection";
+import Dashboard from "./components/Dashboard";
 import "./App.css";
 
 const KNOWN_FIELDS = [
@@ -17,7 +18,6 @@ const NAV_ITEMS = [
   { href: "#overview",  label: "Overview",  icon: "◈" },
   { href: "#ask",       label: "Ask AI",    icon: "✦" },
   { href: "#employees", label: "Employees", icon: "◉" },
-  { href: "#aws",       label: "AWS Flow",  icon: "⬡" },
 ];
 
 // Smoothly counts from previous value to new value
@@ -194,13 +194,6 @@ function SystemStatus({ fileCount, apiStatus }) {
   );
 }
 
-const FLOW_STEPS = [
-  { label: "CSV Files",     icon: "⊞", step: "01" },
-  { label: "S3 Bucket",     icon: "☁", step: "02" },
-  { label: "Bedrock Agent", icon: "✦", step: "03" },
-  { label: "Flask API",     icon: "⚙", step: "04" },
-  { label: "React UI",      icon: "◈", step: "05" },
-];
 
 function App() {
   const [employeeOpen, setEmployeeOpen] = useState(false);
@@ -243,10 +236,9 @@ function App() {
   }, [fetchEmployeeCount, fetchFileCount]);
 
   const statCards = [
-    { label: "Branches",     value: 8,             sub: "Across multiple regions",  accent: "#2563eb", icon: "◈", animate: false },
-    { label: "Employees",    value: employeeCount,  sub: "Assigned to branches",     accent: "#7c3aed", icon: "◉", animate: true  },
-    { label: "Data Sources", value: fileCount,      sub: "CSV files uploaded to S3", accent: "#0891b2", icon: "⊞", animate: true  },
-    { label: "AI Layer",     value: "Bedrock",      sub: "Agent + Knowledge Base",   accent: "#059669", icon: "✦", animate: false },
+    { label: "Branches",     value: 8,            sub: "Across multiple regions",  accent: "#2563eb", icon: "◈", animate: false },
+    { label: "Employees",    value: employeeCount, sub: "Assigned to branches",     accent: "#7c3aed", icon: "◉", animate: true  },
+    { label: "Data Sources", value: fileCount,     sub: "CSV files uploaded to S3", accent: "#0891b2", icon: "⊞", animate: true  },
   ];
 
   return (
@@ -321,21 +313,7 @@ function App() {
           <AskSection />
         </section>
 
-        <section className="card aws-flow" id="aws">
-          <h2>AWS Project Flow</h2>
-          <div className="flow-grid">
-            {FLOW_STEPS.map(({ label, icon, step }, i) => (
-              <Fragment key={label}>
-                <div className="flow-step">
-                  <span className="flow-step-num">{step}</span>
-                  <span className="flow-step-icon">{icon}</span>
-                  <span className="flow-step-label">{label}</span>
-                </div>
-                {i < FLOW_STEPS.length - 1 && <span className="flow-arrow">→</span>}
-              </Fragment>
-            ))}
-          </div>
-        </section>
+        <Dashboard />
       </main>
     </div>
   );
