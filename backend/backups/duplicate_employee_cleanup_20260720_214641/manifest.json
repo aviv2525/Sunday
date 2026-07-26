@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-07-20T21:46:41.453721+00:00",
+  "dynamodb_tables": {
+    "Employees": 84,
+    "QuestionnaireAnswers": 2158,
+    "DigitalTwins": 83,
+    "ScoringConfig": 1,
+    "Sequences": 4,
+    "ShiftPerformance": 3,
+    "ImportBatches": 1,
+    "WeeklyShiftSubmissions": 101,
+    "ShiftSubmissionBatches": 2,
+    "WeeklySchedulingCycles": 1,
+    "WeeklyScheduleRecommendations": 2,
+    "ShiftSimulations": 4
+  },
+  "csv_dirs": {
+    "data": [
+      ".gitkeep",
+      "employees.csv",
+      "employee_digital_twins.csv",
+      "owner_scoring_config.json",
+      "questionnaire_answers.csv",
+      "questionnaire_answers_wide.csv",
+      "questionnaire_catalog.csv"
+    ],
+    "backend_uploads": [
+      "branches.csv",
+      "daily_branch_cash.csv",
+      "employees.csv",
+      "sales.csv",
+      "shifts.csv",
+      "shift_requests.csv"
+    ]
+  }
+}

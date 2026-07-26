@@ -1,20 +1,5 @@
 import { useState } from "react";
-
-const ROLES = ["Cashier", "Team Leader", "Branch Manager", "Stock Controller", "Sales Associate"];
-const GENDERS = ["Male", "Female", "Other"];
-const FALLBACK_CITIES = ["Tel Aviv", "Ramat Gan", "Rishon LeZion", "Jerusalem", "Haifa", "Beer Sheva", "Netanya", "Eilat"];
-
-const EMPTY_FORM = {
-  full_name: "",
-  gender: "Male",
-  age: "",
-  role: "",
-  branch_city: "",
-};
-
-function getBranchCity(b) {
-  return b.branch_city ?? b.city ?? "";
-}
+import OnboardingWizard from "./OnboardingWizard";
 
 export default function EmployeeSection({ onClose, onEmployeeAdded }) {
   const [password, setPassword] = useState("");
@@ -22,23 +7,10 @@ export default function EmployeeSection({ onClose, onEmployeeAdded }) {
   const [authError, setAuthError] = useState(false);
 
   const [employees, setEmployees] = useState([]);
-  const [branches, setBranches] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [addOpen, setAddOpen] = useState(false);
-  const [form, setForm] = useState(EMPTY_FORM);
-  const [saving, setSaving] = useState(false);
+  const [wizardOpen, setWizardOpen] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
   const [notice, setNotice] = useState(null);
-
-  const fetchBranches = async () => {
-    try {
-      const res = await fetch("/branches");
-      const data = await res.json();
-      setBranches(data.branches ?? []);
-    } catch {
-      // branches list unavailable — form still works with manual text input
-    }
-  };
 
   const fetchEmployees = async () => {
     setLoading(true);
@@ -62,66 +34,37 @@ export default function EmployeeSection({ onClose, onEmployeeAdded }) {
     if (password === "manager") {
       setAuthenticated(true);
       fetchEmployees();
-      fetchBranches();
     } else {
       setAuthError(true);
       setPassword("");
     }
   };
 
-  const field = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
-
-  const handleAdd = async (e) => {
-    e.preventDefault();
-    setSaving(true);
-    setNotice(null);
-    try {
-      const res = await fetch("/employees/add", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          full_name: form.full_name,
-          gender: form.gender,
-          age: Number(form.age),
-          role: form.role,
-          branch_city: form.branch_city,
-        }),
-      });
-      const data = await res.json();
-      if (res.ok) {
-        setNotice({ ok: true, message: `"${form.full_name}" added successfully.` });
-        setForm(EMPTY_FORM);
-        setAddOpen(false);
-        fetchEmployees();
-        onEmployeeAdded?.();
-      } else {
-        setNotice({ ok: false, message: data.error || `Server error ${res.status}` });
-      }
-    } catch (err) {
-      setNotice({ ok: false, message: `Could not reach server: ${err.message}` });
-    } finally {
-      setSaving(false);
-    }
-  };
-
   const handleDelete = async (employeeId, name) => {
-    if (!window.confirm(`Delete employee "${name}"?`)) return;
+    if (!window.confirm(`Mark employee "${name}" as inactive?`)) return;
     setDeletingId(employeeId);
     setNotice(null);
     try {
       const res = await fetch(`/employees/${employeeId}`, { method: "DELETE" });
       const data = await res.json();
       if (res.ok) {
-        setNotice({ ok: true, message: `"${name}" deleted.` });
-        setEmployees((prev) => prev.filter((e) => e.employee_id !== employeeId));
+        setNotice({ ok: true, message: `"${name}" marked inactive.` });
+        fetchEmployees();
       } else {
-        setNotice({ ok: false, message: data.error || "Failed to delete." });
+        setNotice({ ok: false, message: data.error || "Failed to update employee." });
       }
     } catch (err) {
       setNotice({ ok: false, message: `Could not reach server: ${err.message}` });
     } finally {
       setDeletingId(null);
     }
+  };
+
+  const handleOnboardingComplete = () => {
+    setWizardOpen(false);
+    setNotice({ ok: true, message: "Employee onboarded successfully." });
+    fetchEmployees();
+    onEmployeeAdded?.();
   };
 
   return (
@@ -159,15 +102,15 @@ export default function EmployeeSection({ onClose, onEmployeeAdded }) {
                 <p>Manage your workforce across all branches.</p>
               </div>
               <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                {employees.length > 0 && (
+                {!wizardOpen && employees.length > 0 && (
                   <span className="pill">{employees.length} employees</span>
                 )}
                 <button
                   className="primary-btn"
-                  onClick={() => { setAddOpen((o) => !o); setNotice(null); }}
+                  onClick={() => { setWizardOpen((o) => !o); setNotice(null); }}
                   style={{ marginTop: 0, padding: "8px 18px", fontSize: 13 }}
                 >
-                  {addOpen ? "✕ Cancel" : "+ Add Employee"}
+                  {wizardOpen ? "✕ Cancel" : "+ Add Employee"}
                 </button>
                 <button className="modal-close" onClick={onClose} title="Close" style={{ position: "static", flexShrink: 0 }}>✕</button>
               </div>
@@ -179,55 +122,15 @@ export default function EmployeeSection({ onClose, onEmployeeAdded }) {
               </div>
             )}
 
-            {addOpen && (
-              <form onSubmit={handleAdd} className="emp-form">
-                <div className="emp-form-grid">
-                  <label>
-                    Full Name
-                    <input required value={form.full_name} onChange={field("full_name")} placeholder="e.g. Sara Cohen" />
-                  </label>
-                  <label>
-                    Gender
-                    <select value={form.gender} onChange={field("gender")}>
-                      {GENDERS.map((g) => <option key={g}>{g}</option>)}
-                    </select>
-                  </label>
-                  <label>
-                    Age
-                    <input type="number" required min={18} max={70} step={1} value={form.age} onChange={field("age")} placeholder="e.g. 28" />
-                  </label>
-                  <label>
-                    Role
-                    <select required value={form.role} onChange={field("role")}>
-                      <option value="">Select role…</option>
-                      {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
-                    </select>
-                  </label>
-                  <label>
-                    Branch City
-                    {(() => {
-                      const cities = branches.length > 0
-                        ? branches.map((b) => getBranchCity(b)).filter(Boolean)
-                        : FALLBACK_CITIES;
-                      return (
-                        <select required value={form.branch_city} onChange={field("branch_city")}>
-                          <option value="">Select city…</option>
-                          {cities.map((city) => <option key={city} value={city}>{city}</option>)}
-                        </select>
-                      );
-                    })()}
-                  </label>
-                </div>
-                <button className="primary-btn" type="submit" disabled={saving} style={{ marginTop: 16 }}>
-                  {saving ? "Saving…" : "Save Employee"}
-                </button>
-              </form>
-            )}
-
-            {loading ? (
+            {wizardOpen ? (
+              <OnboardingWizard
+                onCancel={() => setWizardOpen(false)}
+                onComplete={handleOnboardingComplete}
+              />
+            ) : loading ? (
               <div className="emp-empty">Loading employees…</div>
             ) : employees.length === 0 ? (
-              <div className="emp-empty">No employee data. Upload an employees CSV first.</div>
+              <div className="emp-empty">No employee data yet. Click "+ Add Employee" to onboard your first employee.</div>
             ) : (
               <div className="emp-table-wrap">
                 <table className="emp-table">
@@ -242,6 +145,8 @@ export default function EmployeeSection({ onClose, onEmployeeAdded }) {
                       <th>Gender</th>
                       <th>Tenure</th>
                       <th>Score</th>
+                      <th>Digital Twin Score</th>
+                      <th>Confidence</th>
                       <th>Status</th>
                       <th></th>
                     </tr>
@@ -261,19 +166,25 @@ export default function EmployeeSection({ onClose, onEmployeeAdded }) {
                           <span className="score-badge">{Number(emp.performance_score).toFixed(1)}</span>
                         </td>
                         <td>
+                          {emp.overall_twin_score != null ? Number(emp.overall_twin_score).toFixed(1) : "—"}
+                        </td>
+                        <td>
+                          {emp.profile_confidence != null ? `${Math.round(Number(emp.profile_confidence) * 100)}%` : "—"}
+                        </td>
+                        <td>
                           <span className={`status-badge status-${(emp.status ?? "").toLowerCase().replace(/\s+/g, "-")}`}>
                             {emp.status}
                           </span>
                         </td>
                         <td>
-                          {/* <button
+                          <button
                             className="delete-btn"
                             onClick={() => handleDelete(emp.employee_id, emp.full_name)}
-                            disabled={deletingId === emp.employee_id}
-                            title="Delete employee"
+                            disabled={deletingId === emp.employee_id || emp.status === "inactive"}
+                            title={emp.status === "inactive" ? "Already inactive" : "Mark inactive"}
                           >
                             {deletingId === emp.employee_id ? "…" : "✕"}
-                          </button> */}
+                          </button>
                         </td>
                       </tr>
                     ))}

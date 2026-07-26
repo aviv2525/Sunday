@@ -1,0 +1,240 @@
+{
+  "version": "1.0",
+  "description": "Deterministic scoring rubric for initial Digital Twin generation during employee onboarding. Each question belongs to exactly one of the 8 Digital Twin categories; a category's score is the plain average of its assigned questions' point values (0-100). Questions with ranked=false are descriptive/preference-only and contribute a flat neutral score regardless of the answer chosen. Scenario questions are ranked by standard retail best-practice (proactive, transparent, escalate-when-appropriate beats passive/delayed responses).",
+  "categories": [
+    "sales_readiness",
+    "customer_service",
+    "reliability",
+    "teamwork",
+    "initiative",
+    "availability",
+    "retention_intent",
+    "physical_readiness"
+  ],
+  "questions": {
+    "Q01": {
+      "category": "sales_readiness",
+      "ranked": false,
+      "scores": {
+        "Bachelor's degree": 70,
+        "Currently studying": 70,
+        "High school diploma": 70,
+        "Professional certificate": 70
+      }
+    },
+    "Q02": {
+      "category": "sales_readiness",
+      "ranked": true,
+      "scores": {
+        "Less than 6 months": 50,
+        "6-24 months": 72,
+        "More than 2 years": 90
+      }
+    },
+    "Q03": {
+      "category": "sales_readiness",
+      "ranked": true,
+      "scores": {
+        "Basic": 50,
+        "Intermediate": 70,
+        "Advanced": 90
+      }
+    },
+    "Q04": {
+      "category": "customer_service",
+      "ranked": true,
+      "scores": {
+        "Basic": 50,
+        "Intermediate": 70,
+        "Advanced": 90
+      }
+    },
+    "Q05": {
+      "category": "sales_readiness",
+      "ranked": true,
+      "scores": {
+        "Basic": 50,
+        "Intermediate": 70,
+        "Advanced": 90
+      }
+    },
+    "Q06": {
+      "category": "availability",
+      "ranked": true,
+      "scores": {
+        "3 shifts": 55,
+        "4 shifts": 72,
+        "5 shifts": 90
+      }
+    },
+    "Q07": {
+      "category": "availability",
+      "ranked": false,
+      "scores": {
+        "Evening": 75,
+        "Morning": 75
+      }
+    },
+    "Q08": {
+      "category": "availability",
+      "ranked": true,
+      "scores": {
+        "Available occasionally": 60,
+        "Available most weekends": 88
+      }
+    },
+    "Q09": {
+      "category": "retention_intent",
+      "ranked": true,
+      "scores": {
+        "6-12 months": 50,
+        "1-2 years": 72,
+        "More than 2 years": 90
+      }
+    },
+    "Q10": {
+      "category": "availability",
+      "ranked": true,
+      "scores": {
+        "Rarely available": 45,
+        "Sometimes available": 70,
+        "Usually available": 90
+      }
+    },
+    "Q11": {
+      "category": "customer_service",
+      "ranked": true,
+      "scores": {
+        "Ask open questions to understand the customer's needs": 88,
+        "Offer help and wait for the customer to respond": 65
+      }
+    },
+    "Q12": {
+      "category": "sales_readiness",
+      "ranked": true,
+      "scores": {
+        "Somewhat uncomfortable": 50,
+        "Comfortable": 72,
+        "Very comfortable": 90
+      }
+    },
+    "Q13": {
+      "category": "customer_service",
+      "ranked": true,
+      "scores": {
+        "Compare two suitable options and explain the differences": 88,
+        "Give the customer time and remain available": 68
+      }
+    },
+    "Q14": {
+      "category": "customer_service",
+      "ranked": true,
+      "scores": {
+        "Ask a manager to assist immediately": 60,
+        "Listen calmly, acknowledge the concern, and propose a solution": 90
+      }
+    },
+    "Q15": {
+      "category": "sales_readiness",
+      "ranked": true,
+      "scores": {
+        "Developing confidence": 50,
+        "Confident": 72,
+        "Very confident": 90
+      }
+    },
+    "Q16": {
+      "category": "reliability",
+      "ranked": true,
+      "scores": {
+        "Recount the cash and ask a colleague for help": 65,
+        "Stop, verify the amount, and notify the shift manager immediately": 92
+      }
+    },
+    "Q17": {
+      "category": "reliability",
+      "ranked": true,
+      "scores": {
+        "Try to arrive quickly and update the manager if needed": 60,
+        "Notify the manager as soon as possible and provide an ETA": 90
+      }
+    },
+    "Q18": {
+      "category": "teamwork",
+      "ranked": true,
+      "scores": {
+        "Finish assigned tasks first, then offer help": 62,
+        "Offer help and coordinate priorities with the teammate": 90
+      }
+    },
+    "Q19": {
+      "category": "reliability",
+      "ranked": true,
+      "scores": {
+        "Correct it and ask for guidance if necessary": 68,
+        "Report it, correct it, and explain how I will prevent it next time": 92
+      }
+    },
+    "Q20": {
+      "category": "teamwork",
+      "ranked": true,
+      "scores": {
+        "Somewhat uncomfortable": 50,
+        "Comfortable": 72,
+        "Very comfortable": 90
+      }
+    },
+    "Q21": {
+      "category": "initiative",
+      "ranked": false,
+      "scores": {
+        "Achieving strong results": 75,
+        "Career growth and responsibility": 75,
+        "Team environment and customer interaction": 75
+      }
+    },
+    "Q22": {
+      "category": "teamwork",
+      "ranked": true,
+      "scores": {
+        "Clear individual responsibilities": 60,
+        "Collaborative team environment": 85,
+        "Lead and coordinate others": 88
+      }
+    },
+    "Q23": {
+      "category": "initiative",
+      "ranked": true,
+      "scores": {
+        "Sometimes": 55,
+        "Often": 75,
+        "Very often": 92
+      }
+    },
+    "Q24": {
+      "category": "initiative",
+      "ranked": true,
+      "scores": {
+        "Maybe in the future": 55,
+        "Interested": 72,
+        "Very interested": 90
+      }
+    },
+    "Q25": {
+      "category": "physical_readiness",
+      "ranked": true,
+      "scores": {
+        "2-3 times per week": 68,
+        "4 or more times per week": 85
+      }
+    },
+    "Q26": {
+      "category": "physical_readiness",
+      "ranked": true,
+      "scores": {
+        "Comfortable": 72,
+        "Very comfortable": 90
+      }
+    }
+  }
+}

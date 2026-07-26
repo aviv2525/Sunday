@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "description": "Configurable required headcount per branch + shift_type, applied uniformly across every date in a scheduling week (no per-weekday variance is currently tracked). No staffing-requirement data exists anywhere in the project's data model (employees.csv, branches.csv, shifts.csv, shift_requests.csv were all inspected -- none define a target/required headcount). These defaults were NOT invented: each value is the historical average distinct-employee count per shift (shifts.csv, grouped by branch_id + shift_type + shift_id, mean rounded to the nearest integer), computed once via a one-off inspection script during Step 12. Managers can override any value; overrides are not yet exposed in the UI (documented limitation, see Step 12 report).",
+  "source": "derived_from_shifts_csv_historical_average_headcount_per_branch_and_shift_type",
+  "generated_at": "2026-07-20",
+  "default_required_employee_count": {
+    "1": { "Morning": 4, "Evening": 4 },
+    "2": { "Morning": 4, "Evening": 4 },
+    "3": { "Morning": 4, "Evening": 4 },
+    "4": { "Morning": 4, "Evening": 4 },
+    "5": { "Morning": 3, "Evening": 4 },
+    "6": { "Morning": 3, "Evening": 3 },
+    "7": { "Morning": 4, "Evening": 3 },
+    "8": { "Morning": 3, "Evening": 3 }
+  }
+}

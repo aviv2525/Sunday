@@ -1,373 +1,110 @@
-# SalesInsight AI
+# Sunday
+
+**AI Workforce Planning Platform**
 
 ## Overview
 
-SalesInsight AI is an AI-powered retail business intelligence platform built with Amazon Bedrock, Flask, React, AWS Lambda, Amazon S3, Pandas, Docker, and Amazon EC2.
+Sunday is an AI-assisted workforce planning platform for multi-branch retail chains, built with Flask, React, Amazon DynamoDB, Amazon Bedrock, Amazon S3, and Docker.
 
-The platform enables retail managers and business owners to analyze operational data, manage employees, generate business insights, and interact with company information using natural language.
-
-Unlike traditional dashboards, SalesInsight AI allows users to ask business questions in plain English and receive answers grounded in real company data through Retrieval-Augmented Generation (RAG).
+Every employee has a persistent **Digital Twin** — a scored profile that starts from a questionnaire and evolves as real operational data (completed shifts, sales, reliability) accumulates. Sunday uses these Twins to generate complete weekly work schedules, simulate their predicted business outcome before publishing them, and answer natural-language business questions grounded in real company data.
 
 ---
 
-# Project Goal
+## Key Features
 
-This project was developed as part of the AI-Augmented Software Engineering Training program.
+### Employee Lifecycle & Digital Twins
 
-The goal is to demonstrate a complete end-to-end AI application that combines:
+A manager creates an employee's profile; the employee completes a 26-question onboarding questionnaire, which generates their initial Digital Twin (8 scored categories: sales readiness, customer service, reliability, teamwork, initiative, availability, retention intent, physical readiness). As real weekly shift performance is imported, each Twin's operationally-observable categories blend from the questionnaire baseline toward observed performance — confidence grows with completed shifts, capped so the questionnaire origin is never fully erased.
 
-* Flask Web Application
-* Amazon Bedrock Agent
-* Retrieval-Augmented Generation (RAG)
-* AWS Tools / Action Groups
-* Python Data Processing (Pandas)
-* Docker Deployment
-* Cloud-Native AWS Services
+### Weekly Workforce Planning
 
-The system helps managers make faster and more informed decisions without manually searching through spreadsheets and reports.
+1. Managers upload employees' weekly shift availability, review it, and confirm it.
+2. The **Planning Engine** deterministically generates 2–3 complete weekly schedule alternatives (Best Overall Balance / Highest Sales Potential / Lowest Operational Risk), using Digital Twin scores, historical branch/shift sales data, and employee chemistry.
+3. The manager compares and selects one, then exports it as a `shifts.csv` — in the same format as the historical data, so it can be hand-edited and re-used.
 
----
+### Virtual Shift Simulation
 
-# Key Features
+An independent simulator evaluates any weekly schedule — generated, hand-edited, or created from scratch — and predicts its business outcome: predicted sales, team performance, chemistry, staffing coverage, burnout/workload risk, and an overall score, each with a deterministic, explained formula. Validation catches unresolvable employee references with fuzzy name-matching suggestions, and separately flags availability conflicts for explicit manager approval.
 
-## AI Business Assistant
+### AI Business Assistant
 
-Users can ask natural language questions such as:
+Ask natural-language questions about your business data (branch performance, employee chemistry, promotion candidates, cash discrepancies) via an Amazon Bedrock Agent grounded in your real, uploaded operational data through Retrieval-Augmented Generation (RAG).
 
-* Which employees work best together?
-* Who should work on Wednesday in Tel Aviv?
-* Which employees are promotion candidates?
-* What is the most profitable branch?
-* Which branch is underperforming?
-* Was there any cash shortage this week?
-* Show all employees in the Haifa branch.
+### Machine Learning Foundation (shadow mode)
+
+A historical-data ML pipeline reconstructs point-in-time Digital Twin features (avoiding leakage from future operational data) and trains baseline models to predict shift-level sales and risk. A shadow-mode scoring interface runs ML predictions alongside the deterministic engine for comparison — it does not yet affect any live recommendation.
+
+### Platform Operations
+
+An operational dashboard (KPIs, recent activity, system status), a Digital Twin Center (card-based employee browsing), and dedicated Infrastructure Status, Cloud Sync, and Automation Center pages give visibility into the platform's real state — every indicator reflects live application state, never a simulated one.
 
 ---
 
-## Employee Management
+## Important Design Decision
 
-Employees can be added in two ways:
+Every score, prediction, and recommendation in Sunday is produced by **deterministic, documented formulas** over real data — not an LLM. The Bedrock Agent is used only for natural-language explanation and retrieval, never for scoring or scheduling decisions. This keeps every number explainable and reproducible.
 
-### Web Interface
+---
 
-Managers can add employees directly from the Employee Management page.
+## Technologies Used
 
-### Natural Language Commands
+| Component | Technology |
+|---|---|
+| Frontend | React + Vite |
+| Backend | Flask |
+| Database | Amazon DynamoDB (DynamoDB Local for development) |
+| AI Assistant | Amazon Bedrock Agent + Knowledge Base (RAG) |
+| Data Processing | Pandas |
+| Machine Learning | scikit-learn |
+| Storage | Amazon S3 |
+| Containerization | Docker / Docker Compose |
+| AWS SDK | boto3 |
 
-Example:
+---
+
+## Project Structure
 
 ```text
-Add a new employee named Daniel Cohen, male, age 24, role Sales Associate, to the Tel Aviv branch.
-```
-
-The Bedrock Agent automatically invokes the employee management Action Group.
-
----
-
-## Automatic Knowledge Base Updates
-
-When employee information changes:
-
-1. Employee data is updated.
-2. Business documents are regenerated.
-3. Knowledge Base synchronization starts automatically.
-4. New information becomes searchable through RAG.
-
-No manual synchronization is required.
-
----
-
-# System Architecture
-
-```text
-User
- │
- ▼
-React Frontend
- │
- ▼
-Flask API
- │
- ▼
-Amazon Bedrock Agent
- │
- ├── Knowledge Base (RAG)
- │
- └── Action Groups
-       │
-       ├── Add Employee
-       └── Knowledge Base Sync
-```
-
----
-
-# Employee Creation Flow
-
-```text
-User
- │
- ▼
-React Form / Natural Language Command
- │
- ▼
-Flask API
- │
- ▼
-Bedrock Agent
- │
- ▼
-Add Employee Action Group
- │
- ▼
-Lambda #1
- │
- ▼
-employees.csv updated
- │
- ▼
-Business documents regenerated
- │
- ▼
-Lambda #2
- │
- ▼
-Knowledge Base Sync
- │
- ▼
-Updated Knowledge Base
- │
- ▼
-Employee becomes searchable
-```
-
----
-
-# Business Data Flow
-
-## Stage 1 – Upload Business Data
-
-Managers upload CSV files containing:
-
-* Employees
-* Branches
-* Sales
-* Shift Requests
-* Inventory
-* Daily Cash Reports
-* Promotion Data
-* Employee Chemistry Data
-
----
-
-## Stage 2 – Data Processing
-
-Python and Pandas process the uploaded business data.
-
-The system:
-
-* Cleans data
-* Validates records
-* Calculates business metrics
-* Generates structured business documents
-
-Example:
-
-Raw CSV:
-
-```csv
-Yael Bar,88.4,24
-```
-
-Generated Business Document:
-
-```text
-Yael Bar is a Sales Associate in the Tel Aviv branch.
-Performance score: 88.4.
-Tenure: 24 months.
-```
-
----
-
-## Stage 3 – Knowledge Base Generation
-
-Generated documents are stored in Amazon S3.
-
-Amazon Bedrock Knowledge Base:
-
-* Creates embeddings
-* Builds vector indexes
-* Enables semantic retrieval
-
-This forms the RAG layer of the application.
-
----
-
-## Stage 4 – User Question
-
-Example:
-
-```text
-Who should work Wednesday in Tel Aviv?
-```
-
----
-
-## Stage 5 – Retrieval (RAG)
-
-The Bedrock Knowledge Base retrieves only the most relevant business documents.
-
-Examples:
-
-* Employee availability
-* Promotion recommendations
-* Performance metrics
-* Chemistry scores
-* Branch performance reports
-
----
-
-## Stage 6 – Agent Reasoning
-
-The Bedrock Agent combines:
-
-* User question
-* Retrieved business documents
-* Tool outputs
-* Conversation context
-
-The LLM then generates a business-focused natural language response.
-
----
-
-# Important Design Decision
-
-Business analytics are calculated before reaching the LLM.
-
-Pandas is responsible for:
-
-* Performance metrics
-* Employee rankings
-* Scheduling recommendations
-* Promotion analysis
-* Branch performance calculations
-
-The LLM does not calculate these metrics.
-
-Instead, it explains and summarizes information that already exists in the business data.
-
-This approach significantly reduces hallucinations and improves reliability.
-
----
-
-# AI Tools & Action Groups
-
-## Business Analytics Tools
-
-The system generates business insight documents from retail datasets using Pandas.
-
-| Analysis               | Purpose                                |
-| ---------------------- | -------------------------------------- |
-| Promotion Analysis     | Promotion recommendations              |
-| Schedule Analysis      | Employee chemistry and scheduling      |
-| Branch Health Analysis | Profitability and performance insights |
-| Employee Analysis      | Performance evaluation                 |
-| Sales Analysis         | Revenue and operational trends         |
-
----
-
-## Action Group: Add Employee
-
-Creates employees using either:
-
-* Natural language commands
-* Employee Management UI
-
-Example:
-
-```text
-Add a new employee named Daniel Cohen, age 24, Sales Associate in Tel Aviv.
-```
-
----
-
-## Action Group: Knowledge Base Sync
-
-Automatically updates the Bedrock Knowledge Base whenever business data changes.
-
----
-
-# Technologies Used
-
-| Component            | Technology                    |
-| -------------------- | ----------------------------- |
-| Frontend             | React + Vite                  |
-| Backend              | Flask                         |
-| AI Platform          | Amazon Bedrock                |
-| Foundation Model     | Claude                        |
-| AI Agent             | Amazon Bedrock Agent          |
-| Knowledge Base       | Amazon Bedrock Knowledge Base |
-| Action Groups        | AWS Lambda                    |
-| Data Processing      | Pandas                        |
-| Storage              | Amazon S3                     |
-| Cloud Infrastructure | Amazon EC2                    |
-| Containerization     | Docker                        |
-| AWS SDK              | boto3                         |
-| Version Control      | GitHub                        |
-
----
-
-# AWS Services Used
-
-* Amazon Bedrock Agent
-* Amazon Bedrock Knowledge Base
-* AWS Lambda
-* Amazon S3
-* Amazon EC2
-* IAM
-* boto3
-
----
-
-# Project Structure
-
-```text
-salesinsight-ai/
+sunday/ (formerly salesinsight-ai)
 ├── backend/
 │   ├── app.py
-│   ├── services/
-│   │   ├── bedrock_agent_service.py
-│   │   ├── s3_data_loader.py
-│   │   └── csv_to_documents.py
-│   │
-│   └── tools/
-│       └── business_analysis_tools.py
+│   ├── services/            # business logic: Digital Twins, scheduling, simulation, ML, platform status
+│   ├── repositories/        # one class per DynamoDB table
+│   ├── ml/                  # historical dataset builder, training pipeline, shadow-mode scoring
+│   ├── scripts/             # migration, cleanup, and pipeline runner scripts
+│   ├── config/              # scoring rubrics, staffing requirements, scheduling constraints
+│   └── tests/
 │
 ├── frontend/
 │   └── src/
-│       ├── components/
-│       │   ├── AskSection.jsx
-│       │   ├── EmployeeSection.jsx
-│       │   └── UploadSection.jsx
+│       ├── components/      # Overview, Digital Twin Center, Decision Center, Cloud Sync, Automation, etc.
+│       └── App.jsx
 │
-├── Dockerfile
-├── docker-compose.yml
-├── README.md
+├── data/                    # migrated Digital Twin / employee dataset
+├── docker-compose.yml       # DynamoDB Local
 └── .env.example
 ```
 
 ---
 
-# Running the Project
+## Running the Project
 
-## Backend
+### Infrastructure (DynamoDB Local)
+
+```bash
+docker compose up -d dynamodb-local
+```
+
+### Backend
 
 ```bash
 cd backend
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # add requirements-ml.txt for the ML pipeline
+python scripts/create_tables.py
 python app.py
 ```
 
-## Frontend
+### Frontend
 
 ```bash
 cd frontend
@@ -377,58 +114,17 @@ npm run dev
 
 ---
 
-## Docker
+## Future Integration Points
 
-```bash
-docker build -t salesinsight-ai .
-docker run -p 5000:5000 salesinsight-ai
-```
-
----
-
-# Demonstrated Course Requirements
-
-✅ Flask Application
-
-✅ Retrieval-Augmented Generation (RAG)
-
-✅ Amazon Bedrock Agent
-
-✅ Action Groups / Tool Usage
-
-✅ AWS Lambda Integration
-
-✅ Pandas Data Processing
-
-✅ Docker
-
-✅ GitHub Repository
-
-✅ Cloud Deployment
-
-✅ Live AI Demonstration
+- **n8n** — the Automation Center's webhook endpoint (`POST /automation/webhook`) is live and ready to receive workflow calls; no automation logic is wired up yet.
+- **Ollama** — the AI Assistant preview page shows the intended conversational experience (schedule explanations, employee summaries, risk analysis); no local model is connected yet.
+- **ML in production** — the trained baseline model outperforms the deterministic formula in backtesting (see `docs/`) but remains in shadow mode only.
 
 ---
 
-# Future Improvements
-
-* Employee Update Action Group
-* Employee Delete Action Group
-* Multi-session Chat History
-* KPI Dashboards
-* Forecasting Models
-* Real-Time Alerts
-* Mobile Application
-
----
-
-# Author
+## Author
 
 **Aviv Malul**
 
 B.Sc. Computer Science
-
 Software Developer | AI & Cloud Enthusiast
-
-Oz VeRuach – Amazon Bedrock Project
-

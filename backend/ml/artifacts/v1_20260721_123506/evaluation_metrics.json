@@ -1,0 +1,552 @@
+{
+  "dataset_version": "v1_20260721_123506",
+  "split_date": "2026-07-08",
+  "train_rows": 812,
+  "val_rows": 158,
+  "deterministic_benchmark": {
+    "overall": {
+      "mae": 822.1075694566855,
+      "rmse": 1005.2298292249532,
+      "r2": 0.31752214350341357,
+      "mean_absolute_percentage_error": 68.65204311127229,
+      "mape_excluded_zero_actual_rows": 0,
+      "n": 158
+    },
+    "by_group": {
+      "branch_city": {
+        "Beer Sheva": {
+          "mae": 534.0433859370004,
+          "rmse": 686.3646276946226,
+          "r2": -1.7060014757640758,
+          "mean_absolute_percentage_error": 111.93160920290617,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 19
+        },
+        "Eilat": {
+          "mae": 776.1062017274571,
+          "rmse": 911.5269183380387,
+          "r2": -0.05639175621584447,
+          "mean_absolute_percentage_error": 97.63287220298092,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 20
+        },
+        "Haifa": {
+          "mae": 757.5738119617184,
+          "rmse": 856.6590919639553,
+          "r2": -0.17619845753318852,
+          "mean_absolute_percentage_error": 84.25969777236097,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 19
+        },
+        "Jerusalem": {
+          "mae": 730.512391567923,
+          "rmse": 925.893199990737,
+          "r2": -0.38078744708956513,
+          "mean_absolute_percentage_error": 27.29337484952571,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 20
+        },
+        "Netanya": {
+          "mae": 622.6110381916199,
+          "rmse": 752.7380664535705,
+          "r2": 0.13074739720491202,
+          "mean_absolute_percentage_error": 71.66157682140668,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 20
+        },
+        "Ramat Gan": {
+          "mae": 858.7625511246124,
+          "rmse": 993.7900644055577,
+          "r2": -0.481598421985332,
+          "mean_absolute_percentage_error": 50.96017251492601,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 20
+        },
+        "Rishon LeZion": {
+          "mae": 988.156668667224,
+          "rmse": 1234.4727205119916,
+          "r2": -0.3689257830851769,
+          "mean_absolute_percentage_error": 61.268413899275586,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 20
+        },
+        "Tel Aviv": {
+          "mae": 1291.464609425196,
+          "rmse": 1439.381292960921,
+          "r2": -0.6649233483453094,
+          "mean_absolute_percentage_error": 47.15298866443242,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 20
+        }
+      },
+      "shift_type": {
+        "Evening": {
+          "mae": 831.6877588937751,
+          "rmse": 1013.3676095846091,
+          "r2": 0.1937258584246393,
+          "mean_absolute_percentage_error": 64.95717285139557,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 79
+        },
+        "Morning": {
+          "mae": 812.5273800195959,
+          "rmse": 997.0256300477093,
+          "r2": 0.410653457956779,
+          "mean_absolute_percentage_error": 72.34691337114901,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 79
+        }
+      },
+      "month": {
+        "2026-07": {
+          "mae": 822.1075694566855,
+          "rmse": 1005.2298292249532,
+          "r2": 0.31752214350341357,
+          "mean_absolute_percentage_error": 68.65204311127229,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 158
+        }
+      }
+    }
+  },
+  "linear_baseline_sales_ils": {
+    "overall": {
+      "mae": 644.2325000976015,
+      "rmse": 814.6958802196043,
+      "r2": 0.5517205086359064,
+      "mean_absolute_percentage_error": 49.20570843888834,
+      "mape_excluded_zero_actual_rows": 0,
+      "n": 158
+    },
+    "by_group": {
+      "branch_city": {
+        "Beer Sheva": {
+          "mae": 391.1864078727643,
+          "rmse": 528.8657704864248,
+          "r2": -0.6066051703070228,
+          "mean_absolute_percentage_error": 73.50936297124477,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 19
+        },
+        "Eilat": {
+          "mae": 674.7589059968961,
+          "rmse": 839.1234674567696,
+          "r2": 0.1047635822151155,
+          "mean_absolute_percentage_error": 74.53299630650687,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 20
+        },
+        "Haifa": {
+          "mae": 502.6196003111208,
+          "rmse": 612.2955419610641,
+          "r2": 0.39912139144796976,
+          "mean_absolute_percentage_error": 55.98209820346371,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 19
+        },
+        "Jerusalem": {
+          "mae": 611.6652818944751,
+          "rmse": 731.4100838996119,
+          "r2": 0.13835786460871224,
+          "mean_absolute_percentage_error": 20.053699639561103,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 20
+        },
+        "Netanya": {
+          "mae": 612.2299134729899,
+          "rmse": 820.6217253909847,
+          "r2": -0.03310452159782851,
+          "mean_absolute_percentage_error": 64.26248209507702,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 20
+        },
+        "Ramat Gan": {
+          "mae": 675.6660319047196,
+          "rmse": 794.4450822729492,
+          "r2": 0.05317663219119251,
+          "mean_absolute_percentage_error": 36.137820930368555,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 20
+        },
+        "Rishon LeZion": {
+          "mae": 848.6751543390208,
+          "rmse": 1015.7427262802855,
+          "r2": 0.07320357309205838,
+          "mean_absolute_percentage_error": 43.274690933766045,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 20
+        },
+        "Tel Aviv": {
+          "mae": 817.3257553882593,
+          "rmse": 1022.8403065276643,
+          "r2": 0.1592667897059804,
+          "mean_absolute_percentage_error": 27.446518645965167,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 20
+        }
+      },
+      "shift_type": {
+        "Evening": {
+          "mae": 579.1195648885548,
+          "rmse": 750.294104876445,
+          "r2": 0.5580106932629059,
+          "mean_absolute_percentage_error": 40.326932265602366,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 79
+        },
+        "Morning": {
+          "mae": 709.3454353066481,
+          "rmse": 874.3669199376459,
+          "r2": 0.5467419443840932,
+          "mean_absolute_percentage_error": 58.0844846121743,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 79
+        }
+      },
+      "month": {
+        "2026-07": {
+          "mae": 644.2325000976015,
+          "rmse": 814.6958802196043,
+          "r2": 0.5517205086359064,
+          "mean_absolute_percentage_error": 49.20570843888834,
+          "mape_excluded_zero_actual_rows": 0,
+          "n": 158
+        }
+      }
+    }
+  },
+  "linear_baseline_sales_per_hour": {
+    "overall": {
+      "mae": 25.7715057262722,
+      "rmse": 32.42924476585428,
+      "r2": 0.25031825686521414,
+      "mean_absolute_percentage_error": 49.81564290211606,
+      "mape_excluded_zero_actual_rows": 0,
+      "n": 158
+    }
+  },
+  "v0_5_weighted_regression": {
+    "overall": {
+      "mae": 811.2168177592687,
+      "rmse": 1024.4112247100975,
+      "r2": 0.2912281065584611,
+      "mean_absolute_percentage_error": 52.37114413071404,
+      "mape_excluded_zero_actual_rows": 0,
+      "n": 158
+    },
+    "learned_coefficients": {
+      "team_avg_sales_readiness": 724.9036704695004,
+      "team_avg_customer_service": -163.03608590778808,
+      "team_avg_reliability": 71.29460358062639,
+      "team_avg_teamwork": -223.6803822684943,
+      "team_avg_availability": -110.19689250319284,
+      "chemistry_mean_pct": 5.245050265069783
+    },
+    "hand_tuned_weights_for_comparison": {
+      "team_avg_sales_readiness": 0.25,
+      "team_avg_customer_service": 0.2,
+      "team_avg_reliability": 0.2,
+      "team_avg_teamwork": 0.15,
+      "team_avg_availability": 0.1,
+      "chemistry_mean_pct": 0.1
+    }
+  },
+  "cash_issue_classifier": {
+    "overall": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          144,
+          8
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "positive_rate_actual": 0.0379746835443038,
+      "n": 158,
+      "majority_class_baseline": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "roc_auc": 0.6776315789473684,
+      "pr_auc": 0.11601731601731602
+    },
+    "by_group": {
+      "branch_city": {
+        "Beer Sheva": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              17,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "positive_rate_actual": 0.0,
+          "n": 19,
+          "majority_class_baseline": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "roc_auc": null,
+          "pr_auc": null
+        },
+        "Eilat": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              20,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "positive_rate_actual": 0.0,
+          "n": 20,
+          "majority_class_baseline": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "roc_auc": null,
+          "pr_auc": null
+        },
+        "Haifa": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              16,
+              3
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "positive_rate_actual": 0.0,
+          "n": 19,
+          "majority_class_baseline": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "roc_auc": null,
+          "pr_auc": null
+        },
+        "Jerusalem": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              20,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "positive_rate_actual": 0.0,
+          "n": 20,
+          "majority_class_baseline": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "roc_auc": null,
+          "pr_auc": null
+        },
+        "Netanya": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              18,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "positive_rate_actual": 0.1,
+          "n": 20,
+          "majority_class_baseline": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        "Ramat Gan": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              18,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "positive_rate_actual": 0.1,
+          "n": 20,
+          "majority_class_baseline": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "roc_auc": 0.4444444444444444,
+          "pr_auc": 0.16666666666666666
+        },
+        "Rishon LeZion": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              20,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "positive_rate_actual": 0.0,
+          "n": 20,
+          "majority_class_baseline": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "roc_auc": null,
+          "pr_auc": null
+        },
+        "Tel Aviv": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              15,
+              3
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "positive_rate_actual": 0.1,
+          "n": 20,
+          "majority_class_baseline": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "roc_auc": 0.8333333333333334,
+          "pr_auc": 0.4
+        }
+      },
+      "shift_type": {
+        "Evening": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              71,
+              5
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "positive_rate_actual": 0.0379746835443038,
+          "n": 79,
+          "majority_class_baseline": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "roc_auc": 0.6754385964912281,
+          "pr_auc": 0.10414890593918727
+        },
+        "Morning": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              73,
+              3
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "positive_rate_actual": 0.0379746835443038,
+          "n": 79,
+          "majority_class_baseline": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "roc_auc": 0.6798245614035088,
+          "pr_auc": 0.1335978835978836
+        }
+      },
+      "month": {
+        "2026-07": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              144,
+              8
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "positive_rate_actual": 0.0379746835443038,
+          "n": 158,
+          "majority_class_baseline": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "roc_auc": 0.6776315789473684,
+          "pr_auc": 0.11601731601731602
+        }
+      }
+    }
+  }
+}

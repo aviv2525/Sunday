@@ -1,0 +1,14 @@
+[
+  {
+    "branch_city": "Tel Aviv",
+    "branch_id": 1,
+    "schedule_count": 2,
+    "submission_batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "scheduling_cycle_id": "cycle-0001",
+    "created_at": "2026-07-20T12:08:37.534906+00:00",
+    "week_end": "2026-08-02",
+    "week_start": "2026-07-27",
+    "engine_version": "1.0",
+    "status": "schedule_selected"
+  }
+]

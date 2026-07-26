@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "description": "Configurable hard/soft constraints and shift-time assumptions for the weekly scheduling engine (Step 12). None of these values exist in the current data model (shifts.csv has no start_time/end_time or per-employee weekly caps) -- each is an explicit, documented default rather than a hidden assumption. shift_hours/shift_time_windows are used only for the workload summary's estimated-hours calculation and CSV export; they do not affect eligibility or scoring.",
+  "max_shifts_per_day": 2,
+  "max_shifts_per_day_note": "Hard constraint. A double shift (both Morning and Evening on the same date) is only allowed when the employee explicitly submitted available=true for both shift types that date -- otherwise the engine still assigns at most one shift per day, per the System Design Document's 'double shifts allowed if employee submitted availability' MVP requirement.",
+  "max_shifts_per_week": 5,
+  "max_shifts_per_week_note": "Hard constraint, configurable. Standard 5-day retail work week; also used as the 'overloaded employee' threshold in the fairness summary.",
+  "max_weekly_hours": 40,
+  "max_weekly_hours_note": "Soft/reporting constraint only (5 shifts x 8h = 40h, consistent with max_shifts_per_week). Not separately enforced during assignment since max_shifts_per_day + max_shifts_per_week already bound weekly hours.",
+  "min_rest_hours_between_shifts": 8,
+  "min_rest_hours_note": "Not independently checked for a double-shift day (Morning then Evening back-to-back is exactly the availability-gated exception max_shifts_per_day now allows). Still satisfied by construction across DIFFERENT dates: the shift_time_windows below leave an 8h gap between an Evening shift ending and the next day's Morning shift starting.",
+  "shift_hours": { "Morning": 8, "Evening": 8 },
+  "shift_time_windows": {
+    "Morning": { "start_time": "08:00", "end_time": "16:00" },
+    "Evening": { "start_time": "16:00", "end_time": "00:00" }
+  },
+  "weekend_days": ["Friday", "Saturday"],
+  "weekend_days_note": "Israeli retail week (branches.csv locations are all Israeli cities); used only for the workload summary's weekend_shifts count.",
+  "role_or_skill_requirements_supported": true,
+  "role_or_skill_requirements_note": "Hard constraint: a fully-staffed shift (assigned_count == required_employee_count) reserves one seat for a 'shift_manager'-role candidate when one is eligible for that slot. If no shift_manager is eligible, the shift is still filled from the remaining pool and flagged 'missing_shift_manager' rather than left short-staffed -- consistent with this engine's flag-don't-block pattern for other gaps.",
+  "fairness_under_assigned_ratio": 0.5,
+  "fairness_under_assigned_note": "An employee is flagged 'under-assigned' if 0 < assigned_shifts < 0.5 x their submitted available shift-count for the week -- i.e. assigned to less than half of what they made themselves available for.",
+  "burnout_consecutive_days_threshold": 6,
+  "burnout_consecutive_days_note": "Step 13 (Virtual Shift Simulation): an uploaded/edited schedule can violate max_shifts_per_day/week entirely (it isn't produced by the Planning Engine's constraints), so burnout risk is measured directly from the uploaded file's own assignments, not assumed from these caps. A run of 6+ consecutive worked days contributes the maximum 'consecutive days' component to an employee's burnout score.",
+  "burnout_high_risk_threshold": 70,
+  "burnout_high_risk_note": "An employee's burnout_score (0-100, see virtual_shift_simulation_service.py) at or above this value is flagged high-risk and contributes to a shift's high-risk classification."
+}

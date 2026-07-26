@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "description": "Weighted-sum weights for the Planning Engine's two required weekly-schedule alternatives (System Design Document, section 9). Each alternative blends 5 dimension scores computed once per fully-built weekly schedule -- gross_profit, chemistry, reliability, workforce_balance, workload_safety -- each normalized to 0-100 (see weekly_scheduling_service.py's _build_schedule for the exact per-dimension formulas). Weights within an alternative sum to 1.0. financial_balanced's minimum_floors are reported via minimum_threshold_check, not used to block generation or exclude candidates -- consistent with this engine's existing pattern of flagging shortfalls (risk_flags, staffing_status) rather than refusing to produce a schedule.",
+  "dimensions": ["gross_profit", "chemistry", "reliability", "workforce_balance", "workload_safety"],
+  "alternatives": {
+    "optimal_balanced": {
+      "label": "Optimal Balanced",
+      "weights": {
+        "gross_profit": 0.45,
+        "chemistry": 0.20,
+        "reliability": 0.15,
+        "workforce_balance": 0.10,
+        "workload_safety": 0.10
+      }
+    },
+    "financial_balanced": {
+      "label": "Financial Balanced",
+      "weights": {
+        "gross_profit": 0.70,
+        "chemistry": 0.10,
+        "reliability": 0.10,
+        "workforce_balance": 0.05,
+        "workload_safety": 0.05
+      },
+      "minimum_floors": {
+        "reliability": 50.0,
+        "chemistry": 50.0,
+        "workload_safety": 30.0
+      },
+      "minimum_floors_note": "reliability/chemistry floors reuse this engine's existing LOW_RELIABILITY_THRESHOLD and _combo_chemistry's neutral/no-history value (both 50.0). workload_safety floor (30.0) = 100 - scheduling_constraints.json's burnout_high_risk_threshold (70), i.e. 'not classified high-risk for burnout'. Kept as an independent static value here (not cross-read from scheduling_constraints.json at runtime) to avoid new inter-config coupling -- re-derive by hand if burnout_high_risk_threshold ever changes."
+    }
+  }
+}

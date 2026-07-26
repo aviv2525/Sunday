@@ -41,6 +41,12 @@ pnpm-debug.log*
 uploads/
 backend/uploads/
 *.csv
+backend/data/sunday/
+backend/output/
+
+# ── DynamoDB Local runtime data (never commit the local DB file) ────
+docker/dynamodb/*
+!docker/dynamodb/.gitkeep
 
 # ── IDE ─────────────────────────────────────────────────────
 .vscode/

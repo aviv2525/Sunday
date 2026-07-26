@@ -1,0 +1,506 @@
+[
+  {
+    "week": "2026-07-21",
+    "batch_id": "3a071580e5bd17569f6347cafb54dc91c866737894751d6f484d015cdcd86230",
+    "total_employees_submitted": 3,
+    "missing_employees": [
+      {
+        "employee_id": 104,
+        "full_name": "Hila Azulay"
+      },
+      {
+        "employee_id": 105,
+        "full_name": "Itay Ben David"
+      },
+      {
+        "employee_id": 106,
+        "full_name": "Hila Ron"
+      },
+      {
+        "employee_id": 107,
+        "full_name": "Hila Klein"
+      },
+      {
+        "employee_id": 110,
+        "full_name": "Ori Cohen"
+      },
+      {
+        "employee_id": 111,
+        "full_name": "Itay Bar"
+      },
+      {
+        "employee_id": 112,
+        "full_name": "Ron Mor"
+      },
+      {
+        "employee_id": 114,
+        "full_name": "Ron Mor"
+      },
+      {
+        "employee_id": 115,
+        "full_name": "Adi Mizrahi"
+      },
+      {
+        "employee_id": 116,
+        "full_name": "Itay Klein"
+      },
+      {
+        "employee_id": 118,
+        "full_name": "Shani Avraham"
+      },
+      {
+        "employee_id": 119,
+        "full_name": "Ori Mizrahi"
+      },
+      {
+        "employee_id": 120,
+        "full_name": "Lior Dayan"
+      },
+      {
+        "employee_id": 122,
+        "full_name": "Daniel Mor"
+      },
+      {
+        "employee_id": 123,
+        "full_name": "Ori Mizrahi"
+      },
+      {
+        "employee_id": 124,
+        "full_name": "Ori Bar"
+      },
+      {
+        "employee_id": 126,
+        "full_name": "Gal Cohen"
+      },
+      {
+        "employee_id": 127,
+        "full_name": "Gal Ron"
+      },
+      {
+        "employee_id": 128,
+        "full_name": "Noya Ben David"
+      },
+      {
+        "employee_id": 129,
+        "full_name": "Tamar Azulay"
+      },
+      {
+        "employee_id": 130,
+        "full_name": "Yael Mor"
+      },
+      {
+        "employee_id": 132,
+        "full_name": "Tom Mor"
+      },
+      {
+        "employee_id": 133,
+        "full_name": "Adi Avraham"
+      },
+      {
+        "employee_id": 134,
+        "full_name": "Dana Klein"
+      },
+      {
+        "employee_id": 135,
+        "full_name": "Eden Cohen"
+      },
+      {
+        "employee_id": 136,
+        "full_name": "Shani Mor"
+      },
+      {
+        "employee_id": 137,
+        "full_name": "Nadav Mizrahi"
+      },
+      {
+        "employee_id": 138,
+        "full_name": "Noya Azulay"
+      },
+      {
+        "employee_id": 139,
+        "full_name": "Roni Azulay"
+      },
+      {
+        "employee_id": 142,
+        "full_name": "Hila Mor"
+      },
+      {
+        "employee_id": 143,
+        "full_name": "Tamar Cohen"
+      },
+      {
+        "employee_id": 144,
+        "full_name": "Yael Ron"
+      },
+      {
+        "employee_id": 145,
+        "full_name": "Adi Azulay"
+      },
+      {
+        "employee_id": 146,
+        "full_name": "Ben Azulay"
+      },
+      {
+        "employee_id": 147,
+        "full_name": "Adi Mor"
+      },
+      {
+        "employee_id": 148,
+        "full_name": "Dana Cohen"
+      },
+      {
+        "employee_id": 149,
+        "full_name": "Lior Azulay"
+      },
+      {
+        "employee_id": 150,
+        "full_name": "Gal Mizrahi"
+      },
+      {
+        "employee_id": 151,
+        "full_name": "Tom Cohen"
+      },
+      {
+        "employee_id": 152,
+        "full_name": "Tamar Levi"
+      },
+      {
+        "employee_id": 153,
+        "full_name": "Ben Azulay"
+      },
+      {
+        "employee_id": 155,
+        "full_name": "Itay Bar"
+      },
+      {
+        "employee_id": 156,
+        "full_name": "Roni Cohen"
+      },
+      {
+        "employee_id": 157,
+        "full_name": "Roni Cohen"
+      },
+      {
+        "employee_id": 158,
+        "full_name": "Ben Levi"
+      },
+      {
+        "employee_id": 159,
+        "full_name": "Shani Ben David"
+      },
+      {
+        "employee_id": 160,
+        "full_name": "Roni Ben David"
+      },
+      {
+        "employee_id": 163,
+        "full_name": "Ron Azulay"
+      },
+      {
+        "employee_id": 164,
+        "full_name": "Tom Avraham"
+      },
+      {
+        "employee_id": 165,
+        "full_name": "Lior Klein"
+      }
+    ],
+    "invalid_rows": [],
+    "missing_employees_count": 64,
+    "duplicates_already_stored": 0,
+    "row_count": 3,
+    "uploaded_by": "Step11 Verification",
+    "filename": "shift_submissions_step11.csv",
+    "uploaded_at": "2026-07-20T08:59:47.813636+00:00",
+    "availability_summary": {
+      "2026-07-21 Evening": {
+        "available": 3,
+        "unavailable": 0
+      }
+    },
+    "duplicates_in_file": 0,
+    "rows_invalid": 0,
+    "rows_valid": 3,
+    "stored_count": 3,
+    "confirmed_at": "2026-07-20T09:00:21.271941+00:00",
+    "status": "confirmed"
+  },
+  {
+    "week": "2026-07-27",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "total_employees_submitted": 7,
+    "missing_employees": [
+      {
+        "employee_id": 110,
+        "full_name": "Ori Cohen"
+      },
+      {
+        "employee_id": 111,
+        "full_name": "Itay Bar"
+      },
+      {
+        "employee_id": 112,
+        "full_name": "Ron Mor"
+      },
+      {
+        "employee_id": 114,
+        "full_name": "Ron Mor"
+      },
+      {
+        "employee_id": 115,
+        "full_name": "Adi Mizrahi"
+      },
+      {
+        "employee_id": 116,
+        "full_name": "Itay Klein"
+      },
+      {
+        "employee_id": 118,
+        "full_name": "Shani Avraham"
+      },
+      {
+        "employee_id": 119,
+        "full_name": "Ori Mizrahi"
+      },
+      {
+        "employee_id": 120,
+        "full_name": "Lior Dayan"
+      },
+      {
+        "employee_id": 122,
+        "full_name": "Daniel Mor"
+      },
+      {
+        "employee_id": 123,
+        "full_name": "Ori Mizrahi"
+      },
+      {
+        "employee_id": 124,
+        "full_name": "Ori Bar"
+      },
+      {
+        "employee_id": 126,
+        "full_name": "Gal Cohen"
+      },
+      {
+        "employee_id": 127,
+        "full_name": "Gal Ron"
+      },
+      {
+        "employee_id": 128,
+        "full_name": "Noya Ben David"
+      },
+      {
+        "employee_id": 129,
+        "full_name": "Tamar Azulay"
+      },
+      {
+        "employee_id": 130,
+        "full_name": "Yael Mor"
+      },
+      {
+        "employee_id": 132,
+        "full_name": "Tom Mor"
+      },
+      {
+        "employee_id": 133,
+        "full_name": "Adi Avraham"
+      },
+      {
+        "employee_id": 134,
+        "full_name": "Dana Klein"
+      },
+      {
+        "employee_id": 135,
+        "full_name": "Eden Cohen"
+      },
+      {
+        "employee_id": 136,
+        "full_name": "Shani Mor"
+      },
+      {
+        "employee_id": 137,
+        "full_name": "Nadav Mizrahi"
+      },
+      {
+        "employee_id": 138,
+        "full_name": "Noya Azulay"
+      },
+      {
+        "employee_id": 139,
+        "full_name": "Roni Azulay"
+      },
+      {
+        "employee_id": 142,
+        "full_name": "Hila Mor"
+      },
+      {
+        "employee_id": 143,
+        "full_name": "Tamar Cohen"
+      },
+      {
+        "employee_id": 144,
+        "full_name": "Yael Ron"
+      },
+      {
+        "employee_id": 145,
+        "full_name": "Adi Azulay"
+      },
+      {
+        "employee_id": 146,
+        "full_name": "Ben Azulay"
+      },
+      {
+        "employee_id": 147,
+        "full_name": "Adi Mor"
+      },
+      {
+        "employee_id": 148,
+        "full_name": "Dana Cohen"
+      },
+      {
+        "employee_id": 149,
+        "full_name": "Lior Azulay"
+      },
+      {
+        "employee_id": 150,
+        "full_name": "Gal Mizrahi"
+      },
+      {
+        "employee_id": 151,
+        "full_name": "Tom Cohen"
+      },
+      {
+        "employee_id": 152,
+        "full_name": "Tamar Levi"
+      },
+      {
+        "employee_id": 153,
+        "full_name": "Ben Azulay"
+      },
+      {
+        "employee_id": 155,
+        "full_name": "Itay Bar"
+      },
+      {
+        "employee_id": 156,
+        "full_name": "Roni Cohen"
+      },
+      {
+        "employee_id": 157,
+        "full_name": "Roni Cohen"
+      },
+      {
+        "employee_id": 158,
+        "full_name": "Ben Levi"
+      },
+      {
+        "employee_id": 159,
+        "full_name": "Shani Ben David"
+      },
+      {
+        "employee_id": 160,
+        "full_name": "Roni Ben David"
+      },
+      {
+        "employee_id": 163,
+        "full_name": "Ron Azulay"
+      },
+      {
+        "employee_id": 164,
+        "full_name": "Tom Avraham"
+      },
+      {
+        "employee_id": 165,
+        "full_name": "Lior Klein"
+      },
+      {
+        "employee_id": 167,
+        "full_name": "Roni Ron"
+      },
+      {
+        "employee_id": 168,
+        "full_name": "Roni Harari"
+      },
+      {
+        "employee_id": 169,
+        "full_name": "Omer Levi"
+      },
+      {
+        "employee_id": 170,
+        "full_name": "Shani Ben David"
+      }
+    ],
+    "invalid_rows": [],
+    "missing_employees_count": 60,
+    "duplicates_already_stored": 0,
+    "row_count": 98,
+    "uploaded_by": "Step12 Verification",
+    "filename": "step12_week_submissions.csv",
+    "uploaded_at": "2026-07-20T12:03:15.097707+00:00",
+    "availability_summary": {
+      "2026-07-29 Morning": {
+        "available": 7,
+        "unavailable": 0
+      },
+      "2026-07-28 Evening": {
+        "available": 7,
+        "unavailable": 0
+      },
+      "2026-07-28 Morning": {
+        "available": 7,
+        "unavailable": 0
+      },
+      "2026-08-02 Morning": {
+        "available": 7,
+        "unavailable": 0
+      },
+      "2026-08-01 Evening": {
+        "available": 7,
+        "unavailable": 0
+      },
+      "2026-08-02 Evening": {
+        "available": 7,
+        "unavailable": 0
+      },
+      "2026-07-27 Evening": {
+        "available": 7,
+        "unavailable": 0
+      },
+      "2026-07-31 Morning": {
+        "available": 7,
+        "unavailable": 0
+      },
+      "2026-07-30 Evening": {
+        "available": 6,
+        "unavailable": 1
+      },
+      "2026-07-30 Morning": {
+        "available": 7,
+        "unavailable": 0
+      },
+      "2026-07-31 Evening": {
+        "available": 7,
+        "unavailable": 0
+      },
+      "2026-07-27 Morning": {
+        "available": 7,
+        "unavailable": 0
+      },
+      "2026-07-29 Evening": {
+        "available": 6,
+        "unavailable": 1
+      },
+      "2026-08-01 Morning": {
+        "available": 7,
+        "unavailable": 0
+      }
+    },
+    "duplicates_in_file": 0,
+    "rows_invalid": 0,
+    "rows_valid": 98,
+    "stored_count": 98,
+    "confirmed_at": "2026-07-20T12:08:08.631429+00:00",
+    "status": "confirmed"
+  }
+]

@@ -1,0 +1,283 @@
+{
+  "version": "1.0",
+  "source": "questionnaire_catalog.csv (question definitions) + distinct values observed in questionnaire_answers_wide.csv (allowed_options), BusinessOps AI dataset generated 2026-07-17",
+  "question_count": 26,
+  "questions": [
+    {
+      "question_id": "Q01",
+      "section": "Background & Experience",
+      "question": "Highest completed education level",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Bachelor's degree",
+        "Currently studying",
+        "High school diploma",
+        "Professional certificate"
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "section": "Background & Experience",
+      "question": "Previous retail experience",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "6-24 months",
+        "Less than 6 months",
+        "More than 2 years"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "section": "Background & Experience",
+      "question": "Previous sales experience",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Advanced",
+        "Basic",
+        "Intermediate"
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "section": "Background & Experience",
+      "question": "Previous customer-service experience",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Advanced",
+        "Basic",
+        "Intermediate"
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "section": "Background & Experience",
+      "question": "Experience using a cash register or POS",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Advanced",
+        "Basic",
+        "Intermediate"
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "section": "Availability & Commitment",
+      "question": "Preferred number of shifts per week",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "3 shifts",
+        "4 shifts",
+        "5 shifts"
+      ]
+    },
+    {
+      "question_id": "Q07",
+      "section": "Availability & Commitment",
+      "question": "Preferred shift type",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Evening",
+        "Morning"
+      ]
+    },
+    {
+      "question_id": "Q08",
+      "section": "Availability & Commitment",
+      "question": "Weekend availability",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Available most weekends",
+        "Available occasionally"
+      ]
+    },
+    {
+      "question_id": "Q09",
+      "section": "Availability & Commitment",
+      "question": "Expected length of employment",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "1-2 years",
+        "6-12 months",
+        "More than 2 years"
+      ]
+    },
+    {
+      "question_id": "Q10",
+      "section": "Availability & Commitment",
+      "question": "Ability to accept an occasional last-minute shift",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Rarely available",
+        "Sometimes available",
+        "Usually available"
+      ]
+    },
+    {
+      "question_id": "Q11",
+      "section": "Sales & Customer Service",
+      "question": "First action when approaching a customer",
+      "answer_type": "scenario",
+      "allowed_options": [
+        "Ask open questions to understand the customer's needs",
+        "Offer help and wait for the customer to respond"
+      ]
+    },
+    {
+      "question_id": "Q12",
+      "section": "Sales & Customer Service",
+      "question": "Comfort level recommending additional products",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Comfortable",
+        "Somewhat uncomfortable",
+        "Very comfortable"
+      ]
+    },
+    {
+      "question_id": "Q13",
+      "section": "Sales & Customer Service",
+      "question": "Response to an undecided customer",
+      "answer_type": "scenario",
+      "allowed_options": [
+        "Compare two suitable options and explain the differences",
+        "Give the customer time and remain available"
+      ]
+    },
+    {
+      "question_id": "Q14",
+      "section": "Sales & Customer Service",
+      "question": "Response to an upset customer",
+      "answer_type": "scenario",
+      "allowed_options": [
+        "Ask a manager to assist immediately",
+        "Listen calmly, acknowledge the concern, and propose a solution"
+      ]
+    },
+    {
+      "question_id": "Q15",
+      "section": "Sales & Customer Service",
+      "question": "Confidence working toward a sales target",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Confident",
+        "Developing confidence",
+        "Very confident"
+      ]
+    },
+    {
+      "question_id": "Q16",
+      "section": "Responsibility & Judgment",
+      "question": "Response after noticing a cash-register discrepancy",
+      "answer_type": "scenario",
+      "allowed_options": [
+        "Recount the cash and ask a colleague for help",
+        "Stop, verify the amount, and notify the shift manager immediately"
+      ]
+    },
+    {
+      "question_id": "Q17",
+      "section": "Responsibility & Judgment",
+      "question": "Response when expecting to be late",
+      "answer_type": "scenario",
+      "allowed_options": [
+        "Notify the manager as soon as possible and provide an ETA",
+        "Try to arrive quickly and update the manager if needed"
+      ]
+    },
+    {
+      "question_id": "Q18",
+      "section": "Responsibility & Judgment",
+      "question": "Response when a teammate is overloaded",
+      "answer_type": "scenario",
+      "allowed_options": [
+        "Finish assigned tasks first, then offer help",
+        "Offer help and coordinate priorities with the teammate"
+      ]
+    },
+    {
+      "question_id": "Q19",
+      "section": "Responsibility & Judgment",
+      "question": "Response after making a work mistake",
+      "answer_type": "scenario",
+      "allowed_options": [
+        "Correct it and ask for guidance if necessary",
+        "Report it, correct it, and explain how I will prevent it next time"
+      ]
+    },
+    {
+      "question_id": "Q20",
+      "section": "Responsibility & Judgment",
+      "question": "Comfort receiving constructive feedback",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Comfortable",
+        "Somewhat uncomfortable",
+        "Very comfortable"
+      ]
+    },
+    {
+      "question_id": "Q21",
+      "section": "Motivation & Work Style",
+      "question": "Primary motivation at work",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Achieving strong results",
+        "Career growth and responsibility",
+        "Team environment and customer interaction"
+      ]
+    },
+    {
+      "question_id": "Q22",
+      "section": "Motivation & Work Style",
+      "question": "Preferred working style",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Clear individual responsibilities",
+        "Collaborative team environment",
+        "Lead and coordinate others"
+      ]
+    },
+    {
+      "question_id": "Q23",
+      "section": "Motivation & Work Style",
+      "question": "Frequency of taking initiative without being asked",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Often",
+        "Sometimes",
+        "Very often"
+      ]
+    },
+    {
+      "question_id": "Q24",
+      "section": "Motivation & Work Style",
+      "question": "Interest in future leadership responsibility",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Interested",
+        "Maybe in the future",
+        "Very interested"
+      ]
+    },
+    {
+      "question_id": "Q25",
+      "section": "Physical Activity",
+      "question": "Weekly physical-activity frequency",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "2-3 times per week",
+        "4 or more times per week"
+      ]
+    },
+    {
+      "question_id": "Q26",
+      "section": "Physical Activity",
+      "question": "Comfort standing and moving during a full retail shift",
+      "answer_type": "single_choice",
+      "allowed_options": [
+        "Comfortable",
+        "Very comfortable"
+      ]
+    }
+  ]
+}

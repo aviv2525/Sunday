@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(py -c ' *)",
+      "Bash(py scripts/backup_before_employee_cleanup.py)",
+      "Bash(curl -s http://127.0.0.1:5000/employees)",
+      "Bash(py -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(len\\(d['employees']\\)\\)\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://127.0.0.1:5000/dashboard/workforce-intelligence)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://127.0.0.1:5000/dashboard)",
+      "Bash(curl -s http://127.0.0.1:5000/weekly-schedules/cycles/cycle-0001)",
+      "Bash(curl -s -X POST -H 'Content-Type: application/json' -d '{\"submission_batch_id\":\"3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614\",\"branch_id\":1,\"num_alternatives\":2}' http://127.0.0.1:5000/weekly-schedules/generate -o C:/Users/avivma/AppData/Local/Temp/claude/c--Users-avivma-Desktop-salesinsight-ai/6682936c-8d5a-4e18-af52-0209c26ac029/scratchpad/cleanup_verify_generate.json)",
+      "Bash(curl -s -X POST -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:5000/virtual-shift-simulation/run-from-schedule/sched-0003 -o C:/Users/avivma/AppData/Local/Temp/claude/c--Users-avivma-Desktop-salesinsight-ai/6682936c-8d5a-4e18-af52-0209c26ac029/scratchpad/cleanup_verify_sim.json)",
+      "Bash(curl -s http://127.0.0.1:5000/dashboard/workforce-intelligence)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill //F //PID 42160)",
+      "Bash(time curl -s -o 'C:\\\\Users\\\\avivma\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-avivma-Desktop-salesinsight-ai\\\\6682936c-8d5a-4e18-af52-0209c26ac029\\\\scratchpad/ep_dashboard.json' -w 'HTTP %{http_code}\\\\n' http://127.0.0.1:5000/dashboard)",
+      "Bash(time curl -s -o 'C:\\\\Users\\\\avivma\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-avivma-Desktop-salesinsight-ai\\\\6682936c-8d5a-4e18-af52-0209c26ac029\\\\scratchpad/ep_platform.json' -w 'HTTP %{http_code}\\\\n' http://127.0.0.1:5000/platform/overview)",
+      "Bash(time curl -s -o 'C:\\\\Users\\\\avivma\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-avivma-Desktop-salesinsight-ai\\\\6682936c-8d5a-4e18-af52-0209c26ac029\\\\scratchpad/ep_wf.json' -w 'HTTP %{http_code}\\\\n' http://127.0.0.1:5000/dashboard/workforce-intelligence)",
+      "Bash(awk '{print $1}')",
+      "Bash(xargs grep -l \"employees/add\\\\|agent/action/add-employee\")",
+      "Bash(xargs grep -l \"employees/add\\\\|agent/action/add-employee\\\\|bedrock_kb_service\\\\|UploadSection\")",
+      "Bash(xargs grep -l \"UploadSection\\\\|upload-section\")",
+      "Bash(python -m pytest -q)",
+      "Bash(py -m pytest -q)",
+      "Bash(py scripts/create_tables.py)",
+      "Bash(py scripts/migrate_branches.py)",
+      "Bash(sleep 2; cat /tmp/backend2.log 2>&1)",
+      "Read(//tmp/**)"
+    ]
+  }
+}

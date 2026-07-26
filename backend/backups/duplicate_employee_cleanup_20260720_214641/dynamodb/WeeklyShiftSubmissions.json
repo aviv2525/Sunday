@@ -1,0 +1,911 @@
+[
+  {
+    "date": "2026-07-27",
+    "shift_type": "Evening",
+    "full_name": "Hila Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 107,
+    "available": true,
+    "date_shift": "2026-07-27#Evening"
+  },
+  {
+    "date": "2026-07-27",
+    "shift_type": "Morning",
+    "full_name": "Hila Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 107,
+    "available": true,
+    "date_shift": "2026-07-27#Morning"
+  },
+  {
+    "date": "2026-07-28",
+    "shift_type": "Evening",
+    "full_name": "Hila Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 107,
+    "available": true,
+    "date_shift": "2026-07-28#Evening"
+  },
+  {
+    "date": "2026-07-28",
+    "shift_type": "Morning",
+    "full_name": "Hila Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 107,
+    "available": true,
+    "date_shift": "2026-07-28#Morning"
+  },
+  {
+    "date": "2026-07-29",
+    "shift_type": "Evening",
+    "full_name": "Hila Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 107,
+    "available": true,
+    "date_shift": "2026-07-29#Evening"
+  },
+  {
+    "date": "2026-07-29",
+    "shift_type": "Morning",
+    "full_name": "Hila Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 107,
+    "available": true,
+    "date_shift": "2026-07-29#Morning"
+  },
+  {
+    "date": "2026-07-30",
+    "shift_type": "Evening",
+    "full_name": "Hila Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 107,
+    "available": true,
+    "date_shift": "2026-07-30#Evening"
+  },
+  {
+    "date": "2026-07-30",
+    "shift_type": "Morning",
+    "full_name": "Hila Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 107,
+    "available": true,
+    "date_shift": "2026-07-30#Morning"
+  },
+  {
+    "date": "2026-07-31",
+    "shift_type": "Evening",
+    "full_name": "Hila Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 107,
+    "available": true,
+    "date_shift": "2026-07-31#Evening"
+  },
+  {
+    "date": "2026-07-31",
+    "shift_type": "Morning",
+    "full_name": "Hila Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 107,
+    "available": true,
+    "date_shift": "2026-07-31#Morning"
+  },
+  {
+    "date": "2026-08-01",
+    "shift_type": "Evening",
+    "full_name": "Hila Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 107,
+    "available": true,
+    "date_shift": "2026-08-01#Evening"
+  },
+  {
+    "date": "2026-08-01",
+    "shift_type": "Morning",
+    "full_name": "Hila Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 107,
+    "available": true,
+    "date_shift": "2026-08-01#Morning"
+  },
+  {
+    "date": "2026-08-02",
+    "shift_type": "Evening",
+    "full_name": "Hila Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 107,
+    "available": true,
+    "date_shift": "2026-08-02#Evening"
+  },
+  {
+    "date": "2026-08-02",
+    "shift_type": "Morning",
+    "full_name": "Hila Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 107,
+    "available": true,
+    "date_shift": "2026-08-02#Morning"
+  },
+  {
+    "date": "2026-07-21",
+    "shift_type": "Evening",
+    "full_name": "Lior Klein",
+    "batch_id": "3a071580e5bd17569f6347cafb54dc91c866737894751d6f484d015cdcd86230",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-07-21#Evening"
+  },
+  {
+    "date": "2026-07-27",
+    "shift_type": "Evening",
+    "full_name": "Lior Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-07-27#Evening"
+  },
+  {
+    "date": "2026-07-27",
+    "shift_type": "Morning",
+    "full_name": "Lior Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-07-27#Morning"
+  },
+  {
+    "date": "2026-07-28",
+    "shift_type": "Evening",
+    "full_name": "Lior Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-07-28#Evening"
+  },
+  {
+    "date": "2026-07-28",
+    "shift_type": "Morning",
+    "full_name": "Lior Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-07-28#Morning"
+  },
+  {
+    "date": "2026-07-29",
+    "shift_type": "Evening",
+    "full_name": "Lior Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-07-29#Evening"
+  },
+  {
+    "date": "2026-07-29",
+    "shift_type": "Morning",
+    "full_name": "Lior Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-07-29#Morning"
+  },
+  {
+    "date": "2026-07-30",
+    "shift_type": "Evening",
+    "full_name": "Lior Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-07-30#Evening"
+  },
+  {
+    "date": "2026-07-30",
+    "shift_type": "Morning",
+    "full_name": "Lior Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-07-30#Morning"
+  },
+  {
+    "date": "2026-07-31",
+    "shift_type": "Evening",
+    "full_name": "Lior Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-07-31#Evening"
+  },
+  {
+    "date": "2026-07-31",
+    "shift_type": "Morning",
+    "full_name": "Lior Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-07-31#Morning"
+  },
+  {
+    "date": "2026-08-01",
+    "shift_type": "Evening",
+    "full_name": "Lior Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-08-01#Evening"
+  },
+  {
+    "date": "2026-08-01",
+    "shift_type": "Morning",
+    "full_name": "Lior Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-08-01#Morning"
+  },
+  {
+    "date": "2026-08-02",
+    "shift_type": "Evening",
+    "full_name": "Lior Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-08-02#Evening"
+  },
+  {
+    "date": "2026-08-02",
+    "shift_type": "Morning",
+    "full_name": "Lior Klein",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 101,
+    "available": true,
+    "date_shift": "2026-08-02#Morning"
+  },
+  {
+    "date": "2026-07-27",
+    "shift_type": "Evening",
+    "full_name": "Hila Azulay",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 104,
+    "available": true,
+    "date_shift": "2026-07-27#Evening"
+  },
+  {
+    "date": "2026-07-27",
+    "shift_type": "Morning",
+    "full_name": "Hila Azulay",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 104,
+    "available": true,
+    "date_shift": "2026-07-27#Morning"
+  },
+  {
+    "date": "2026-07-28",
+    "shift_type": "Evening",
+    "full_name": "Hila Azulay",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 104,
+    "available": true,
+    "date_shift": "2026-07-28#Evening"
+  },
+  {
+    "date": "2026-07-28",
+    "shift_type": "Morning",
+    "full_name": "Hila Azulay",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 104,
+    "available": true,
+    "date_shift": "2026-07-28#Morning"
+  },
+  {
+    "date": "2026-07-29",
+    "shift_type": "Evening",
+    "full_name": "Hila Azulay",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 104,
+    "available": true,
+    "date_shift": "2026-07-29#Evening"
+  },
+  {
+    "date": "2026-07-29",
+    "shift_type": "Morning",
+    "full_name": "Hila Azulay",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 104,
+    "available": true,
+    "date_shift": "2026-07-29#Morning"
+  },
+  {
+    "date": "2026-07-30",
+    "shift_type": "Evening",
+    "full_name": "Hila Azulay",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 104,
+    "available": true,
+    "date_shift": "2026-07-30#Evening"
+  },
+  {
+    "date": "2026-07-30",
+    "shift_type": "Morning",
+    "full_name": "Hila Azulay",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 104,
+    "available": true,
+    "date_shift": "2026-07-30#Morning"
+  },
+  {
+    "date": "2026-07-31",
+    "shift_type": "Evening",
+    "full_name": "Hila Azulay",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 104,
+    "available": true,
+    "date_shift": "2026-07-31#Evening"
+  },
+  {
+    "date": "2026-07-31",
+    "shift_type": "Morning",
+    "full_name": "Hila Azulay",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 104,
+    "available": true,
+    "date_shift": "2026-07-31#Morning"
+  },
+  {
+    "date": "2026-08-01",
+    "shift_type": "Evening",
+    "full_name": "Hila Azulay",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 104,
+    "available": true,
+    "date_shift": "2026-08-01#Evening"
+  },
+  {
+    "date": "2026-08-01",
+    "shift_type": "Morning",
+    "full_name": "Hila Azulay",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 104,
+    "available": true,
+    "date_shift": "2026-08-01#Morning"
+  },
+  {
+    "date": "2026-08-02",
+    "shift_type": "Evening",
+    "full_name": "Hila Azulay",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 104,
+    "available": true,
+    "date_shift": "2026-08-02#Evening"
+  },
+  {
+    "date": "2026-08-02",
+    "shift_type": "Morning",
+    "full_name": "Hila Azulay",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 104,
+    "available": true,
+    "date_shift": "2026-08-02#Morning"
+  },
+  {
+    "date": "2026-07-21",
+    "shift_type": "Evening",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3a071580e5bd17569f6347cafb54dc91c866737894751d6f484d015cdcd86230",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-07-21#Evening"
+  },
+  {
+    "date": "2026-07-27",
+    "shift_type": "Evening",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-07-27#Evening"
+  },
+  {
+    "date": "2026-07-27",
+    "shift_type": "Morning",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-07-27#Morning"
+  },
+  {
+    "date": "2026-07-28",
+    "shift_type": "Evening",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-07-28#Evening"
+  },
+  {
+    "date": "2026-07-28",
+    "shift_type": "Morning",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-07-28#Morning"
+  },
+  {
+    "date": "2026-07-29",
+    "shift_type": "Evening",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-07-29#Evening"
+  },
+  {
+    "date": "2026-07-29",
+    "shift_type": "Morning",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-07-29#Morning"
+  },
+  {
+    "date": "2026-07-30",
+    "shift_type": "Evening",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-07-30#Evening"
+  },
+  {
+    "date": "2026-07-30",
+    "shift_type": "Morning",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-07-30#Morning"
+  },
+  {
+    "date": "2026-07-31",
+    "shift_type": "Evening",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-07-31#Evening"
+  },
+  {
+    "date": "2026-07-31",
+    "shift_type": "Morning",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-07-31#Morning"
+  },
+  {
+    "date": "2026-08-01",
+    "shift_type": "Evening",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-08-01#Evening"
+  },
+  {
+    "date": "2026-08-01",
+    "shift_type": "Morning",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-08-01#Morning"
+  },
+  {
+    "date": "2026-08-02",
+    "shift_type": "Evening",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-08-02#Evening"
+  },
+  {
+    "date": "2026-08-02",
+    "shift_type": "Morning",
+    "full_name": "Ori Mizrahi",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 108,
+    "available": true,
+    "date_shift": "2026-08-02#Morning"
+  },
+  {
+    "date": "2026-07-21",
+    "shift_type": "Evening",
+    "full_name": "Yael Bar",
+    "batch_id": "3a071580e5bd17569f6347cafb54dc91c866737894751d6f484d015cdcd86230",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-07-21#Evening"
+  },
+  {
+    "date": "2026-07-27",
+    "shift_type": "Evening",
+    "full_name": "Yael Bar",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-07-27#Evening"
+  },
+  {
+    "date": "2026-07-27",
+    "shift_type": "Morning",
+    "full_name": "Yael Bar",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-07-27#Morning"
+  },
+  {
+    "date": "2026-07-28",
+    "shift_type": "Evening",
+    "full_name": "Yael Bar",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-07-28#Evening"
+  },
+  {
+    "date": "2026-07-28",
+    "shift_type": "Morning",
+    "full_name": "Yael Bar",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-07-28#Morning"
+  },
+  {
+    "date": "2026-07-29",
+    "shift_type": "Evening",
+    "full_name": "Yael Bar",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-07-29#Evening"
+  },
+  {
+    "date": "2026-07-29",
+    "shift_type": "Morning",
+    "full_name": "Yael Bar",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-07-29#Morning"
+  },
+  {
+    "date": "2026-07-30",
+    "shift_type": "Evening",
+    "full_name": "Yael Bar",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-07-30#Evening"
+  },
+  {
+    "date": "2026-07-30",
+    "shift_type": "Morning",
+    "full_name": "Yael Bar",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-07-30#Morning"
+  },
+  {
+    "date": "2026-07-31",
+    "shift_type": "Evening",
+    "full_name": "Yael Bar",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-07-31#Evening"
+  },
+  {
+    "date": "2026-07-31",
+    "shift_type": "Morning",
+    "full_name": "Yael Bar",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-07-31#Morning"
+  },
+  {
+    "date": "2026-08-01",
+    "shift_type": "Evening",
+    "full_name": "Yael Bar",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-08-01#Evening"
+  },
+  {
+    "date": "2026-08-01",
+    "shift_type": "Morning",
+    "full_name": "Yael Bar",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-08-01#Morning"
+  },
+  {
+    "date": "2026-08-02",
+    "shift_type": "Evening",
+    "full_name": "Yael Bar",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-08-02#Evening"
+  },
+  {
+    "date": "2026-08-02",
+    "shift_type": "Morning",
+    "full_name": "Yael Bar",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 103,
+    "available": true,
+    "date_shift": "2026-08-02#Morning"
+  },
+  {
+    "date": "2026-07-27",
+    "shift_type": "Evening",
+    "full_name": "Itay Ben David",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 105,
+    "available": true,
+    "date_shift": "2026-07-27#Evening"
+  },
+  {
+    "date": "2026-07-27",
+    "shift_type": "Morning",
+    "full_name": "Itay Ben David",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 105,
+    "available": true,
+    "date_shift": "2026-07-27#Morning"
+  },
+  {
+    "date": "2026-07-28",
+    "shift_type": "Evening",
+    "full_name": "Itay Ben David",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 105,
+    "available": true,
+    "date_shift": "2026-07-28#Evening"
+  },
+  {
+    "date": "2026-07-28",
+    "shift_type": "Morning",
+    "full_name": "Itay Ben David",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 105,
+    "available": true,
+    "date_shift": "2026-07-28#Morning"
+  },
+  {
+    "date": "2026-07-29",
+    "shift_type": "Evening",
+    "full_name": "Itay Ben David",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 105,
+    "available": false,
+    "date_shift": "2026-07-29#Evening"
+  },
+  {
+    "date": "2026-07-29",
+    "shift_type": "Morning",
+    "full_name": "Itay Ben David",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 105,
+    "available": true,
+    "date_shift": "2026-07-29#Morning"
+  },
+  {
+    "date": "2026-07-30",
+    "shift_type": "Evening",
+    "full_name": "Itay Ben David",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 105,
+    "available": false,
+    "date_shift": "2026-07-30#Evening"
+  },
+  {
+    "date": "2026-07-30",
+    "shift_type": "Morning",
+    "full_name": "Itay Ben David",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 105,
+    "available": true,
+    "date_shift": "2026-07-30#Morning"
+  },
+  {
+    "date": "2026-07-31",
+    "shift_type": "Evening",
+    "full_name": "Itay Ben David",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 105,
+    "available": true,
+    "date_shift": "2026-07-31#Evening"
+  },
+  {
+    "date": "2026-07-31",
+    "shift_type": "Morning",
+    "full_name": "Itay Ben David",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 105,
+    "available": true,
+    "date_shift": "2026-07-31#Morning"
+  },
+  {
+    "date": "2026-08-01",
+    "shift_type": "Evening",
+    "full_name": "Itay Ben David",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 105,
+    "available": true,
+    "date_shift": "2026-08-01#Evening"
+  },
+  {
+    "date": "2026-08-01",
+    "shift_type": "Morning",
+    "full_name": "Itay Ben David",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 105,
+    "available": true,
+    "date_shift": "2026-08-01#Morning"
+  },
+  {
+    "date": "2026-08-02",
+    "shift_type": "Evening",
+    "full_name": "Itay Ben David",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 105,
+    "available": true,
+    "date_shift": "2026-08-02#Evening"
+  },
+  {
+    "date": "2026-08-02",
+    "shift_type": "Morning",
+    "full_name": "Itay Ben David",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 105,
+    "available": true,
+    "date_shift": "2026-08-02#Morning"
+  },
+  {
+    "date": "2026-07-27",
+    "shift_type": "Evening",
+    "full_name": "Hila Ron",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 106,
+    "available": true,
+    "date_shift": "2026-07-27#Evening"
+  },
+  {
+    "date": "2026-07-27",
+    "shift_type": "Morning",
+    "full_name": "Hila Ron",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 106,
+    "available": true,
+    "date_shift": "2026-07-27#Morning"
+  },
+  {
+    "date": "2026-07-28",
+    "shift_type": "Evening",
+    "full_name": "Hila Ron",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 106,
+    "available": true,
+    "date_shift": "2026-07-28#Evening"
+  },
+  {
+    "date": "2026-07-28",
+    "shift_type": "Morning",
+    "full_name": "Hila Ron",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 106,
+    "available": true,
+    "date_shift": "2026-07-28#Morning"
+  },
+  {
+    "date": "2026-07-29",
+    "shift_type": "Evening",
+    "full_name": "Hila Ron",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 106,
+    "available": true,
+    "date_shift": "2026-07-29#Evening"
+  },
+  {
+    "date": "2026-07-29",
+    "shift_type": "Morning",
+    "full_name": "Hila Ron",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 106,
+    "available": true,
+    "date_shift": "2026-07-29#Morning"
+  },
+  {
+    "date": "2026-07-30",
+    "shift_type": "Evening",
+    "full_name": "Hila Ron",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 106,
+    "available": true,
+    "date_shift": "2026-07-30#Evening"
+  },
+  {
+    "date": "2026-07-30",
+    "shift_type": "Morning",
+    "full_name": "Hila Ron",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 106,
+    "available": true,
+    "date_shift": "2026-07-30#Morning"
+  },
+  {
+    "date": "2026-07-31",
+    "shift_type": "Evening",
+    "full_name": "Hila Ron",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 106,
+    "available": true,
+    "date_shift": "2026-07-31#Evening"
+  },
+  {
+    "date": "2026-07-31",
+    "shift_type": "Morning",
+    "full_name": "Hila Ron",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 106,
+    "available": true,
+    "date_shift": "2026-07-31#Morning"
+  },
+  {
+    "date": "2026-08-01",
+    "shift_type": "Evening",
+    "full_name": "Hila Ron",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 106,
+    "available": true,
+    "date_shift": "2026-08-01#Evening"
+  },
+  {
+    "date": "2026-08-01",
+    "shift_type": "Morning",
+    "full_name": "Hila Ron",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 106,
+    "available": true,
+    "date_shift": "2026-08-01#Morning"
+  },
+  {
+    "date": "2026-08-02",
+    "shift_type": "Evening",
+    "full_name": "Hila Ron",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 106,
+    "available": true,
+    "date_shift": "2026-08-02#Evening"
+  },
+  {
+    "date": "2026-08-02",
+    "shift_type": "Morning",
+    "full_name": "Hila Ron",
+    "batch_id": "3617b06321bf188aaa83b1dac6d07bcaa5c5475f48e049deeaecd4a6db7b1614",
+    "employee_id": 106,
+    "available": true,
+    "date_shift": "2026-08-02#Morning"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "sequence_name": "simulation_id",
+    "current_value": 4
+  },
+  {
+    "sequence_name": "scheduling_cycle_id",
+    "current_value": 1
+  },
+  {
+    "sequence_name": "schedule_id",
+    "current_value": 2
+  },
+  {
+    "sequence_name": "employee_id",
+    "current_value": 184
+  }
+]

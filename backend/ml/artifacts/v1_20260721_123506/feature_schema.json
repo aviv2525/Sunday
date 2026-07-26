@@ -1,0 +1,56 @@
+{
+  "feature_columns": [
+    "staffing_level",
+    "team_avg_sales_readiness",
+    "team_avg_customer_service",
+    "team_avg_reliability",
+    "team_avg_teamwork",
+    "team_avg_initiative",
+    "team_avg_availability",
+    "team_avg_retention_intent",
+    "team_avg_physical_readiness",
+    "team_min_sales_readiness_score",
+    "team_max_sales_readiness_score",
+    "team_min_reliability_score",
+    "team_max_reliability_score",
+    "team_avg_overall_twin_score",
+    "team_avg_profile_confidence",
+    "team_avg_tenure_months",
+    "role_branch_manager_count",
+    "role_shift_manager_count",
+    "role_senior_sales_associate_count",
+    "role_sales_associate_count",
+    "role_cashier_count",
+    "role_visual_merchandiser_count",
+    "team_avg_trailing_shifts_worked",
+    "team_avg_trailing_sales_per_hour",
+    "team_avg_trailing_cash_issue_rate",
+    "n_employees_insufficient_history",
+    "chemistry_mean_pct",
+    "chemistry_min_pct"
+  ],
+  "v0_5_features": [
+    "team_avg_sales_readiness",
+    "team_avg_customer_service",
+    "team_avg_reliability",
+    "team_avg_teamwork",
+    "team_avg_availability",
+    "chemistry_mean_pct"
+  ],
+  "label_columns": [
+    "actual_sales_ils",
+    "actual_gross_profit_ils",
+    "actual_sales_per_hour",
+    "cash_issue"
+  ],
+  "context_columns": [
+    "shift_id",
+    "date",
+    "branch_id",
+    "branch_city",
+    "shift_type",
+    "weekday",
+    "month",
+    "assigned_employee_ids"
+  ]
+}

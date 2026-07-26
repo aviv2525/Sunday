@@ -1,0 +1,1645 @@
+[
+  {
+    "team_chemistry_score": null,
+    "availability_conflicts": [
+      {
+        "date": "2026-07-27",
+        "reason": "did not submit availability for this exact date/shift",
+        "employee_name": "Ori Cohen",
+        "shift_type": "Evening",
+        "conflict_id": "conflict-1",
+        "employee_id": 102
+      },
+      {
+        "date": "2026-07-28",
+        "reason": "did not submit availability for this exact date/shift",
+        "employee_name": "Ghost Employee",
+        "shift_type": "Morning",
+        "conflict_id": "conflict-2",
+        "employee_id": 99999
+      },
+      {
+        "date": "2026-07-29",
+        "reason": "submitted as unavailable for this exact date/shift",
+        "employee_name": "Itay Ben David",
+        "shift_type": "Evening",
+        "conflict_id": "conflict-3",
+        "employee_id": 105
+      }
+    ],
+    "predicted_weekly_sales_ils": 4604.81,
+    "approved_conflict_ids": [
+      "conflict-1",
+      "conflict-2",
+      "conflict-3"
+    ],
+    "created_at": "2026-07-20T18:39:00.185833+00:00",
+    "high_risk_shifts": [
+      {
+        "date": "2026-07-27",
+        "shift_type": "Evening",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": false,
+        "staffing_status": "understaffed",
+        "reliability_score": 80,
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-27",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": false,
+        "staffing_status": "understaffed",
+        "reliability_score": 71.51,
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-28",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": false,
+        "staffing_status": "understaffed",
+        "reliability_score": 0,
+        "day_of_week": "Tuesday"
+      },
+      {
+        "date": "2026-07-29",
+        "shift_type": "Evening",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": false,
+        "staffing_status": "understaffed",
+        "reliability_score": 72.7,
+        "day_of_week": "Wednesday"
+      }
+    ],
+    "source": "csv_upload",
+    "week_start": "2026-07-27",
+    "row_count": 4,
+    "uploaded_by": "Step13 Verification",
+    "team_performance_score": 56.81,
+    "twin_snapshot": {
+      "105": {
+        "teamwork_score": 77.7,
+        "profile_confidence": 0.558,
+        "overall_twin_score": 75.9,
+        "reliability_score": 72.7,
+        "twin_version": 1,
+        "sales_readiness_score": 71.6,
+        "customer_service_score": 74.2,
+        "availability_score": 82
+      },
+      "101": {
+        "teamwork_score": 79.5,
+        "profile_confidence": 0.95,
+        "overall_twin_score": 85.63,
+        "reliability_score": 71.51,
+        "twin_version": 2,
+        "sales_readiness_score": 93.55,
+        "customer_service_score": 92.2,
+        "availability_score": 90
+      },
+      "102": {
+        "teamwork_score": 72.6,
+        "profile_confidence": 0.35,
+        "overall_twin_score": 78,
+        "reliability_score": 80,
+        "twin_version": 1,
+        "sales_readiness_score": 73.6,
+        "customer_service_score": 72.9,
+        "availability_score": 82
+      }
+    },
+    "rows_invalid": 0,
+    "rows_valid": 4,
+    "explanations": {
+      "staffing_coverage_percentage": "Total assigned headcount / total required headcount (25.0%), where 'required' comes from the same staffing_requirements.json config the Planning Engine uses -- the uploaded file itself declares no required count.",
+      "team_performance_score": "Coverage-weighted average of each shift's team score (56.81), using the same weighted formula as the Planning Engine (sales readiness, service, reliability, teamwork, availability, chemistry) against each employee's CURRENT Digital Twin.",
+      "team_chemistry_score": "Average historical chemistry percentile (None) across shifts with 2+ Digital-Twin-having employees, from real shared-shift sales/profit/cash-issue history (shifts.csv/sales.csv). Shifts with fewer than 2 such employees are excluded, not scored as neutral.",
+      "burnout_risk_score": "Per employee: 60% weight on assigned-shifts-this-week vs the configured weekly cap, 40% weight on their longest consecutive-working-day streak vs the configured threshold ({burnout} = average across everyone assigned). Computed from the uploaded file's own assignments, since a hand-edited schedule may not respect the Planning Engine's constraints at all.",
+      "predicted_weekly_sales_ils": "Sum over every shift of this branch/shift-type's historical average sales-per-hour (shifts.csv/sales.csv) x the actual hours_worked in the uploaded schedule x headcount, scaled by the assigned team's average sales-readiness relative to the company-wide average.",
+      "overall_simulation_score": "Weighted blend (57.35): 35% team performance, 25% staffing coverage, 20% inverse burnout risk, 20% inverse operational risk (100 - average reliability)."
+    },
+    "shifts": [
+      {
+        "date": "2026-07-27",
+        "assigned_count": 1,
+        "required_employee_count": 4,
+        "team_score": 73.07,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Evening",
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 80,
+        "chemistry_score": null,
+        "members_with_twin_count": 1,
+        "sales_readiness_score": 73.6,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 102,
+            "full_name": "Ori Cohen"
+          }
+        ],
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-27",
+        "assigned_count": 1,
+        "required_employee_count": 4,
+        "team_score": 82.05,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Morning",
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 71.51,
+        "chemistry_score": null,
+        "members_with_twin_count": 1,
+        "sales_readiness_score": 93.55,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 101,
+            "full_name": "Lior Klein"
+          }
+        ],
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-28",
+        "assigned_count": 1,
+        "required_employee_count": 4,
+        "team_score": 0,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Morning",
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 0,
+        "chemistry_score": null,
+        "members_with_twin_count": 0,
+        "sales_readiness_score": 0,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 99999,
+            "full_name": "Ghost Employee"
+          }
+        ],
+        "day_of_week": "Tuesday"
+      },
+      {
+        "date": "2026-07-29",
+        "assigned_count": 1,
+        "required_employee_count": 4,
+        "team_score": 72.14,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Evening",
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 72.7,
+        "chemistry_score": null,
+        "members_with_twin_count": 1,
+        "sales_readiness_score": 71.6,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 105,
+            "full_name": "Itay Ben David"
+          }
+        ],
+        "day_of_week": "Wednesday"
+      }
+    ],
+    "parsed_shifts": [
+      {
+        "date": "2026-07-27",
+        "shift_type": "Evening",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Ori Cohen",
+            "employee_id": 102
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-27",
+        "shift_type": "Morning",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Lior Klein",
+            "employee_id": 101
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-28",
+        "shift_type": "Morning",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Ghost Employee",
+            "employee_id": 99999
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Tuesday"
+      },
+      {
+        "date": "2026-07-29",
+        "shift_type": "Evening",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Itay Ben David",
+            "employee_id": 105
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Wednesday"
+      }
+    ],
+    "row_errors": [],
+    "staffing_coverage_percentage": 25,
+    "employee_workload_distribution": [
+      {
+        "evening_shifts": 0,
+        "full_name": "Lior Klein",
+        "burnout_high_risk": false,
+        "burnout_score": 18.67,
+        "employee_id": 101,
+        "morning_shifts": 1,
+        "total_hours_worked": 8,
+        "assigned_shifts": 1,
+        "weekend_shifts": 0,
+        "longest_consecutive_days": 1
+      },
+      {
+        "evening_shifts": 1,
+        "full_name": "Ori Cohen",
+        "burnout_high_risk": false,
+        "burnout_score": 18.67,
+        "employee_id": 102,
+        "morning_shifts": 0,
+        "total_hours_worked": 8,
+        "assigned_shifts": 1,
+        "weekend_shifts": 0,
+        "longest_consecutive_days": 1
+      },
+      {
+        "evening_shifts": 1,
+        "full_name": "Itay Ben David",
+        "burnout_high_risk": false,
+        "burnout_score": 18.67,
+        "employee_id": 105,
+        "morning_shifts": 0,
+        "total_hours_worked": 8,
+        "assigned_shifts": 1,
+        "weekend_shifts": 0,
+        "longest_consecutive_days": 1
+      },
+      {
+        "evening_shifts": 0,
+        "full_name": "Ghost Employee",
+        "burnout_high_risk": false,
+        "burnout_score": 18.67,
+        "employee_id": 99999,
+        "morning_shifts": 1,
+        "total_hours_worked": 8,
+        "assigned_shifts": 1,
+        "weekend_shifts": 0,
+        "longest_consecutive_days": 1
+      }
+    ],
+    "overall_simulation_score": 57.35,
+    "warnings": [
+      {
+        "message": "employee_id 102 (Ori Cohen) is inactive",
+        "row": 4
+      },
+      {
+        "message": "employee_id 99999 does not exist in the system -- excluded from Digital Twin scoring, kept in headcount",
+        "row": 5
+      }
+    ],
+    "burnout_risk_score": 18.67,
+    "source_schedule_id": null,
+    "filename": "step13_manual_upload.csv",
+    "resolved_at": "2026-07-20T18:39:30.691519+00:00",
+    "branch_ids": [
+      1
+    ],
+    "simulation_id": "sim-0002",
+    "week_end": "2026-07-29",
+    "status": "completed"
+  },
+  {
+    "row_errors": [],
+    "warnings": [],
+    "created_at": "2026-07-20T19:18:16.086047+00:00",
+    "applied_corrections": {},
+    "source": "csv_upload",
+    "unknown_employee_errors": [
+      {
+        "row": 2,
+        "message": "employee_id '77777' does not exist in the system",
+        "given_employee_name": "Nobody Here",
+        "given_employee_id": "77777"
+      }
+    ],
+    "row_count": 1,
+    "source_schedule_id": null,
+    "uploaded_by": "Manager",
+    "filename": "step13_cancel_upload.csv",
+    "raw_rows": [
+      {
+        "date": "2026-07-27",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "branch_id": "1",
+        "shift_id": "1",
+        "employee_id": "77777",
+        "weekday": "Monday",
+        "hours_worked": "8",
+        "employee_name": "Nobody Here"
+      }
+    ],
+    "resolved_at": "2026-07-20T19:18:17.234026+00:00",
+    "rows_invalid": 1,
+    "rows_valid": 0,
+    "simulation_id": "sim-0004",
+    "status": "cancelled"
+  },
+  {
+    "team_chemistry_score": null,
+    "availability_conflicts": [
+      {
+        "date": "2026-07-28",
+        "reason": "did not submit availability for this exact date/shift",
+        "employee_name": "Lior Klein",
+        "shift_type": "Morning",
+        "conflict_id": "conflict-1",
+        "employee_id": 165
+      }
+    ],
+    "predicted_weekly_sales_ils": 4531.16,
+    "approved_conflict_ids": [
+      "conflict-1"
+    ],
+    "created_at": "2026-07-20T19:17:22.037996+00:00",
+    "high_risk_shifts": [
+      {
+        "date": "2026-07-27",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": false,
+        "staffing_status": "understaffed",
+        "reliability_score": 85.3,
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-28",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": false,
+        "staffing_status": "understaffed",
+        "reliability_score": 83.8,
+        "day_of_week": "Tuesday"
+      },
+      {
+        "date": "2026-07-29",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": false,
+        "staffing_status": "understaffed",
+        "reliability_score": 76.5,
+        "day_of_week": "Wednesday"
+      }
+    ],
+    "source": "csv_upload",
+    "week_start": "2026-07-27",
+    "unknown_employee_errors": [
+      {
+        "suggested_full_name": "Lior Klein",
+        "row": 3,
+        "suggested_employee_id": 165,
+        "message": "Employee \"Lior Klain\" was not found. Did you mean \"Lior Klein\"?",
+        "given_employee_name": "Lior Klain",
+        "given_employee_id": "99999"
+      },
+      {
+        "row": 4,
+        "message": "employee_id '88888' does not exist in the system",
+        "given_employee_name": "Zzznomatch Person",
+        "given_employee_id": "88888"
+      }
+    ],
+    "row_count": 3,
+    "uploaded_by": "Step13b Verification",
+    "team_performance_score": 75.9,
+    "raw_rows": [
+      {
+        "date": "2026-07-27",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "branch_id": "1",
+        "shift_id": "1",
+        "employee_id": "103",
+        "weekday": "Monday",
+        "hours_worked": "8",
+        "employee_name": "Yael Bar"
+      },
+      {
+        "date": "2026-07-28",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "branch_id": "1",
+        "shift_id": "2",
+        "employee_id": "99999",
+        "weekday": "Tuesday",
+        "hours_worked": "8",
+        "employee_name": "Lior Klain"
+      },
+      {
+        "date": "2026-07-29",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "branch_id": "1",
+        "shift_id": "3",
+        "employee_id": "88888",
+        "weekday": "Wednesday",
+        "hours_worked": "8",
+        "employee_name": "Zzznomatch Person"
+      }
+    ],
+    "twin_snapshot": {
+      "165": {
+        "teamwork_score": 80.5,
+        "profile_confidence": 0.825,
+        "overall_twin_score": 82.6,
+        "reliability_score": 83.8,
+        "twin_version": 1,
+        "sales_readiness_score": 81.5,
+        "customer_service_score": 83,
+        "availability_score": 72
+      },
+      "103": {
+        "teamwork_score": 76,
+        "profile_confidence": 0.95,
+        "overall_twin_score": 81.4,
+        "reliability_score": 85.3,
+        "twin_version": 1,
+        "sales_readiness_score": 78.2,
+        "customer_service_score": 81.1,
+        "availability_score": 82
+      },
+      "104": {
+        "teamwork_score": 63.3,
+        "profile_confidence": 0.917,
+        "overall_twin_score": 77.8,
+        "reliability_score": 76.5,
+        "twin_version": 1,
+        "sales_readiness_score": 73.7,
+        "customer_service_score": 75.2,
+        "availability_score": 90
+      }
+    },
+    "rows_invalid": 0,
+    "rows_valid": 3,
+    "explanations": {
+      "staffing_coverage_percentage": "Total assigned headcount / total required headcount (25.0%), where 'required' comes from the same staffing_requirements.json config the Planning Engine uses -- the uploaded file itself declares no required count.",
+      "team_performance_score": "Coverage-weighted average of each shift's team score (75.9), using the same weighted formula as the Planning Engine (sales readiness, service, reliability, teamwork, availability, chemistry) against each employee's CURRENT Digital Twin.",
+      "team_chemistry_score": "Average historical chemistry percentile (None) across shifts with 2+ Digital-Twin-having employees, from real shared-shift sales/profit/cash-issue history (shifts.csv/sales.csv). Shifts with fewer than 2 such employees are excluded, not scored as neutral.",
+      "burnout_risk_score": "Per employee: 60% weight on assigned-shifts-this-week vs the configured weekly cap, 40% weight on their longest consecutive-working-day streak vs the configured threshold ({burnout} = average across everyone assigned). Computed from the uploaded file's own assignments, since a hand-edited schedule may not respect the Planning Engine's constraints at all.",
+      "predicted_weekly_sales_ils": "Sum over every shift of this branch/shift-type's historical average sales-per-hour (shifts.csv/sales.csv) x the actual hours_worked in the uploaded schedule x headcount, scaled by the assigned team's average sales-readiness relative to the company-wide average.",
+      "overall_simulation_score": "Weighted blend (65.46): 35% team performance, 25% staffing coverage, 20% inverse burnout risk, 20% inverse operational risk (100 - average reliability)."
+    },
+    "shifts": [
+      {
+        "date": "2026-07-27",
+        "assigned_count": 1,
+        "required_employee_count": 4,
+        "team_score": 77.43,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Morning",
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 85.3,
+        "chemistry_score": null,
+        "members_with_twin_count": 1,
+        "sales_readiness_score": 78.2,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 103,
+            "full_name": "Yael Bar"
+          }
+        ],
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-28",
+        "assigned_count": 1,
+        "required_employee_count": 4,
+        "team_score": 78.01,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Morning",
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 83.8,
+        "chemistry_score": null,
+        "members_with_twin_count": 1,
+        "sales_readiness_score": 81.5,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 165,
+            "full_name": "Lior Klein"
+          }
+        ],
+        "day_of_week": "Tuesday"
+      },
+      {
+        "date": "2026-07-29",
+        "assigned_count": 1,
+        "required_employee_count": 4,
+        "team_score": 72.26,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Morning",
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 76.5,
+        "chemistry_score": null,
+        "members_with_twin_count": 1,
+        "sales_readiness_score": 73.7,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 104,
+            "full_name": "Hila Azulay"
+          }
+        ],
+        "day_of_week": "Wednesday"
+      }
+    ],
+    "parsed_shifts": [
+      {
+        "date": "2026-07-27",
+        "shift_type": "Morning",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Yael Bar",
+            "employee_id": 103
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-28",
+        "shift_type": "Morning",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Lior Klein",
+            "employee_id": 165
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Tuesday"
+      },
+      {
+        "date": "2026-07-29",
+        "shift_type": "Morning",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Azulay",
+            "employee_id": 104
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Wednesday"
+      }
+    ],
+    "row_errors": [],
+    "staffing_coverage_percentage": 25,
+    "employee_workload_distribution": [
+      {
+        "evening_shifts": 0,
+        "full_name": "Yael Bar",
+        "burnout_high_risk": false,
+        "burnout_score": 18.67,
+        "employee_id": 103,
+        "morning_shifts": 1,
+        "total_hours_worked": 8,
+        "assigned_shifts": 1,
+        "weekend_shifts": 0,
+        "longest_consecutive_days": 1
+      },
+      {
+        "evening_shifts": 0,
+        "full_name": "Hila Azulay",
+        "burnout_high_risk": false,
+        "burnout_score": 18.67,
+        "employee_id": 104,
+        "morning_shifts": 1,
+        "total_hours_worked": 8,
+        "assigned_shifts": 1,
+        "weekend_shifts": 0,
+        "longest_consecutive_days": 1
+      },
+      {
+        "evening_shifts": 0,
+        "full_name": "Lior Klein",
+        "burnout_high_risk": false,
+        "burnout_score": 18.67,
+        "employee_id": 165,
+        "morning_shifts": 1,
+        "total_hours_worked": 8,
+        "assigned_shifts": 1,
+        "weekend_shifts": 0,
+        "longest_consecutive_days": 1
+      }
+    ],
+    "overall_simulation_score": 65.46,
+    "warnings": [],
+    "burnout_risk_score": 18.67,
+    "applied_corrections": {
+      "4": 104,
+      "3": 165
+    },
+    "source_schedule_id": null,
+    "filename": "step13_correction_upload.csv",
+    "resolved_at": "2026-07-20T19:17:56.545987+00:00",
+    "branch_ids": [
+      1
+    ],
+    "simulation_id": "sim-0003",
+    "week_end": "2026-07-29",
+    "status": "completed"
+  },
+  {
+    "team_chemistry_score": 53.69,
+    "availability_conflicts": [],
+    "predicted_weekly_sales_ils": 53764.67,
+    "approved_conflict_ids": [],
+    "created_at": "2026-07-20T18:36:43.499864+00:00",
+    "high_risk_shifts": [
+      {
+        "date": "2026-07-27",
+        "shift_type": "Evening",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": true,
+        "staffing_status": "understaffed",
+        "reliability_score": 77.47,
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-27",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": true,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-28",
+        "shift_type": "Evening",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": true,
+        "staffing_status": "understaffed",
+        "reliability_score": 77.47,
+        "day_of_week": "Tuesday"
+      },
+      {
+        "date": "2026-07-28",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": true,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "day_of_week": "Tuesday"
+      },
+      {
+        "date": "2026-07-29",
+        "shift_type": "Evening",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": true,
+        "staffing_status": "understaffed",
+        "reliability_score": 79.85,
+        "day_of_week": "Wednesday"
+      },
+      {
+        "date": "2026-07-29",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": true,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "day_of_week": "Wednesday"
+      },
+      {
+        "date": "2026-07-30",
+        "shift_type": "Evening",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": true,
+        "staffing_status": "understaffed",
+        "reliability_score": 79.85,
+        "day_of_week": "Thursday"
+      },
+      {
+        "date": "2026-07-30",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": true,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "day_of_week": "Thursday"
+      },
+      {
+        "date": "2026-07-31",
+        "shift_type": "Evening",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": true,
+        "staffing_status": "understaffed",
+        "reliability_score": 77.47,
+        "day_of_week": "Friday"
+      },
+      {
+        "date": "2026-07-31",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": true,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "day_of_week": "Friday"
+      },
+      {
+        "date": "2026-08-01",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": true,
+        "staffing_status": "understaffed",
+        "reliability_score": 72.7,
+        "day_of_week": "Saturday"
+      },
+      {
+        "date": "2026-08-02",
+        "shift_type": "Morning",
+        "branch_city": "Tel Aviv",
+        "has_burnout_risk_employee": true,
+        "staffing_status": "understaffed",
+        "reliability_score": 72.7,
+        "day_of_week": "Sunday"
+      }
+    ],
+    "source": "schedule_export",
+    "week_start": "2026-07-27",
+    "row_count": 35,
+    "uploaded_by": "Manager",
+    "team_performance_score": 76.93,
+    "twin_snapshot": {
+      "101": {
+        "teamwork_score": 79.5,
+        "profile_confidence": 0.95,
+        "overall_twin_score": 85.63,
+        "reliability_score": 71.51,
+        "twin_version": 2,
+        "sales_readiness_score": 93.55,
+        "customer_service_score": 92.2,
+        "availability_score": 90
+      },
+      "103": {
+        "teamwork_score": 76,
+        "profile_confidence": 0.95,
+        "overall_twin_score": 81.4,
+        "reliability_score": 85.3,
+        "twin_version": 1,
+        "sales_readiness_score": 78.2,
+        "customer_service_score": 81.1,
+        "availability_score": 82
+      },
+      "104": {
+        "teamwork_score": 63.3,
+        "profile_confidence": 0.917,
+        "overall_twin_score": 77.8,
+        "reliability_score": 76.5,
+        "twin_version": 1,
+        "sales_readiness_score": 73.7,
+        "customer_service_score": 75.2,
+        "availability_score": 90
+      },
+      "105": {
+        "teamwork_score": 77.7,
+        "profile_confidence": 0.558,
+        "overall_twin_score": 75.9,
+        "reliability_score": 72.7,
+        "twin_version": 1,
+        "sales_readiness_score": 71.6,
+        "customer_service_score": 74.2,
+        "availability_score": 82
+      },
+      "106": {
+        "teamwork_score": 76.5,
+        "profile_confidence": 0.95,
+        "overall_twin_score": 81.9,
+        "reliability_score": 84,
+        "twin_version": 1,
+        "sales_readiness_score": 80.5,
+        "customer_service_score": 81.9,
+        "availability_score": 90
+      },
+      "107": {
+        "teamwork_score": 79.2,
+        "profile_confidence": 0.95,
+        "overall_twin_score": 85.2,
+        "reliability_score": 88.5,
+        "twin_version": 1,
+        "sales_readiness_score": 83.2,
+        "customer_service_score": 86.2,
+        "availability_score": 82
+      },
+      "108": {
+        "teamwork_score": 68.8,
+        "profile_confidence": 0.667,
+        "overall_twin_score": 78.9,
+        "reliability_score": 83.2,
+        "twin_version": 1,
+        "sales_readiness_score": 75.2,
+        "customer_service_score": 72.6,
+        "availability_score": 82
+      }
+    },
+    "rows_valid": 35,
+    "rows_invalid": 0,
+    "shifts": [
+      {
+        "date": "2026-07-27",
+        "assigned_count": 3,
+        "required_employee_count": 4,
+        "team_score": 73.41,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Evening",
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 77.47,
+        "chemistry_score": 57.84,
+        "members_with_twin_count": 3,
+        "sales_readiness_score": 73.5,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 108,
+            "full_name": "Ori Mizrahi"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 104,
+            "full_name": "Hila Azulay"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 105,
+            "full_name": "Itay Ben David"
+          }
+        ],
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-27",
+        "assigned_count": 4,
+        "required_employee_count": 4,
+        "team_score": 79.33,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Morning",
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "chemistry_score": 45.59,
+        "members_with_twin_count": 4,
+        "sales_readiness_score": 83.86,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 101,
+            "full_name": "Lior Klein"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 107,
+            "full_name": "Hila Klein"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 106,
+            "full_name": "Hila Ron"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 103,
+            "full_name": "Yael Bar"
+          }
+        ],
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-28",
+        "assigned_count": 3,
+        "required_employee_count": 4,
+        "team_score": 69.63,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Evening",
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 77.47,
+        "chemistry_score": 20,
+        "members_with_twin_count": 3,
+        "sales_readiness_score": 73.5,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 108,
+            "full_name": "Ori Mizrahi"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 104,
+            "full_name": "Hila Azulay"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 105,
+            "full_name": "Itay Ben David"
+          }
+        ],
+        "day_of_week": "Tuesday"
+      },
+      {
+        "date": "2026-07-28",
+        "assigned_count": 4,
+        "required_employee_count": 4,
+        "team_score": 81.1,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Morning",
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "chemistry_score": 63.33,
+        "members_with_twin_count": 4,
+        "sales_readiness_score": 83.86,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 101,
+            "full_name": "Lior Klein"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 103,
+            "full_name": "Yael Bar"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 107,
+            "full_name": "Hila Klein"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 106,
+            "full_name": "Hila Ron"
+          }
+        ],
+        "day_of_week": "Tuesday"
+      },
+      {
+        "date": "2026-07-29",
+        "assigned_count": 2,
+        "required_employee_count": 4,
+        "team_score": 72.87,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Evening",
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 79.85,
+        "chemistry_score": 50,
+        "members_with_twin_count": 2,
+        "sales_readiness_score": 74.45,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 108,
+            "full_name": "Ori Mizrahi"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 104,
+            "full_name": "Hila Azulay"
+          }
+        ],
+        "day_of_week": "Wednesday"
+      },
+      {
+        "date": "2026-07-29",
+        "assigned_count": 4,
+        "required_employee_count": 4,
+        "team_score": 80.85,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Morning",
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "chemistry_score": 60.83,
+        "members_with_twin_count": 4,
+        "sales_readiness_score": 83.86,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 101,
+            "full_name": "Lior Klein"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 103,
+            "full_name": "Yael Bar"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 106,
+            "full_name": "Hila Ron"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 107,
+            "full_name": "Hila Klein"
+          }
+        ],
+        "day_of_week": "Wednesday"
+      },
+      {
+        "date": "2026-07-30",
+        "assigned_count": 2,
+        "required_employee_count": 4,
+        "team_score": 77.31,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Evening",
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 79.85,
+        "chemistry_score": 94.44,
+        "members_with_twin_count": 2,
+        "sales_readiness_score": 74.45,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 108,
+            "full_name": "Ori Mizrahi"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 104,
+            "full_name": "Hila Azulay"
+          }
+        ],
+        "day_of_week": "Thursday"
+      },
+      {
+        "date": "2026-07-30",
+        "assigned_count": 4,
+        "required_employee_count": 4,
+        "team_score": 79.26,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Morning",
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "chemistry_score": 44.91,
+        "members_with_twin_count": 4,
+        "sales_readiness_score": 83.86,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 101,
+            "full_name": "Lior Klein"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 107,
+            "full_name": "Hila Klein"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 106,
+            "full_name": "Hila Ron"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 103,
+            "full_name": "Yael Bar"
+          }
+        ],
+        "day_of_week": "Thursday"
+      },
+      {
+        "date": "2026-07-31",
+        "assigned_count": 3,
+        "required_employee_count": 4,
+        "team_score": 72.96,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Evening",
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 77.47,
+        "chemistry_score": 53.33,
+        "members_with_twin_count": 3,
+        "sales_readiness_score": 73.5,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 105,
+            "full_name": "Itay Ben David"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 104,
+            "full_name": "Hila Azulay"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 108,
+            "full_name": "Ori Mizrahi"
+          }
+        ],
+        "day_of_week": "Friday"
+      },
+      {
+        "date": "2026-07-31",
+        "assigned_count": 4,
+        "required_employee_count": 4,
+        "team_score": 79.44,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Morning",
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "chemistry_score": 46.66,
+        "members_with_twin_count": 4,
+        "sales_readiness_score": 83.86,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 101,
+            "full_name": "Lior Klein"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 107,
+            "full_name": "Hila Klein"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 103,
+            "full_name": "Yael Bar"
+          },
+          {
+            "hours_worked": 8,
+            "employee_id": 106,
+            "full_name": "Hila Ron"
+          }
+        ],
+        "day_of_week": "Friday"
+      },
+      {
+        "date": "2026-08-01",
+        "assigned_count": 1,
+        "required_employee_count": 4,
+        "team_score": 72.14,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Morning",
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 72.7,
+        "chemistry_score": null,
+        "members_with_twin_count": 1,
+        "sales_readiness_score": 71.6,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 105,
+            "full_name": "Itay Ben David"
+          }
+        ],
+        "day_of_week": "Saturday"
+      },
+      {
+        "date": "2026-08-02",
+        "assigned_count": 1,
+        "required_employee_count": 4,
+        "team_score": 72.14,
+        "branch_city": "Tel Aviv",
+        "shift_type": "Morning",
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 72.7,
+        "chemistry_score": null,
+        "members_with_twin_count": 1,
+        "sales_readiness_score": 71.6,
+        "assigned_employees": [
+          {
+            "hours_worked": 8,
+            "employee_id": 105,
+            "full_name": "Itay Ben David"
+          }
+        ],
+        "day_of_week": "Sunday"
+      }
+    ],
+    "explanations": {
+      "staffing_coverage_percentage": "Total assigned headcount / total required headcount (72.9%), where 'required' comes from the same staffing_requirements.json config the Planning Engine uses -- the uploaded file itself declares no required count.",
+      "team_performance_score": "Coverage-weighted average of each shift's team score (76.93), using the same weighted formula as the Planning Engine (sales readiness, service, reliability, teamwork, availability, chemistry) against each employee's CURRENT Digital Twin.",
+      "team_chemistry_score": "Average historical chemistry percentile (53.69) across shifts with 2+ Digital-Twin-having employees, from real shared-shift sales/profit/cash-issue history (shifts.csv/sales.csv). Shifts with fewer than 2 such employees are excluded, not scored as neutral.",
+      "burnout_risk_score": "Per employee: 60% weight on assigned-shifts-this-week vs the configured weekly cap, 40% weight on their longest consecutive-working-day streak vs the configured threshold ({burnout} = average across everyone assigned). Computed from the uploaded file's own assignments, since a hand-edited schedule may not respect the Planning Engine's constraints at all.",
+      "predicted_weekly_sales_ils": "Sum over every shift of this branch/shift-type's historical average sales-per-hour (shifts.csv/sales.csv) x the actual hours_worked in the uploaded schedule x headcount, scaled by the assigned team's average sales-readiness relative to the company-wide average.",
+      "overall_simulation_score": "Weighted blend (62.68): 35% team performance, 25% staffing coverage, 20% inverse burnout risk, 20% inverse operational risk (100 - average reliability)."
+    },
+    "parsed_shifts": [
+      {
+        "date": "2026-07-27",
+        "shift_type": "Evening",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Ori Mizrahi",
+            "employee_id": 108
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Azulay",
+            "employee_id": 104
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Itay Ben David",
+            "employee_id": 105
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-27",
+        "shift_type": "Morning",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Lior Klein",
+            "employee_id": 101
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Klein",
+            "employee_id": 107
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Ron",
+            "employee_id": 106
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Yael Bar",
+            "employee_id": 103
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Monday"
+      },
+      {
+        "date": "2026-07-28",
+        "shift_type": "Evening",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Ori Mizrahi",
+            "employee_id": 108
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Azulay",
+            "employee_id": 104
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Itay Ben David",
+            "employee_id": 105
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Tuesday"
+      },
+      {
+        "date": "2026-07-28",
+        "shift_type": "Morning",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Lior Klein",
+            "employee_id": 101
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Yael Bar",
+            "employee_id": 103
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Klein",
+            "employee_id": 107
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Ron",
+            "employee_id": 106
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Tuesday"
+      },
+      {
+        "date": "2026-07-29",
+        "shift_type": "Evening",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Ori Mizrahi",
+            "employee_id": 108
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Azulay",
+            "employee_id": 104
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Wednesday"
+      },
+      {
+        "date": "2026-07-29",
+        "shift_type": "Morning",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Lior Klein",
+            "employee_id": 101
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Yael Bar",
+            "employee_id": 103
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Ron",
+            "employee_id": 106
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Klein",
+            "employee_id": 107
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Wednesday"
+      },
+      {
+        "date": "2026-07-30",
+        "shift_type": "Evening",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Ori Mizrahi",
+            "employee_id": 108
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Azulay",
+            "employee_id": 104
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Thursday"
+      },
+      {
+        "date": "2026-07-30",
+        "shift_type": "Morning",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Lior Klein",
+            "employee_id": 101
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Klein",
+            "employee_id": 107
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Ron",
+            "employee_id": 106
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Yael Bar",
+            "employee_id": 103
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Thursday"
+      },
+      {
+        "date": "2026-07-31",
+        "shift_type": "Evening",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Itay Ben David",
+            "employee_id": 105
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Azulay",
+            "employee_id": 104
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Ori Mizrahi",
+            "employee_id": 108
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Friday"
+      },
+      {
+        "date": "2026-07-31",
+        "shift_type": "Morning",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Lior Klein",
+            "employee_id": 101
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Klein",
+            "employee_id": 107
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Yael Bar",
+            "employee_id": 103
+          },
+          {
+            "hours_worked": 8,
+            "employee_name": "Hila Ron",
+            "employee_id": 106
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Friday"
+      },
+      {
+        "date": "2026-08-01",
+        "shift_type": "Morning",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Itay Ben David",
+            "employee_id": 105
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Saturday"
+      },
+      {
+        "date": "2026-08-02",
+        "shift_type": "Morning",
+        "assignments": [
+          {
+            "hours_worked": 8,
+            "employee_name": "Itay Ben David",
+            "employee_id": 105
+          }
+        ],
+        "branch_id": 1,
+        "day_of_week": "Sunday"
+      }
+    ],
+    "row_errors": [],
+    "staffing_coverage_percentage": 72.9,
+    "overall_simulation_score": 62.68,
+    "employee_workload_distribution": [
+      {
+        "evening_shifts": 0,
+        "full_name": "Lior Klein",
+        "burnout_high_risk": true,
+        "burnout_score": 93.33,
+        "employee_id": 101,
+        "morning_shifts": 5,
+        "total_hours_worked": 40,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1,
+        "longest_consecutive_days": 5
+      },
+      {
+        "evening_shifts": 0,
+        "full_name": "Yael Bar",
+        "burnout_high_risk": true,
+        "burnout_score": 93.33,
+        "employee_id": 103,
+        "morning_shifts": 5,
+        "total_hours_worked": 40,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1,
+        "longest_consecutive_days": 5
+      },
+      {
+        "evening_shifts": 5,
+        "full_name": "Hila Azulay",
+        "burnout_high_risk": true,
+        "burnout_score": 93.33,
+        "employee_id": 104,
+        "morning_shifts": 0,
+        "total_hours_worked": 40,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1,
+        "longest_consecutive_days": 5
+      },
+      {
+        "evening_shifts": 3,
+        "full_name": "Itay Ben David",
+        "burnout_high_risk": true,
+        "burnout_score": 80,
+        "employee_id": 105,
+        "morning_shifts": 2,
+        "total_hours_worked": 40,
+        "assigned_shifts": 5,
+        "weekend_shifts": 2,
+        "longest_consecutive_days": 3
+      },
+      {
+        "evening_shifts": 0,
+        "full_name": "Hila Ron",
+        "burnout_high_risk": true,
+        "burnout_score": 93.33,
+        "employee_id": 106,
+        "morning_shifts": 5,
+        "total_hours_worked": 40,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1,
+        "longest_consecutive_days": 5
+      },
+      {
+        "evening_shifts": 0,
+        "full_name": "Hila Klein",
+        "burnout_high_risk": true,
+        "burnout_score": 93.33,
+        "employee_id": 107,
+        "morning_shifts": 5,
+        "total_hours_worked": 40,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1,
+        "longest_consecutive_days": 5
+      },
+      {
+        "evening_shifts": 5,
+        "full_name": "Ori Mizrahi",
+        "burnout_high_risk": true,
+        "burnout_score": 93.33,
+        "employee_id": 108,
+        "morning_shifts": 0,
+        "total_hours_worked": 40,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1,
+        "longest_consecutive_days": 5
+      }
+    ],
+    "warnings": [],
+    "burnout_risk_score": 91.43,
+    "source_schedule_id": "sched-0001",
+    "filename": "sched-0001_2026-07-27_Tel_Aviv_shifts.csv",
+    "resolved_at": "2026-07-20T18:36:43.499844+00:00",
+    "branch_ids": [
+      1
+    ],
+    "simulation_id": "sim-0001",
+    "week_end": "2026-08-02",
+    "status": "completed"
+  }
+]

@@ -1,0 +1,1910 @@
+[
+  {
+    "risk_summary": {
+      "overloaded_employee_ids": [
+        107,
+        101,
+        104,
+        108,
+        103,
+        105,
+        106
+      ],
+      "under_assigned_employee_ids": [
+        107,
+        101,
+        104,
+        108,
+        103,
+        105,
+        106
+      ],
+      "overloaded_employee_count": 7,
+      "zero_assigned_employee_ids": [],
+      "under_assigned_employee_count": 7,
+      "compliance_note": "Reflects configured scheduling constraints only (max_shifts_per_day/week, fairness thresholds) -- no legal labor-law compliance is verified.",
+      "average_operational_risk": 20.9,
+      "zero_assigned_employee_count": 0,
+      "understaffed_shift_count": 7,
+      "unfilled_shift_count": 2
+    },
+    "predicted_weekly_sales_ils": 50124.25,
+    "total_completed_assignments": 35,
+    "overall_schedule_score": 77.22,
+    "coverage_percentage": 62.5,
+    "created_at": "2026-07-20T12:08:38.053710+00:00",
+    "label": "Best Overall Balance",
+    "week_start": "2026-07-27",
+    "explanation": "Best Overall Balance: 35/56 required positions filled (62.5% coverage) across Tel Aviv's 7-day week, overall schedule score 77.22, predicted weekly sales \u20aa50,124, average operational risk 20.9. 9 shift(s) have an unmet staffing gap.",
+    "objective": "balance",
+    "branch_city": "Tel Aviv",
+    "selected_at": "2026-07-20T12:09:35.463568+00:00",
+    "branch_id": 1,
+    "total_required_assignments": 56,
+    "scheduling_cycle_id": "cycle-0001",
+    "shifts": [
+      {
+        "date": "2026-07-27",
+        "shift_type": "Morning",
+        "risk_flags": [],
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "required_employee_count": 4,
+        "chemistry_score": 45.59,
+        "sales_readiness_score": 83.86,
+        "assigned_employees": [
+          {
+            "full_name": "Lior Klein",
+            "role": "Branch Manager",
+            "twin_snapshot": {
+              "teamwork_score": 79.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.63,
+              "reliability_score": 71.51,
+              "twin_version": 2,
+              "sales_readiness_score": 93.55,
+              "customer_service_score": 92.2,
+              "availability_score": 90
+            },
+            "employee_id": 101
+          },
+          {
+            "full_name": "Hila Klein",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 79.2,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.2,
+              "reliability_score": 88.5,
+              "twin_version": 1,
+              "sales_readiness_score": 83.2,
+              "customer_service_score": 86.2,
+              "availability_score": 82
+            },
+            "employee_id": 107
+          },
+          {
+            "full_name": "Hila Ron",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 76.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.9,
+              "reliability_score": 84,
+              "twin_version": 1,
+              "sales_readiness_score": 80.5,
+              "customer_service_score": 81.9,
+              "availability_score": 90
+            },
+            "employee_id": 106
+          },
+          {
+            "full_name": "Yael Bar",
+            "role": "Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 76,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.4,
+              "reliability_score": 85.3,
+              "twin_version": 1,
+              "sales_readiness_score": 78.2,
+              "customer_service_score": 81.1,
+              "availability_score": 82
+            },
+            "employee_id": 103
+          }
+        ],
+        "day_of_week": "Monday",
+        "team_score": 79.33
+      },
+      {
+        "date": "2026-07-27",
+        "shift_type": "Evening",
+        "risk_flags": [
+          "understaffed"
+        ],
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 77.47,
+        "required_employee_count": 4,
+        "chemistry_score": 57.84,
+        "sales_readiness_score": 73.5,
+        "assigned_employees": [
+          {
+            "full_name": "Ori Mizrahi",
+            "role": "Visual Merchandiser",
+            "twin_snapshot": {
+              "teamwork_score": 68.8,
+              "profile_confidence": 0.667,
+              "overall_twin_score": 78.9,
+              "reliability_score": 83.2,
+              "twin_version": 1,
+              "sales_readiness_score": 75.2,
+              "customer_service_score": 72.6,
+              "availability_score": 82
+            },
+            "employee_id": 108
+          },
+          {
+            "full_name": "Hila Azulay",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 63.3,
+              "profile_confidence": 0.917,
+              "overall_twin_score": 77.8,
+              "reliability_score": 76.5,
+              "twin_version": 1,
+              "sales_readiness_score": 73.7,
+              "customer_service_score": 75.2,
+              "availability_score": 90
+            },
+            "employee_id": 104
+          },
+          {
+            "full_name": "Itay Ben David",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 77.7,
+              "profile_confidence": 0.558,
+              "overall_twin_score": 75.9,
+              "reliability_score": 72.7,
+              "twin_version": 1,
+              "sales_readiness_score": 71.6,
+              "customer_service_score": 74.2,
+              "availability_score": 82
+            },
+            "employee_id": 105
+          }
+        ],
+        "day_of_week": "Monday",
+        "team_score": 73.41
+      },
+      {
+        "date": "2026-07-28",
+        "shift_type": "Morning",
+        "risk_flags": [],
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "required_employee_count": 4,
+        "chemistry_score": 63.33,
+        "sales_readiness_score": 83.86,
+        "assigned_employees": [
+          {
+            "full_name": "Lior Klein",
+            "role": "Branch Manager",
+            "twin_snapshot": {
+              "teamwork_score": 79.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.63,
+              "reliability_score": 71.51,
+              "twin_version": 2,
+              "sales_readiness_score": 93.55,
+              "customer_service_score": 92.2,
+              "availability_score": 90
+            },
+            "employee_id": 101
+          },
+          {
+            "full_name": "Yael Bar",
+            "role": "Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 76,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.4,
+              "reliability_score": 85.3,
+              "twin_version": 1,
+              "sales_readiness_score": 78.2,
+              "customer_service_score": 81.1,
+              "availability_score": 82
+            },
+            "employee_id": 103
+          },
+          {
+            "full_name": "Hila Klein",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 79.2,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.2,
+              "reliability_score": 88.5,
+              "twin_version": 1,
+              "sales_readiness_score": 83.2,
+              "customer_service_score": 86.2,
+              "availability_score": 82
+            },
+            "employee_id": 107
+          },
+          {
+            "full_name": "Hila Ron",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 76.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.9,
+              "reliability_score": 84,
+              "twin_version": 1,
+              "sales_readiness_score": 80.5,
+              "customer_service_score": 81.9,
+              "availability_score": 90
+            },
+            "employee_id": 106
+          }
+        ],
+        "day_of_week": "Tuesday",
+        "team_score": 81.1
+      },
+      {
+        "date": "2026-07-28",
+        "shift_type": "Evening",
+        "risk_flags": [
+          "understaffed"
+        ],
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 77.47,
+        "required_employee_count": 4,
+        "chemistry_score": 20,
+        "sales_readiness_score": 73.5,
+        "assigned_employees": [
+          {
+            "full_name": "Ori Mizrahi",
+            "role": "Visual Merchandiser",
+            "twin_snapshot": {
+              "teamwork_score": 68.8,
+              "profile_confidence": 0.667,
+              "overall_twin_score": 78.9,
+              "reliability_score": 83.2,
+              "twin_version": 1,
+              "sales_readiness_score": 75.2,
+              "customer_service_score": 72.6,
+              "availability_score": 82
+            },
+            "employee_id": 108
+          },
+          {
+            "full_name": "Hila Azulay",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 63.3,
+              "profile_confidence": 0.917,
+              "overall_twin_score": 77.8,
+              "reliability_score": 76.5,
+              "twin_version": 1,
+              "sales_readiness_score": 73.7,
+              "customer_service_score": 75.2,
+              "availability_score": 90
+            },
+            "employee_id": 104
+          },
+          {
+            "full_name": "Itay Ben David",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 77.7,
+              "profile_confidence": 0.558,
+              "overall_twin_score": 75.9,
+              "reliability_score": 72.7,
+              "twin_version": 1,
+              "sales_readiness_score": 71.6,
+              "customer_service_score": 74.2,
+              "availability_score": 82
+            },
+            "employee_id": 105
+          }
+        ],
+        "day_of_week": "Tuesday",
+        "team_score": 69.63
+      },
+      {
+        "date": "2026-07-29",
+        "shift_type": "Morning",
+        "risk_flags": [],
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "required_employee_count": 4,
+        "chemistry_score": 60.83,
+        "sales_readiness_score": 83.86,
+        "assigned_employees": [
+          {
+            "full_name": "Lior Klein",
+            "role": "Branch Manager",
+            "twin_snapshot": {
+              "teamwork_score": 79.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.63,
+              "reliability_score": 71.51,
+              "twin_version": 2,
+              "sales_readiness_score": 93.55,
+              "customer_service_score": 92.2,
+              "availability_score": 90
+            },
+            "employee_id": 101
+          },
+          {
+            "full_name": "Yael Bar",
+            "role": "Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 76,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.4,
+              "reliability_score": 85.3,
+              "twin_version": 1,
+              "sales_readiness_score": 78.2,
+              "customer_service_score": 81.1,
+              "availability_score": 82
+            },
+            "employee_id": 103
+          },
+          {
+            "full_name": "Hila Ron",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 76.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.9,
+              "reliability_score": 84,
+              "twin_version": 1,
+              "sales_readiness_score": 80.5,
+              "customer_service_score": 81.9,
+              "availability_score": 90
+            },
+            "employee_id": 106
+          },
+          {
+            "full_name": "Hila Klein",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 79.2,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.2,
+              "reliability_score": 88.5,
+              "twin_version": 1,
+              "sales_readiness_score": 83.2,
+              "customer_service_score": 86.2,
+              "availability_score": 82
+            },
+            "employee_id": 107
+          }
+        ],
+        "day_of_week": "Wednesday",
+        "team_score": 80.85
+      },
+      {
+        "date": "2026-07-29",
+        "shift_type": "Evening",
+        "risk_flags": [
+          "understaffed"
+        ],
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 79.85,
+        "required_employee_count": 4,
+        "chemistry_score": 50,
+        "sales_readiness_score": 74.45,
+        "assigned_employees": [
+          {
+            "full_name": "Ori Mizrahi",
+            "role": "Visual Merchandiser",
+            "twin_snapshot": {
+              "teamwork_score": 68.8,
+              "profile_confidence": 0.667,
+              "overall_twin_score": 78.9,
+              "reliability_score": 83.2,
+              "twin_version": 1,
+              "sales_readiness_score": 75.2,
+              "customer_service_score": 72.6,
+              "availability_score": 82
+            },
+            "employee_id": 108
+          },
+          {
+            "full_name": "Hila Azulay",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 63.3,
+              "profile_confidence": 0.917,
+              "overall_twin_score": 77.8,
+              "reliability_score": 76.5,
+              "twin_version": 1,
+              "sales_readiness_score": 73.7,
+              "customer_service_score": 75.2,
+              "availability_score": 90
+            },
+            "employee_id": 104
+          }
+        ],
+        "day_of_week": "Wednesday",
+        "team_score": 72.87
+      },
+      {
+        "date": "2026-07-30",
+        "shift_type": "Morning",
+        "risk_flags": [],
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "required_employee_count": 4,
+        "chemistry_score": 44.91,
+        "sales_readiness_score": 83.86,
+        "assigned_employees": [
+          {
+            "full_name": "Lior Klein",
+            "role": "Branch Manager",
+            "twin_snapshot": {
+              "teamwork_score": 79.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.63,
+              "reliability_score": 71.51,
+              "twin_version": 2,
+              "sales_readiness_score": 93.55,
+              "customer_service_score": 92.2,
+              "availability_score": 90
+            },
+            "employee_id": 101
+          },
+          {
+            "full_name": "Hila Klein",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 79.2,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.2,
+              "reliability_score": 88.5,
+              "twin_version": 1,
+              "sales_readiness_score": 83.2,
+              "customer_service_score": 86.2,
+              "availability_score": 82
+            },
+            "employee_id": 107
+          },
+          {
+            "full_name": "Hila Ron",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 76.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.9,
+              "reliability_score": 84,
+              "twin_version": 1,
+              "sales_readiness_score": 80.5,
+              "customer_service_score": 81.9,
+              "availability_score": 90
+            },
+            "employee_id": 106
+          },
+          {
+            "full_name": "Yael Bar",
+            "role": "Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 76,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.4,
+              "reliability_score": 85.3,
+              "twin_version": 1,
+              "sales_readiness_score": 78.2,
+              "customer_service_score": 81.1,
+              "availability_score": 82
+            },
+            "employee_id": 103
+          }
+        ],
+        "day_of_week": "Thursday",
+        "team_score": 79.26
+      },
+      {
+        "date": "2026-07-30",
+        "shift_type": "Evening",
+        "risk_flags": [
+          "understaffed"
+        ],
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 79.85,
+        "required_employee_count": 4,
+        "chemistry_score": 94.44,
+        "sales_readiness_score": 74.45,
+        "assigned_employees": [
+          {
+            "full_name": "Ori Mizrahi",
+            "role": "Visual Merchandiser",
+            "twin_snapshot": {
+              "teamwork_score": 68.8,
+              "profile_confidence": 0.667,
+              "overall_twin_score": 78.9,
+              "reliability_score": 83.2,
+              "twin_version": 1,
+              "sales_readiness_score": 75.2,
+              "customer_service_score": 72.6,
+              "availability_score": 82
+            },
+            "employee_id": 108
+          },
+          {
+            "full_name": "Hila Azulay",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 63.3,
+              "profile_confidence": 0.917,
+              "overall_twin_score": 77.8,
+              "reliability_score": 76.5,
+              "twin_version": 1,
+              "sales_readiness_score": 73.7,
+              "customer_service_score": 75.2,
+              "availability_score": 90
+            },
+            "employee_id": 104
+          }
+        ],
+        "day_of_week": "Thursday",
+        "team_score": 77.31
+      },
+      {
+        "date": "2026-07-31",
+        "shift_type": "Morning",
+        "risk_flags": [],
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "required_employee_count": 4,
+        "chemistry_score": 46.66,
+        "sales_readiness_score": 83.86,
+        "assigned_employees": [
+          {
+            "full_name": "Lior Klein",
+            "role": "Branch Manager",
+            "twin_snapshot": {
+              "teamwork_score": 79.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.63,
+              "reliability_score": 71.51,
+              "twin_version": 2,
+              "sales_readiness_score": 93.55,
+              "customer_service_score": 92.2,
+              "availability_score": 90
+            },
+            "employee_id": 101
+          },
+          {
+            "full_name": "Hila Klein",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 79.2,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.2,
+              "reliability_score": 88.5,
+              "twin_version": 1,
+              "sales_readiness_score": 83.2,
+              "customer_service_score": 86.2,
+              "availability_score": 82
+            },
+            "employee_id": 107
+          },
+          {
+            "full_name": "Yael Bar",
+            "role": "Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 76,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.4,
+              "reliability_score": 85.3,
+              "twin_version": 1,
+              "sales_readiness_score": 78.2,
+              "customer_service_score": 81.1,
+              "availability_score": 82
+            },
+            "employee_id": 103
+          },
+          {
+            "full_name": "Hila Ron",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 76.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.9,
+              "reliability_score": 84,
+              "twin_version": 1,
+              "sales_readiness_score": 80.5,
+              "customer_service_score": 81.9,
+              "availability_score": 90
+            },
+            "employee_id": 106
+          }
+        ],
+        "day_of_week": "Friday",
+        "team_score": 79.44
+      },
+      {
+        "date": "2026-07-31",
+        "shift_type": "Evening",
+        "risk_flags": [
+          "understaffed"
+        ],
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 77.47,
+        "required_employee_count": 4,
+        "chemistry_score": 53.33,
+        "sales_readiness_score": 73.5,
+        "assigned_employees": [
+          {
+            "full_name": "Itay Ben David",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 77.7,
+              "profile_confidence": 0.558,
+              "overall_twin_score": 75.9,
+              "reliability_score": 72.7,
+              "twin_version": 1,
+              "sales_readiness_score": 71.6,
+              "customer_service_score": 74.2,
+              "availability_score": 82
+            },
+            "employee_id": 105
+          },
+          {
+            "full_name": "Hila Azulay",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 63.3,
+              "profile_confidence": 0.917,
+              "overall_twin_score": 77.8,
+              "reliability_score": 76.5,
+              "twin_version": 1,
+              "sales_readiness_score": 73.7,
+              "customer_service_score": 75.2,
+              "availability_score": 90
+            },
+            "employee_id": 104
+          },
+          {
+            "full_name": "Ori Mizrahi",
+            "role": "Visual Merchandiser",
+            "twin_snapshot": {
+              "teamwork_score": 68.8,
+              "profile_confidence": 0.667,
+              "overall_twin_score": 78.9,
+              "reliability_score": 83.2,
+              "twin_version": 1,
+              "sales_readiness_score": 75.2,
+              "customer_service_score": 72.6,
+              "availability_score": 82
+            },
+            "employee_id": 108
+          }
+        ],
+        "day_of_week": "Friday",
+        "team_score": 72.96
+      },
+      {
+        "date": "2026-08-01",
+        "shift_type": "Morning",
+        "risk_flags": [
+          "understaffed"
+        ],
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 72.7,
+        "required_employee_count": 4,
+        "chemistry_score": 100,
+        "sales_readiness_score": 71.6,
+        "assigned_employees": [
+          {
+            "full_name": "Itay Ben David",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 77.7,
+              "profile_confidence": 0.558,
+              "overall_twin_score": 75.9,
+              "reliability_score": 72.7,
+              "twin_version": 1,
+              "sales_readiness_score": 71.6,
+              "customer_service_score": 74.2,
+              "availability_score": 82
+            },
+            "employee_id": 105
+          }
+        ],
+        "day_of_week": "Saturday",
+        "team_score": 77.14
+      },
+      {
+        "date": "2026-08-01",
+        "shift_type": "Evening",
+        "risk_flags": [
+          "unfilled"
+        ],
+        "branch_id": 1,
+        "staffing_status": "unfilled",
+        "reliability_score": 0,
+        "required_employee_count": 4,
+        "chemistry_score": 0,
+        "sales_readiness_score": 0,
+        "assigned_employees": [],
+        "day_of_week": "Saturday",
+        "team_score": 0
+      },
+      {
+        "date": "2026-08-02",
+        "shift_type": "Morning",
+        "risk_flags": [
+          "understaffed"
+        ],
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 72.7,
+        "required_employee_count": 4,
+        "chemistry_score": 100,
+        "sales_readiness_score": 71.6,
+        "assigned_employees": [
+          {
+            "full_name": "Itay Ben David",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 77.7,
+              "profile_confidence": 0.558,
+              "overall_twin_score": 75.9,
+              "reliability_score": 72.7,
+              "twin_version": 1,
+              "sales_readiness_score": 71.6,
+              "customer_service_score": 74.2,
+              "availability_score": 82
+            },
+            "employee_id": 105
+          }
+        ],
+        "day_of_week": "Sunday",
+        "team_score": 77.14
+      },
+      {
+        "date": "2026-08-02",
+        "shift_type": "Evening",
+        "risk_flags": [
+          "unfilled"
+        ],
+        "branch_id": 1,
+        "staffing_status": "unfilled",
+        "reliability_score": 0,
+        "required_employee_count": 4,
+        "chemistry_score": 0,
+        "sales_readiness_score": 0,
+        "assigned_employees": [],
+        "day_of_week": "Sunday",
+        "team_score": 0
+      }
+    ],
+    "week_end": "2026-08-02",
+    "engine_version": "1.0",
+    "schedule_id": "sched-0001",
+    "employee_workload_summary": [
+      {
+        "evening_shifts": 0,
+        "full_name": "Lior Klein",
+        "employee_id": 101,
+        "estimated_hours": 40,
+        "requested_available_shifts": 14,
+        "morning_shifts": 5,
+        "assigned_pct_of_availability": 35.7,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1
+      },
+      {
+        "evening_shifts": 0,
+        "full_name": "Yael Bar",
+        "employee_id": 103,
+        "estimated_hours": 40,
+        "requested_available_shifts": 14,
+        "morning_shifts": 5,
+        "assigned_pct_of_availability": 35.7,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1
+      },
+      {
+        "evening_shifts": 5,
+        "full_name": "Hila Azulay",
+        "employee_id": 104,
+        "estimated_hours": 40,
+        "requested_available_shifts": 14,
+        "morning_shifts": 0,
+        "assigned_pct_of_availability": 35.7,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1
+      },
+      {
+        "evening_shifts": 3,
+        "full_name": "Itay Ben David",
+        "employee_id": 105,
+        "estimated_hours": 40,
+        "requested_available_shifts": 12,
+        "morning_shifts": 2,
+        "assigned_pct_of_availability": 41.7,
+        "assigned_shifts": 5,
+        "weekend_shifts": 2
+      },
+      {
+        "evening_shifts": 0,
+        "full_name": "Hila Ron",
+        "employee_id": 106,
+        "estimated_hours": 40,
+        "requested_available_shifts": 14,
+        "morning_shifts": 5,
+        "assigned_pct_of_availability": 35.7,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1
+      },
+      {
+        "evening_shifts": 0,
+        "full_name": "Hila Klein",
+        "employee_id": 107,
+        "estimated_hours": 40,
+        "requested_available_shifts": 14,
+        "morning_shifts": 5,
+        "assigned_pct_of_availability": 35.7,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1
+      },
+      {
+        "evening_shifts": 5,
+        "full_name": "Ori Mizrahi",
+        "employee_id": 108,
+        "estimated_hours": 40,
+        "requested_available_shifts": 14,
+        "morning_shifts": 0,
+        "assigned_pct_of_availability": 35.7,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1
+      }
+    ],
+    "selected_by": "Step12 Verification Manager",
+    "status": "selected",
+    "unfilled_shifts": [
+      {
+        "date": "2026-07-27",
+        "required_employee_count": 4,
+        "shift_type": "Evening",
+        "assigned_count": 3,
+        "day_of_week": "Monday",
+        "gap": 1
+      },
+      {
+        "date": "2026-07-28",
+        "required_employee_count": 4,
+        "shift_type": "Evening",
+        "assigned_count": 3,
+        "day_of_week": "Tuesday",
+        "gap": 1
+      },
+      {
+        "date": "2026-07-29",
+        "required_employee_count": 4,
+        "shift_type": "Evening",
+        "assigned_count": 2,
+        "day_of_week": "Wednesday",
+        "gap": 2
+      },
+      {
+        "date": "2026-07-30",
+        "required_employee_count": 4,
+        "shift_type": "Evening",
+        "assigned_count": 2,
+        "day_of_week": "Thursday",
+        "gap": 2
+      },
+      {
+        "date": "2026-07-31",
+        "required_employee_count": 4,
+        "shift_type": "Evening",
+        "assigned_count": 3,
+        "day_of_week": "Friday",
+        "gap": 1
+      },
+      {
+        "date": "2026-08-01",
+        "required_employee_count": 4,
+        "shift_type": "Morning",
+        "assigned_count": 1,
+        "day_of_week": "Saturday",
+        "gap": 3
+      },
+      {
+        "date": "2026-08-01",
+        "required_employee_count": 4,
+        "shift_type": "Evening",
+        "assigned_count": 0,
+        "day_of_week": "Saturday",
+        "gap": 4
+      },
+      {
+        "date": "2026-08-02",
+        "required_employee_count": 4,
+        "shift_type": "Morning",
+        "assigned_count": 1,
+        "day_of_week": "Sunday",
+        "gap": 3
+      },
+      {
+        "date": "2026-08-02",
+        "required_employee_count": 4,
+        "shift_type": "Evening",
+        "assigned_count": 0,
+        "day_of_week": "Sunday",
+        "gap": 4
+      }
+    ]
+  },
+  {
+    "risk_summary": {
+      "overloaded_employee_ids": [
+        107,
+        101,
+        104,
+        108,
+        103,
+        105,
+        106
+      ],
+      "under_assigned_employee_ids": [
+        107,
+        101,
+        104,
+        108,
+        103,
+        105,
+        106
+      ],
+      "overloaded_employee_count": 7,
+      "zero_assigned_employee_ids": [],
+      "under_assigned_employee_count": 7,
+      "compliance_note": "Reflects configured scheduling constraints only (max_shifts_per_day/week, fairness thresholds) -- no legal labor-law compliance is verified.",
+      "average_operational_risk": 20.84,
+      "zero_assigned_employee_count": 0,
+      "understaffed_shift_count": 7,
+      "unfilled_shift_count": 2
+    },
+    "predicted_weekly_sales_ils": 50121.79,
+    "total_completed_assignments": 35,
+    "overall_schedule_score": 77.47,
+    "coverage_percentage": 62.5,
+    "created_at": "2026-07-20T12:08:38.495312+00:00",
+    "label": "Highest Sales Potential",
+    "week_start": "2026-07-27",
+    "explanation": "Highest Sales Potential: 35/56 required positions filled (62.5% coverage) across Tel Aviv's 7-day week, overall schedule score 77.47, predicted weekly sales \u20aa50,122, average operational risk 20.84. 9 shift(s) have an unmet staffing gap.",
+    "objective": "sales",
+    "branch_city": "Tel Aviv",
+    "branch_id": 1,
+    "total_required_assignments": 56,
+    "scheduling_cycle_id": "cycle-0001",
+    "shifts": [
+      {
+        "date": "2026-07-27",
+        "shift_type": "Morning",
+        "risk_flags": [],
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 80.13,
+        "required_employee_count": 4,
+        "chemistry_score": 74.51,
+        "sales_readiness_score": 82.74,
+        "assigned_employees": [
+          {
+            "full_name": "Lior Klein",
+            "role": "Branch Manager",
+            "twin_snapshot": {
+              "teamwork_score": 79.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.63,
+              "reliability_score": 71.51,
+              "twin_version": 2,
+              "sales_readiness_score": 93.55,
+              "customer_service_score": 92.2,
+              "availability_score": 90
+            },
+            "employee_id": 101
+          },
+          {
+            "full_name": "Hila Klein",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 79.2,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.2,
+              "reliability_score": 88.5,
+              "twin_version": 1,
+              "sales_readiness_score": 83.2,
+              "customer_service_score": 86.2,
+              "availability_score": 82
+            },
+            "employee_id": 107
+          },
+          {
+            "full_name": "Hila Azulay",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 63.3,
+              "profile_confidence": 0.917,
+              "overall_twin_score": 77.8,
+              "reliability_score": 76.5,
+              "twin_version": 1,
+              "sales_readiness_score": 73.7,
+              "customer_service_score": 75.2,
+              "availability_score": 90
+            },
+            "employee_id": 104
+          },
+          {
+            "full_name": "Hila Ron",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 76.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.9,
+              "reliability_score": 84,
+              "twin_version": 1,
+              "sales_readiness_score": 80.5,
+              "customer_service_score": 81.9,
+              "availability_score": 90
+            },
+            "employee_id": 106
+          }
+        ],
+        "day_of_week": "Monday",
+        "team_score": 80.93
+      },
+      {
+        "date": "2026-07-27",
+        "shift_type": "Evening",
+        "risk_flags": [
+          "understaffed"
+        ],
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 80.4,
+        "required_employee_count": 4,
+        "chemistry_score": 49.02,
+        "sales_readiness_score": 75,
+        "assigned_employees": [
+          {
+            "full_name": "Yael Bar",
+            "role": "Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 76,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.4,
+              "reliability_score": 85.3,
+              "twin_version": 1,
+              "sales_readiness_score": 78.2,
+              "customer_service_score": 81.1,
+              "availability_score": 82
+            },
+            "employee_id": 103
+          },
+          {
+            "full_name": "Ori Mizrahi",
+            "role": "Visual Merchandiser",
+            "twin_snapshot": {
+              "teamwork_score": 68.8,
+              "profile_confidence": 0.667,
+              "overall_twin_score": 78.9,
+              "reliability_score": 83.2,
+              "twin_version": 1,
+              "sales_readiness_score": 75.2,
+              "customer_service_score": 72.6,
+              "availability_score": 82
+            },
+            "employee_id": 108
+          },
+          {
+            "full_name": "Itay Ben David",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 77.7,
+              "profile_confidence": 0.558,
+              "overall_twin_score": 75.9,
+              "reliability_score": 72.7,
+              "twin_version": 1,
+              "sales_readiness_score": 71.6,
+              "customer_service_score": 74.2,
+              "availability_score": 82
+            },
+            "employee_id": 105
+          }
+        ],
+        "day_of_week": "Monday",
+        "team_score": 74.25
+      },
+      {
+        "date": "2026-07-28",
+        "shift_type": "Morning",
+        "risk_flags": [],
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "required_employee_count": 4,
+        "chemistry_score": 63.33,
+        "sales_readiness_score": 83.86,
+        "assigned_employees": [
+          {
+            "full_name": "Lior Klein",
+            "role": "Branch Manager",
+            "twin_snapshot": {
+              "teamwork_score": 79.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.63,
+              "reliability_score": 71.51,
+              "twin_version": 2,
+              "sales_readiness_score": 93.55,
+              "customer_service_score": 92.2,
+              "availability_score": 90
+            },
+            "employee_id": 101
+          },
+          {
+            "full_name": "Yael Bar",
+            "role": "Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 76,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.4,
+              "reliability_score": 85.3,
+              "twin_version": 1,
+              "sales_readiness_score": 78.2,
+              "customer_service_score": 81.1,
+              "availability_score": 82
+            },
+            "employee_id": 103
+          },
+          {
+            "full_name": "Hila Klein",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 79.2,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.2,
+              "reliability_score": 88.5,
+              "twin_version": 1,
+              "sales_readiness_score": 83.2,
+              "customer_service_score": 86.2,
+              "availability_score": 82
+            },
+            "employee_id": 107
+          },
+          {
+            "full_name": "Hila Ron",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 76.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.9,
+              "reliability_score": 84,
+              "twin_version": 1,
+              "sales_readiness_score": 80.5,
+              "customer_service_score": 81.9,
+              "availability_score": 90
+            },
+            "employee_id": 106
+          }
+        ],
+        "day_of_week": "Tuesday",
+        "team_score": 81.1
+      },
+      {
+        "date": "2026-07-28",
+        "shift_type": "Evening",
+        "risk_flags": [
+          "understaffed"
+        ],
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 77.47,
+        "required_employee_count": 4,
+        "chemistry_score": 20,
+        "sales_readiness_score": 73.5,
+        "assigned_employees": [
+          {
+            "full_name": "Ori Mizrahi",
+            "role": "Visual Merchandiser",
+            "twin_snapshot": {
+              "teamwork_score": 68.8,
+              "profile_confidence": 0.667,
+              "overall_twin_score": 78.9,
+              "reliability_score": 83.2,
+              "twin_version": 1,
+              "sales_readiness_score": 75.2,
+              "customer_service_score": 72.6,
+              "availability_score": 82
+            },
+            "employee_id": 108
+          },
+          {
+            "full_name": "Hila Azulay",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 63.3,
+              "profile_confidence": 0.917,
+              "overall_twin_score": 77.8,
+              "reliability_score": 76.5,
+              "twin_version": 1,
+              "sales_readiness_score": 73.7,
+              "customer_service_score": 75.2,
+              "availability_score": 90
+            },
+            "employee_id": 104
+          },
+          {
+            "full_name": "Itay Ben David",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 77.7,
+              "profile_confidence": 0.558,
+              "overall_twin_score": 75.9,
+              "reliability_score": 72.7,
+              "twin_version": 1,
+              "sales_readiness_score": 71.6,
+              "customer_service_score": 74.2,
+              "availability_score": 82
+            },
+            "employee_id": 105
+          }
+        ],
+        "day_of_week": "Tuesday",
+        "team_score": 69.63
+      },
+      {
+        "date": "2026-07-29",
+        "shift_type": "Morning",
+        "risk_flags": [],
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "required_employee_count": 4,
+        "chemistry_score": 60.83,
+        "sales_readiness_score": 83.86,
+        "assigned_employees": [
+          {
+            "full_name": "Lior Klein",
+            "role": "Branch Manager",
+            "twin_snapshot": {
+              "teamwork_score": 79.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.63,
+              "reliability_score": 71.51,
+              "twin_version": 2,
+              "sales_readiness_score": 93.55,
+              "customer_service_score": 92.2,
+              "availability_score": 90
+            },
+            "employee_id": 101
+          },
+          {
+            "full_name": "Yael Bar",
+            "role": "Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 76,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.4,
+              "reliability_score": 85.3,
+              "twin_version": 1,
+              "sales_readiness_score": 78.2,
+              "customer_service_score": 81.1,
+              "availability_score": 82
+            },
+            "employee_id": 103
+          },
+          {
+            "full_name": "Hila Ron",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 76.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.9,
+              "reliability_score": 84,
+              "twin_version": 1,
+              "sales_readiness_score": 80.5,
+              "customer_service_score": 81.9,
+              "availability_score": 90
+            },
+            "employee_id": 106
+          },
+          {
+            "full_name": "Hila Klein",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 79.2,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.2,
+              "reliability_score": 88.5,
+              "twin_version": 1,
+              "sales_readiness_score": 83.2,
+              "customer_service_score": 86.2,
+              "availability_score": 82
+            },
+            "employee_id": 107
+          }
+        ],
+        "day_of_week": "Wednesday",
+        "team_score": 80.85
+      },
+      {
+        "date": "2026-07-29",
+        "shift_type": "Evening",
+        "risk_flags": [
+          "understaffed"
+        ],
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 79.85,
+        "required_employee_count": 4,
+        "chemistry_score": 50,
+        "sales_readiness_score": 74.45,
+        "assigned_employees": [
+          {
+            "full_name": "Ori Mizrahi",
+            "role": "Visual Merchandiser",
+            "twin_snapshot": {
+              "teamwork_score": 68.8,
+              "profile_confidence": 0.667,
+              "overall_twin_score": 78.9,
+              "reliability_score": 83.2,
+              "twin_version": 1,
+              "sales_readiness_score": 75.2,
+              "customer_service_score": 72.6,
+              "availability_score": 82
+            },
+            "employee_id": 108
+          },
+          {
+            "full_name": "Hila Azulay",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 63.3,
+              "profile_confidence": 0.917,
+              "overall_twin_score": 77.8,
+              "reliability_score": 76.5,
+              "twin_version": 1,
+              "sales_readiness_score": 73.7,
+              "customer_service_score": 75.2,
+              "availability_score": 90
+            },
+            "employee_id": 104
+          }
+        ],
+        "day_of_week": "Wednesday",
+        "team_score": 72.87
+      },
+      {
+        "date": "2026-07-30",
+        "shift_type": "Morning",
+        "risk_flags": [],
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "required_employee_count": 4,
+        "chemistry_score": 44.91,
+        "sales_readiness_score": 83.86,
+        "assigned_employees": [
+          {
+            "full_name": "Lior Klein",
+            "role": "Branch Manager",
+            "twin_snapshot": {
+              "teamwork_score": 79.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.63,
+              "reliability_score": 71.51,
+              "twin_version": 2,
+              "sales_readiness_score": 93.55,
+              "customer_service_score": 92.2,
+              "availability_score": 90
+            },
+            "employee_id": 101
+          },
+          {
+            "full_name": "Hila Klein",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 79.2,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.2,
+              "reliability_score": 88.5,
+              "twin_version": 1,
+              "sales_readiness_score": 83.2,
+              "customer_service_score": 86.2,
+              "availability_score": 82
+            },
+            "employee_id": 107
+          },
+          {
+            "full_name": "Hila Ron",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 76.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.9,
+              "reliability_score": 84,
+              "twin_version": 1,
+              "sales_readiness_score": 80.5,
+              "customer_service_score": 81.9,
+              "availability_score": 90
+            },
+            "employee_id": 106
+          },
+          {
+            "full_name": "Yael Bar",
+            "role": "Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 76,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.4,
+              "reliability_score": 85.3,
+              "twin_version": 1,
+              "sales_readiness_score": 78.2,
+              "customer_service_score": 81.1,
+              "availability_score": 82
+            },
+            "employee_id": 103
+          }
+        ],
+        "day_of_week": "Thursday",
+        "team_score": 79.26
+      },
+      {
+        "date": "2026-07-30",
+        "shift_type": "Evening",
+        "risk_flags": [
+          "understaffed"
+        ],
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 79.85,
+        "required_employee_count": 4,
+        "chemistry_score": 94.44,
+        "sales_readiness_score": 74.45,
+        "assigned_employees": [
+          {
+            "full_name": "Ori Mizrahi",
+            "role": "Visual Merchandiser",
+            "twin_snapshot": {
+              "teamwork_score": 68.8,
+              "profile_confidence": 0.667,
+              "overall_twin_score": 78.9,
+              "reliability_score": 83.2,
+              "twin_version": 1,
+              "sales_readiness_score": 75.2,
+              "customer_service_score": 72.6,
+              "availability_score": 82
+            },
+            "employee_id": 108
+          },
+          {
+            "full_name": "Hila Azulay",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 63.3,
+              "profile_confidence": 0.917,
+              "overall_twin_score": 77.8,
+              "reliability_score": 76.5,
+              "twin_version": 1,
+              "sales_readiness_score": 73.7,
+              "customer_service_score": 75.2,
+              "availability_score": 90
+            },
+            "employee_id": 104
+          }
+        ],
+        "day_of_week": "Thursday",
+        "team_score": 77.31
+      },
+      {
+        "date": "2026-07-31",
+        "shift_type": "Morning",
+        "risk_flags": [],
+        "branch_id": 1,
+        "staffing_status": "full",
+        "reliability_score": 82.33,
+        "required_employee_count": 4,
+        "chemistry_score": 46.66,
+        "sales_readiness_score": 83.86,
+        "assigned_employees": [
+          {
+            "full_name": "Lior Klein",
+            "role": "Branch Manager",
+            "twin_snapshot": {
+              "teamwork_score": 79.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.63,
+              "reliability_score": 71.51,
+              "twin_version": 2,
+              "sales_readiness_score": 93.55,
+              "customer_service_score": 92.2,
+              "availability_score": 90
+            },
+            "employee_id": 101
+          },
+          {
+            "full_name": "Yael Bar",
+            "role": "Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 76,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.4,
+              "reliability_score": 85.3,
+              "twin_version": 1,
+              "sales_readiness_score": 78.2,
+              "customer_service_score": 81.1,
+              "availability_score": 82
+            },
+            "employee_id": 103
+          },
+          {
+            "full_name": "Hila Klein",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 79.2,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 85.2,
+              "reliability_score": 88.5,
+              "twin_version": 1,
+              "sales_readiness_score": 83.2,
+              "customer_service_score": 86.2,
+              "availability_score": 82
+            },
+            "employee_id": 107
+          },
+          {
+            "full_name": "Hila Ron",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 76.5,
+              "profile_confidence": 0.95,
+              "overall_twin_score": 81.9,
+              "reliability_score": 84,
+              "twin_version": 1,
+              "sales_readiness_score": 80.5,
+              "customer_service_score": 81.9,
+              "availability_score": 90
+            },
+            "employee_id": 106
+          }
+        ],
+        "day_of_week": "Friday",
+        "team_score": 79.44
+      },
+      {
+        "date": "2026-07-31",
+        "shift_type": "Evening",
+        "risk_flags": [
+          "understaffed"
+        ],
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 77.47,
+        "required_employee_count": 4,
+        "chemistry_score": 53.33,
+        "sales_readiness_score": 73.5,
+        "assigned_employees": [
+          {
+            "full_name": "Itay Ben David",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 77.7,
+              "profile_confidence": 0.558,
+              "overall_twin_score": 75.9,
+              "reliability_score": 72.7,
+              "twin_version": 1,
+              "sales_readiness_score": 71.6,
+              "customer_service_score": 74.2,
+              "availability_score": 82
+            },
+            "employee_id": 105
+          },
+          {
+            "full_name": "Hila Azulay",
+            "role": "Shift Manager",
+            "twin_snapshot": {
+              "teamwork_score": 63.3,
+              "profile_confidence": 0.917,
+              "overall_twin_score": 77.8,
+              "reliability_score": 76.5,
+              "twin_version": 1,
+              "sales_readiness_score": 73.7,
+              "customer_service_score": 75.2,
+              "availability_score": 90
+            },
+            "employee_id": 104
+          },
+          {
+            "full_name": "Ori Mizrahi",
+            "role": "Visual Merchandiser",
+            "twin_snapshot": {
+              "teamwork_score": 68.8,
+              "profile_confidence": 0.667,
+              "overall_twin_score": 78.9,
+              "reliability_score": 83.2,
+              "twin_version": 1,
+              "sales_readiness_score": 75.2,
+              "customer_service_score": 72.6,
+              "availability_score": 82
+            },
+            "employee_id": 108
+          }
+        ],
+        "day_of_week": "Friday",
+        "team_score": 72.96
+      },
+      {
+        "date": "2026-08-01",
+        "shift_type": "Morning",
+        "risk_flags": [
+          "understaffed"
+        ],
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 72.7,
+        "required_employee_count": 4,
+        "chemistry_score": 100,
+        "sales_readiness_score": 71.6,
+        "assigned_employees": [
+          {
+            "full_name": "Itay Ben David",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 77.7,
+              "profile_confidence": 0.558,
+              "overall_twin_score": 75.9,
+              "reliability_score": 72.7,
+              "twin_version": 1,
+              "sales_readiness_score": 71.6,
+              "customer_service_score": 74.2,
+              "availability_score": 82
+            },
+            "employee_id": 105
+          }
+        ],
+        "day_of_week": "Saturday",
+        "team_score": 77.14
+      },
+      {
+        "date": "2026-08-01",
+        "shift_type": "Evening",
+        "risk_flags": [
+          "unfilled"
+        ],
+        "branch_id": 1,
+        "staffing_status": "unfilled",
+        "reliability_score": 0,
+        "required_employee_count": 4,
+        "chemistry_score": 0,
+        "sales_readiness_score": 0,
+        "assigned_employees": [],
+        "day_of_week": "Saturday",
+        "team_score": 0
+      },
+      {
+        "date": "2026-08-02",
+        "shift_type": "Morning",
+        "risk_flags": [
+          "understaffed"
+        ],
+        "branch_id": 1,
+        "staffing_status": "understaffed",
+        "reliability_score": 72.7,
+        "required_employee_count": 4,
+        "chemistry_score": 100,
+        "sales_readiness_score": 71.6,
+        "assigned_employees": [
+          {
+            "full_name": "Itay Ben David",
+            "role": "Senior Sales Associate",
+            "twin_snapshot": {
+              "teamwork_score": 77.7,
+              "profile_confidence": 0.558,
+              "overall_twin_score": 75.9,
+              "reliability_score": 72.7,
+              "twin_version": 1,
+              "sales_readiness_score": 71.6,
+              "customer_service_score": 74.2,
+              "availability_score": 82
+            },
+            "employee_id": 105
+          }
+        ],
+        "day_of_week": "Sunday",
+        "team_score": 77.14
+      },
+      {
+        "date": "2026-08-02",
+        "shift_type": "Evening",
+        "risk_flags": [
+          "unfilled"
+        ],
+        "branch_id": 1,
+        "staffing_status": "unfilled",
+        "reliability_score": 0,
+        "required_employee_count": 4,
+        "chemistry_score": 0,
+        "sales_readiness_score": 0,
+        "assigned_employees": [],
+        "day_of_week": "Sunday",
+        "team_score": 0
+      }
+    ],
+    "week_end": "2026-08-02",
+    "engine_version": "1.0",
+    "schedule_id": "sched-0002",
+    "unfilled_shifts": [
+      {
+        "date": "2026-07-27",
+        "required_employee_count": 4,
+        "shift_type": "Evening",
+        "assigned_count": 3,
+        "day_of_week": "Monday",
+        "gap": 1
+      },
+      {
+        "date": "2026-07-28",
+        "required_employee_count": 4,
+        "shift_type": "Evening",
+        "assigned_count": 3,
+        "day_of_week": "Tuesday",
+        "gap": 1
+      },
+      {
+        "date": "2026-07-29",
+        "required_employee_count": 4,
+        "shift_type": "Evening",
+        "assigned_count": 2,
+        "day_of_week": "Wednesday",
+        "gap": 2
+      },
+      {
+        "date": "2026-07-30",
+        "required_employee_count": 4,
+        "shift_type": "Evening",
+        "assigned_count": 2,
+        "day_of_week": "Thursday",
+        "gap": 2
+      },
+      {
+        "date": "2026-07-31",
+        "required_employee_count": 4,
+        "shift_type": "Evening",
+        "assigned_count": 3,
+        "day_of_week": "Friday",
+        "gap": 1
+      },
+      {
+        "date": "2026-08-01",
+        "required_employee_count": 4,
+        "shift_type": "Morning",
+        "assigned_count": 1,
+        "day_of_week": "Saturday",
+        "gap": 3
+      },
+      {
+        "date": "2026-08-01",
+        "required_employee_count": 4,
+        "shift_type": "Evening",
+        "assigned_count": 0,
+        "day_of_week": "Saturday",
+        "gap": 4
+      },
+      {
+        "date": "2026-08-02",
+        "required_employee_count": 4,
+        "shift_type": "Morning",
+        "assigned_count": 1,
+        "day_of_week": "Sunday",
+        "gap": 3
+      },
+      {
+        "date": "2026-08-02",
+        "required_employee_count": 4,
+        "shift_type": "Evening",
+        "assigned_count": 0,
+        "day_of_week": "Sunday",
+        "gap": 4
+      }
+    ],
+    "employee_workload_summary": [
+      {
+        "evening_shifts": 0,
+        "full_name": "Lior Klein",
+        "employee_id": 101,
+        "estimated_hours": 40,
+        "requested_available_shifts": 14,
+        "morning_shifts": 5,
+        "assigned_pct_of_availability": 35.7,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1
+      },
+      {
+        "evening_shifts": 1,
+        "full_name": "Yael Bar",
+        "employee_id": 103,
+        "estimated_hours": 40,
+        "requested_available_shifts": 14,
+        "morning_shifts": 4,
+        "assigned_pct_of_availability": 35.7,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1
+      },
+      {
+        "evening_shifts": 4,
+        "full_name": "Hila Azulay",
+        "employee_id": 104,
+        "estimated_hours": 40,
+        "requested_available_shifts": 14,
+        "morning_shifts": 1,
+        "assigned_pct_of_availability": 35.7,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1
+      },
+      {
+        "evening_shifts": 3,
+        "full_name": "Itay Ben David",
+        "employee_id": 105,
+        "estimated_hours": 40,
+        "requested_available_shifts": 12,
+        "morning_shifts": 2,
+        "assigned_pct_of_availability": 41.7,
+        "assigned_shifts": 5,
+        "weekend_shifts": 2
+      },
+      {
+        "evening_shifts": 0,
+        "full_name": "Hila Ron",
+        "employee_id": 106,
+        "estimated_hours": 40,
+        "requested_available_shifts": 14,
+        "morning_shifts": 5,
+        "assigned_pct_of_availability": 35.7,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1
+      },
+      {
+        "evening_shifts": 0,
+        "full_name": "Hila Klein",
+        "employee_id": 107,
+        "estimated_hours": 40,
+        "requested_available_shifts": 14,
+        "morning_shifts": 5,
+        "assigned_pct_of_availability": 35.7,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1
+      },
+      {
+        "evening_shifts": 5,
+        "full_name": "Ori Mizrahi",
+        "employee_id": 108,
+        "estimated_hours": 40,
+        "requested_available_shifts": 14,
+        "morning_shifts": 0,
+        "assigned_pct_of_availability": 35.7,
+        "assigned_shifts": 5,
+        "weekend_shifts": 1
+      }
+    ],
+    "status": "candidate"
+  }
+]

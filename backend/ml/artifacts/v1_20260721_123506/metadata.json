@@ -1,0 +1,65 @@
+{
+  "dataset_version": "v1_20260721_123506",
+  "training_timestamp": "2026-07-21T12:35:12.148424+00:00",
+  "source_file_hashes": {
+    "shifts.csv": "4bd8d22443cc58db07a05db5c0595e1910ed8048c96711b2d2192cee9b5e39ef",
+    "sales.csv": "9df3c9797a526433d7f7d3502af5052db73dbbfa4bb947bc2a780b75f3683b2c",
+    "daily_branch_cash.csv": "75717827579084aa91a707226be78ff6550959e1aa84b4dd2927dc5ee2064c8d"
+  },
+  "source_data_dir": "C:\\Users\\avivma\\Desktop\\New Data",
+  "build_report": {
+    "source_data_dir": "C:\\Users\\avivma\\Desktop\\New Data",
+    "source_file_hashes": {
+      "shifts.csv": "4bd8d22443cc58db07a05db5c0595e1910ed8048c96711b2d2192cee9b5e39ef",
+      "sales.csv": "9df3c9797a526433d7f7d3502af5052db73dbbfa4bb947bc2a780b75f3683b2c",
+      "daily_branch_cash.csv": "75717827579084aa91a707226be78ff6550959e1aa84b4dd2927dc5ee2064c8d"
+    },
+    "shift_rows_in_source": 3328,
+    "distinct_shifts_in_source": 976,
+    "rows_built": 970,
+    "dropped_missing_employee_metadata": 0,
+    "dropped_no_sales_data": 6,
+    "date_range": [
+      "2026-05-18",
+      "2026-07-17"
+    ],
+    "cutoff_granularity": "date-level; same-calendar-day shifts are never used as trailing history for each other"
+  },
+  "feature_list": [
+    "staffing_level",
+    "team_avg_sales_readiness",
+    "team_avg_customer_service",
+    "team_avg_reliability",
+    "team_avg_teamwork",
+    "team_avg_initiative",
+    "team_avg_availability",
+    "team_avg_retention_intent",
+    "team_avg_physical_readiness",
+    "team_min_sales_readiness_score",
+    "team_max_sales_readiness_score",
+    "team_min_reliability_score",
+    "team_max_reliability_score",
+    "team_avg_overall_twin_score",
+    "team_avg_profile_confidence",
+    "team_avg_tenure_months",
+    "role_branch_manager_count",
+    "role_shift_manager_count",
+    "role_senior_sales_associate_count",
+    "role_sales_associate_count",
+    "role_cashier_count",
+    "role_visual_merchandiser_count",
+    "team_avg_trailing_shifts_worked",
+    "team_avg_trailing_sales_per_hour",
+    "team_avg_trailing_cash_issue_rate",
+    "n_employees_insufficient_history",
+    "chemistry_mean_pct",
+    "chemistry_min_pct"
+  ],
+  "model_versions": {
+    "linear_baseline_sales_ils": "v1_20260721_123506",
+    "linear_baseline_sales_per_hour": "v1_20260721_123506",
+    "v0_5_weighted_regression": "v1_20260721_123506",
+    "cash_issue_classifier": "v1_20260721_123506",
+    "deterministic_benchmark": "deterministic_v1"
+  }
+}

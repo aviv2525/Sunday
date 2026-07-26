@@ -1,0 +1,41 @@
+[
+  {
+    "date": "2026-07-06",
+    "shift_type": "Morning",
+    "imported_at": "2026-07-18T15:40:30.866035+00:00",
+    "cash_issue": false,
+    "branch_id": 1,
+    "batch_id": "7c43e948654e0fccb8f4e6bfc82fbb9d1ad98e3720ab1d8398c6b00e1708a042",
+    "employee_id": 101,
+    "shift_id": 90001,
+    "hours_worked": 9,
+    "gross_profit_ils": 1260,
+    "total_sales_ils": 1800
+  },
+  {
+    "date": "2026-07-07",
+    "shift_type": "Evening",
+    "imported_at": "2026-07-18T15:40:30.866035+00:00",
+    "cash_issue": false,
+    "branch_id": 1,
+    "batch_id": "7c43e948654e0fccb8f4e6bfc82fbb9d1ad98e3720ab1d8398c6b00e1708a042",
+    "employee_id": 101,
+    "shift_id": 90002,
+    "hours_worked": 8,
+    "gross_profit_ils": 950,
+    "total_sales_ils": 1400
+  },
+  {
+    "date": "2026-07-08",
+    "shift_type": "Morning",
+    "imported_at": "2026-07-18T15:40:30.866035+00:00",
+    "cash_issue": true,
+    "branch_id": 1,
+    "batch_id": "7c43e948654e0fccb8f4e6bfc82fbb9d1ad98e3720ab1d8398c6b00e1708a042",
+    "employee_id": 101,
+    "shift_id": 90003,
+    "hours_worked": 9,
+    "gross_profit_ils": 1330,
+    "total_sales_ils": 1900
+  }
+]

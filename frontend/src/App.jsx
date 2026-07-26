@@ -1,7 +1,16 @@
-import { useState, useRef, useEffect, useCallback } from "react";
-import AskSection from "./components/AskSection";
+import { useState, useEffect } from "react";
+import TopBar, { startOfWeek } from "./components/TopBar";
+import AgentChat from "./components/AgentChat";
+import DigitalTwinsPage from "./components/DigitalTwinsPage";
+import ChemistryPage from "./components/ChemistryPage";
+import WeeklyPlanningPage from "./components/WeeklyPlanningPage";
+import OverviewDashboard from "./components/OverviewDashboard";
 import EmployeeSection from "./components/EmployeeSection";
-import Dashboard from "./components/Dashboard";
+import ShiftSubmissionsModal from "./components/ShiftSubmissionsModal";
+import ShiftSimulationModal from "./components/ShiftSimulationModal";
+import CloudSync from "./components/CloudSync";
+import AutomationCenter from "./components/AutomationCenter";
+import InfrastructureStatus from "./components/InfrastructureStatus";
 import "./App.css";
 
 const KNOWN_FIELDS = [
@@ -14,87 +23,35 @@ function guessField(filename) {
   return KNOWN_FIELDS.find((f) => base.includes(f)) ?? base;
 }
 
+// Matches the approved reference design's flat nav order. Cloud Sync and
+// Automation aren't in the reference mockup but stay reachable here --
+// dropping them would be a real functionality regression, not a redesign.
+//
+// "Schedule Alternatives" was previously a second nav entry pointing at a
+// near-duplicate screen of "Weekly Planning" (both ultimately showed the
+// same comparison cards) -- per explicit UX feedback ("never multiple
+// buttons/routes leading to the same screen"), Weekly Planning is now the
+// single entry point: generate -> compare -> select -> run simulation.
 const NAV_ITEMS = [
-  { href: "#overview",  label: "Overview",  icon: "◈" },
-  { href: "#ask",       label: "Ask AI",    icon: "✦" },
-  { href: "#employees", label: "Employees", icon: "◉" },
+  { key: "assistant", label: "AI Assistant", icon: "✦" },
+  { key: "workforce", label: "Workforce Overview", icon: "◉" },
+  { key: "digitalTwins", label: "Digital Twins", icon: "❖" },
+  { key: "employees", label: "Employees", icon: "◐" },
+  { key: "chemistry", label: "Employee Chemistry", icon: "◈" },
+  { key: "planning", label: "Weekly Planning", icon: "▤" },
+  { key: "simulations", label: "Simulations", icon: "⟳" },
+  { key: "shiftSubmissions", label: "Data Imports", icon: "▦" },
+  { key: "infrastructure", label: "System Monitoring", icon: "▣" },
+  { key: "cloudSync", label: "Cloud Sync", icon: "☁" },
+  { key: "automation", label: "Automation", icon: "⚙" },
 ];
 
-// Smoothly counts from previous value to new value
-function AnimatedNumber({ value }) {
-  const [displayed, setDisplayed] = useState(0);
-  const prevRef = useRef(0);
-  const rafRef = useRef(null);
-
-  useEffect(() => {
-    const end = value ?? 0;
-    const start = prevRef.current;
-    if (end === start) return;
-
-    const duration = 700;
-    const startTime = performance.now();
-
-    cancelAnimationFrame(rafRef.current);
-    const tick = (now) => {
-      const t = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setDisplayed(Math.round(start + (end - start) * eased));
-      if (t < 1) {
-        rafRef.current = requestAnimationFrame(tick);
-      } else {
-        prevRef.current = end;
-      }
-    };
-    rafRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [value]);
-
-  return <>{displayed}</>;
-}
-
-// Stat card with pulse animation when its numeric value changes
-function StatCard({ label, value, sub, accent, icon, animate }) {
-  const [pulse, setPulse] = useState(false);
-  const prevRef = useRef(null);
-
-  useEffect(() => {
-    if (
-      typeof prevRef.current === "number" &&
-      typeof value === "number" &&
-      value !== prevRef.current
-    ) {
-      setPulse(true);
-      const t = setTimeout(() => setPulse(false), 700);
-      prevRef.current = value;
-      return () => clearTimeout(t);
-    }
-    prevRef.current = value;
-  }, [value]);
-
-  return (
-    <div
-      className={`stat-card${pulse ? " stat-card-pulse" : ""}`}
-      style={{ "--accent-color": accent }}
-    >
-      <div className="stat-icon" style={{ background: `${accent}18`, color: accent }}>{icon}</div>
-      <p>{label}</p>
-      <h3>
-        {!animate
-          ? value
-          : value === null
-            ? "…"
-            : <AnimatedNumber value={value} />}
-      </h3>
-      <span>{sub}</span>
-    </div>
-  );
-}
+const PAGE_KEYS = new Set(["assistant", "digitalTwins", "chemistry", "planning", "workforce"]);
 
 function SidebarUpload({ onUploaded }) {
   const [uploading, setUploading] = useState(false);
   const [uploaded, setUploaded] = useState([]);
   const [notice, setNotice] = useState(null);
-  const inputRef = useRef(null);
 
   const handleFiles = async (fileList) => {
     const csvs = Array.from(fileList).filter((f) => f.name.endsWith(".csv"));
@@ -124,16 +81,16 @@ function SidebarUpload({ onUploaded }) {
   return (
     <div className="sidebar-upload">
       <input
-        ref={inputRef}
         type="file"
         accept=".csv"
         multiple
         style={{ display: "none" }}
+        id="sidebar-upload-input"
         onChange={(e) => { handleFiles(e.target.files); e.target.value = ""; }}
       />
       <button
         className="sidebar-upload-btn"
-        onClick={() => inputRef.current?.click()}
+        onClick={() => document.getElementById("sidebar-upload-input")?.click()}
         disabled={uploading}
       >
         {uploading ? "Uploading…" : "↑  Upload CSV files"}
@@ -158,125 +115,91 @@ function SidebarUpload({ onUploaded }) {
   );
 }
 
-// Receives live counts from App instead of fetching independently
-function SystemStatus({ fileCount, apiStatus }) {
-  const rows = [
-    {
-      label: "Flask API",
-      value: apiStatus === "connected" ? "Connected" : apiStatus === "checking" ? "Checking…" : "Offline",
-      color: apiStatus === "connected" ? "green" : apiStatus === "checking" ? "yellow" : "red",
-    },
-    {
-      label: "S3 Files",
-      value: fileCount === null ? "…" : <AnimatedNumber value={fileCount} />,
-      color: "blue",
-    },
-    {
-      label: "Bedrock Agent",
-      value: "Ready",
-      color: "purple",
-    },
-  ];
-
-  return (
-    <div className="hero-card">
-      <p>System Status</p>
-      <div className="hero-status-rows">
-        {rows.map(({ label, value, color }) => (
-          <div key={label} className="hero-status-row">
-            <span className={`hero-status-dot hero-status-dot-${color}`} />
-            <span className="hero-status-label">{label}</span>
-            <span className="hero-status-value">{value}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-
-function App() {
+export default function App() {
+  const [activePage, setActivePage] = useState("assistant");
   const [employeeOpen, setEmployeeOpen] = useState(false);
+  const [shiftSubmissionsOpen, setShiftSubmissionsOpen] = useState(false);
+  const [cloudSyncOpen, setCloudSyncOpen] = useState(false);
+  const [automationOpen, setAutomationOpen] = useState(false);
+  const [infrastructureOpen, setInfrastructureOpen] = useState(false);
+  const [simulationOpen, setSimulationOpen] = useState(false);
+  const [simulationTarget, setSimulationTarget] = useState(null); // {schedule_id, scheduling_cycle_id, branch_city, week_start} or null
   const [darkMode, setDarkMode] = useState(
     () => localStorage.getItem("darkMode") === "true"
   );
-  const [employeeCount, setEmployeeCount] = useState(null);
-  const [fileCount, setFileCount] = useState(null);
-  const [apiStatus, setApiStatus] = useState("checking");
+
+  // Shared context: which branch/week the AI Agent and planning pages are
+  // currently scoped to -- surfaced in the top bar, matching the approved
+  // reference design.
+  const [branchId, setBranchId] = useState(null);
+  const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
+  const [agentStatus, setAgentStatus] = useState(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
     localStorage.setItem("darkMode", darkMode);
   }, [darkMode]);
 
-  const fetchEmployeeCount = useCallback(async () => {
-    try {
-      const res = await fetch("/employees");
-      const data = await res.json();
-      setEmployeeCount((data.employees ?? []).length);
-    } catch {
-      // keep previous count on error
-    }
-  }, []);
-
-  const fetchFileCount = useCallback(async () => {
-    try {
-      const res = await fetch("/uploads/status");
-      const data = await res.json();
-      setFileCount(data.count ?? 0);
-      setApiStatus("connected");
-    } catch {
-      setApiStatus("offline");
-    }
-  }, []);
-
   useEffect(() => {
-    fetchEmployeeCount();
-    fetchFileCount();
-  }, [fetchEmployeeCount, fetchFileCount]);
+    fetch("/ai-agent/status").then((r) => r.json()).then(setAgentStatus).catch(() => setAgentStatus({ ok: false }));
+  }, []);
 
-  const statCards = [
-    { label: "Branches",     value: 8,            sub: "Across multiple regions",  accent: "#2563eb", icon: "◈", animate: false },
-    { label: "Employees",    value: employeeCount, sub: "Assigned to branches",     accent: "#7c3aed", icon: "◉", animate: true  },
-    { label: "Data Sources", value: fileCount,     sub: "CSV files uploaded to S3", accent: "#0891b2", icon: "⊞", animate: true  },
-  ];
+  const openByKey = {
+    assistant: () => setActivePage("assistant"),
+    digitalTwins: () => setActivePage("digitalTwins"),
+    chemistry: () => setActivePage("chemistry"),
+    planning: () => setActivePage("planning"),
+    workforce: () => setActivePage("workforce"),
+    simulations: () => { setSimulationTarget(null); setSimulationOpen(true); },
+    employees: () => setEmployeeOpen(true),
+    shiftSubmissions: () => setShiftSubmissionsOpen(true),
+    cloudSync: () => setCloudSyncOpen(true),
+    automation: () => setAutomationOpen(true),
+    infrastructure: () => setInfrastructureOpen(true),
+  };
+
+  const weekStartIso = weekStart.toISOString().slice(0, 10);
 
   return (
     <div className="app-shell">
-      {employeeOpen && (
-        <EmployeeSection
-          onClose={() => setEmployeeOpen(false)}
-          onEmployeeAdded={fetchEmployeeCount}
+      {employeeOpen && <EmployeeSection onClose={() => setEmployeeOpen(false)} onEmployeeAdded={() => {}} />}
+      {shiftSubmissionsOpen && <ShiftSubmissionsModal onClose={() => setShiftSubmissionsOpen(false)} />}
+      {cloudSyncOpen && <CloudSync onClose={() => setCloudSyncOpen(false)} />}
+      {automationOpen && <AutomationCenter onClose={() => setAutomationOpen(false)} />}
+      {infrastructureOpen && <InfrastructureStatus onClose={() => setInfrastructureOpen(false)} />}
+      {simulationOpen && (
+        <ShiftSimulationModal
+          selectedScheduleId={simulationTarget?.schedule_id ?? null}
+          latestCycle={simulationTarget ?? null}
+          onClose={() => setSimulationOpen(false)}
         />
       )}
 
       <aside className="sidebar">
         <div className="logo">
-          <span className="logo-icon">SI</span>
+          <span className="logo-icon">S</span>
           <div>
-            <h2>SalesInsight AI</h2>
-            <p>Retail Chain Intelligence</p>
+            <h2>sunday</h2>
+            <p>AI Workforce Planning</p>
           </div>
         </div>
 
         <nav>
-          {NAV_ITEMS.map(({ href, label, icon }) =>
-            label === "Employees" ? (
-              <a key={href} href="#" onClick={(e) => { e.preventDefault(); setEmployeeOpen(true); }}>
-                <span className="nav-icon">{icon}</span>
-                {label}
-              </a>
-            ) : (
-              <a key={href} href={href}>
-                <span className="nav-icon">{icon}</span>
-                {label}
-              </a>
-            )
-          )}
+          {NAV_ITEMS.map(({ key, label, icon }) => (
+            <a
+              key={key}
+              href="#"
+              className={activePage === key && PAGE_KEYS.has(key) ? "nav-active" : ""}
+              onClick={(e) => { e.preventDefault(); openByKey[key](); }}
+            >
+              <span className="nav-icon">{icon}</span>
+              {label}
+            </a>
+          ))}
 
           <div className="nav-divider" />
           <span className="nav-section-label">Data Upload</span>
-          <SidebarUpload onUploaded={fetchFileCount} />
+          <SidebarUpload onUploaded={() => {}} />
         </nav>
 
         <div className="sidebar-footer">
@@ -293,30 +216,36 @@ function App() {
       </aside>
 
       <main className="main-content">
-        <section className="hero" id="overview">
-          <div>
-            <span className="badge">Multi-Branch Retail Analytics</span>
-            <h1>SalesInsight AI</h1>
-            <p>AI-powered decision support for retail chains, branch managers, and business owners.</p>
-          </div>
+        <TopBar
+          branchId={branchId}
+          onBranchChange={setBranchId}
+          weekStart={weekStart}
+          onWeekChange={setWeekStart}
+          agentStatus={agentStatus}
+        />
 
-          <SystemStatus fileCount={fileCount} apiStatus={apiStatus} />
-        </section>
-
-        <section className="stats-grid">
-          {statCards.map((card) => (
-            <StatCard key={card.label} {...card} />
-          ))}
-        </section>
-
-        <section id="ask">
-          <AskSection />
-        </section>
-
-        <Dashboard />
+        <div className="main-content-body">
+          {activePage === "assistant" && (
+            <AgentChat branchId={branchId} selectedWeek={weekStartIso} onNavigate={(key) => setActivePage(key)} />
+          )}
+          {activePage === "digitalTwins" && <DigitalTwinsPage />}
+          {activePage === "chemistry" && <ChemistryPage />}
+          {activePage === "planning" && (
+            <WeeklyPlanningPage onRunSimulation={(schedule) => { setSimulationTarget(schedule); setSimulationOpen(true); }} />
+          )}
+          {activePage === "workforce" && (
+            <div className="page-shell">
+              <OverviewDashboard
+                onOpenShiftSubmissions={() => setShiftSubmissionsOpen(true)}
+                onOpenWeeklySchedules={() => setActivePage("planning")}
+                onOpenSimulation={() => setSimulationOpen(true)}
+                onOpenDigitalTwinCenter={() => setActivePage("digitalTwins")}
+                onOpenEmployees={() => setEmployeeOpen(true)}
+              />
+            </div>
+          )}
+        </div>
       </main>
     </div>
   );
 }
-
-export default App;

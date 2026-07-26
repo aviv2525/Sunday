@@ -84,37 +84,6 @@ def calculate_employee_performance(data_dir=DATA_DIR):
     return df
 
 
-def get_promotion_candidates(data_dir=DATA_DIR, top_n=5):
-    df = calculate_employee_performance(data_dir)
-
-    candidates = df[
-        (df["status"] == "active")
-        & (~df["role"].str.contains("Manager", case=False, na=False))
-    ]
-
-    candidates = candidates.sort_values(
-        "calculated_performance_score",
-        ascending=False
-    ).head(top_n)
-
-    return candidates[
-        [
-            "employee_id",
-            "full_name",
-            "branch_city",
-            "role",
-            "tenure_months",
-            "total_sales",
-            "total_profit",
-            "shifts_worked",
-            "sales_per_shift",
-            "profit_per_shift",
-            "sales_per_hour",
-            "calculated_performance_score",
-        ]
-    ].to_dict(orient="records")
-
-
 def analyze_branch_health(data_dir=DATA_DIR):
     employees, branches, shifts, sales, cash, shift_requests = load_data(
         data_dir)
@@ -186,56 +155,21 @@ def analyze_branch_health(data_dir=DATA_DIR):
     return df.sort_values("branch_health_score")
 
 
-def get_transfer_recommendations(data_dir=DATA_DIR, top_n=5):
-    branch_health = analyze_branch_health(data_dir)
-    employee_performance = calculate_employee_performance(data_dir)
-
-    weakest_branches = branch_health.head(3)
-
-    strong_employees = employee_performance[
-        (employee_performance["status"] == "active")
-        & (~employee_performance["role"].str.contains("Manager", case=False, na=False))
-    ].sort_values(
-        "calculated_performance_score",
-        ascending=False
-    ).head(top_n)
-
-    return {
-        "weakest_branches": weakest_branches[
-            [
-                "branch_id",
-                "city",
-                "region",
-                "monthly_revenue_ils",
-                "monthly_rent_ils",
-                "active_employees",
-                "revenue_per_employee",
-                "revenue_per_sqm",
-                "cash_issues",
-                "branch_health_score",
-            ]
-        ].to_dict(orient="records"),
-
-        "recommended_transfer_candidates": strong_employees[
-            [
-                "employee_id",
-                "full_name",
-                "branch_city",
-                "role",
-                "tenure_months",
-                "total_sales",
-                "total_profit",
-                "sales_per_shift",
-                "calculated_performance_score",
-            ]
-        ].to_dict(orient="records")
-    }
-
-
 def calculate_employee_chemistry(branch_city, target_weekday, data_dir=DATA_DIR):
     employees, branches, shifts, sales, cash, shift_requests = load_data(
         data_dir)
+    return pairwise_chemistry_from_dataframes(employees, shifts, sales, cash, branch_city, target_weekday)
 
+
+def pairwise_chemistry_from_dataframes(employees, shifts, sales, cash, branch_city, target_weekday):
+    """Same computation as calculate_employee_chemistry, but over
+    already-loaded DataFrames instead of a data_dir -- lets callers that
+    already have the historical dataset loaded (e.g. the Employee
+    Chemistry bootstrap, which syncs the Sunday S3 dataset itself) reuse
+    this exact formula without going through load_data()/load_csv()'s
+    hardcoded s3_prefix="raw" (which would be the wrong S3 prefix for a
+    non-default data_dir).
+    """
     branch_shifts = shifts[
         (shifts["branch_city"].str.lower() == branch_city.lower())
         & (shifts["weekday"].str.lower() == target_weekday.lower())
@@ -336,131 +270,3 @@ def calculate_employee_chemistry(branch_city, target_weekday, data_dir=DATA_DIR)
     return chemistry_df.sort_values("chemistry_score", ascending=False)
 
 
-def recommend_schedule_for_branch(
-    branch_city,
-    target_weekday,
-    data_dir=DATA_DIR,
-    top_n=5
-):
-    employees, branches, shifts, sales, cash, shift_requests = load_data(
-        data_dir)
-
-    available = shift_requests[
-        (shift_requests["branch_city"].str.lower() == branch_city.lower())
-        & (shift_requests["available_day"].str.lower() == target_weekday.lower())
-    ]
-
-    if available.empty:
-        return {
-            "branch": branch_city,
-            "weekday": target_weekday,
-            "message": "No employees submitted availability for this day.",
-            "recommended_pairs": [],
-        }
-
-    available_employee_ids = available["employee_id"].astype(int).tolist()
-
-    chemistry = calculate_employee_chemistry(
-        branch_city=branch_city,
-        target_weekday=target_weekday,
-        data_dir=data_dir
-    )
-
-    if chemistry.empty:
-        performance = calculate_employee_performance(data_dir)
-        fallback = performance[
-            performance["employee_id"].isin(available_employee_ids)
-        ].sort_values("calculated_performance_score", ascending=False).head(top_n)
-
-        return {
-            "branch": branch_city,
-            "weekday": target_weekday,
-            "message": "Not enough chemistry history. Recommendation is based on individual performance.",
-            "recommended_employees": fallback[
-                [
-                    "employee_id",
-                    "full_name",
-                    "role",
-                    "calculated_performance_score",
-                    "sales_per_shift",
-                ]
-            ].to_dict(orient="records"),
-        }
-
-    chemistry = chemistry[
-        chemistry["employee_a"].isin(available_employee_ids)
-        & chemistry["employee_b"].isin(available_employee_ids)
-    ]
-
-    if chemistry.empty:
-        return {
-            "branch": branch_city,
-            "weekday": target_weekday,
-            "message": "Available employees do not have enough shared shift history.",
-            "recommended_pairs": [],
-        }
-
-    top_pairs = chemistry.head(top_n)
-
-    return {
-        "branch": branch_city,
-        "weekday": target_weekday,
-        "message": "Recommended pairs are based on historical sales, profit, shared shifts, and cash issue penalties.",
-        "recommended_pairs": top_pairs[
-            [
-                "employee_a",
-                "employee_a_name",
-                "employee_b",
-                "employee_b_name",
-                "shifts_together",
-                "avg_sales_together",
-                "avg_profit_together",
-                "cash_issues_together",
-                "chemistry_score",
-            ]
-        ].to_dict(orient="records"),
-    }
-
-
-if __name__ == "__main__":
-    print("\nPromotion Candidates:")
-    print(get_promotion_candidates())
-
-    print("\nBranch Health / Transfer Recommendations:")
-    print(get_transfer_recommendations())
-
-    print("\nScheduling Recommendation:")
-    print(
-        recommend_schedule_for_branch(
-            branch_city="Tel Aviv",
-            target_weekday="Wednesday"
-        )
-    )
-if __name__ == "__main__":
-
-    print("\nLoading data...")
-
-    employees, branches, shifts, sales, cash, shift_requests = load_data()
-
-    print(f"Employees: {len(employees)}")
-    print(f"Branches: {len(branches)}")
-    print(f"Shifts: {len(shifts)}")
-    print(f"Sales: {len(sales)}")
-    print(f"Cash: {len(cash)}")
-    print(f"Shift Requests: {len(shift_requests)}")
-
-    print("\nPromotion Candidates:")
-    print(get_promotion_candidates())
-
-    print("\nTransfer Recommendations:")
-    print(get_transfer_recommendations())
-
-    print("\nScheduling Recommendation:")
-    print(
-        recommend_schedule_for_branch(
-            branch_city="Tel Aviv",
-            target_weekday="Wednesday"
-        )
-    )
-if __name__ == "__main__":
-    print(get_promotion_candidates())

@@ -1,11 +1,53 @@
 version: "3.9"
 
 services:
+  dynamodb-local:
+    image: amazon/dynamodb-local:3.3.0
+    container_name: dynamodb-local
+    working_dir: /home/dynamodblocal
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ./data"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./docker/dynamodb:/home/dynamodblocal/data
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -s -o /dev/null http://localhost:8000/ || exit 1" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
   salesinsight:
     build: .
     ports:
       - "5000:5000"
     env_file:
       - .env
+    environment:
+      DYNAMODB_ENDPOINT_URL: "http://dynamodb-local:8000"
+      MIGRATION_DATA_DIR: "/app/data"
+    depends_on:
+      dynamodb-local:
+        condition: service_healthy
     volumes:
       - ./uploads:/app/uploads
+      - ./data:/app/data
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: salesinsight-n8n
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - GENERIC_TIMEZONE=Asia/Jerusalem
+      - TZ=Asia/Jerusalem
+      - N8N_SECURE_COOKIE=false
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - "C:/Users/avivma/Desktop/shiftAndSalesFiles:/files"
+    restart: unless-stopped
+volumes:
+  n8n_data:

@@ -1,0 +1,7 @@
+{
+  "imputation_strategy": "median, fit on train split only",
+  "scaling": "StandardScaler, fit on train split only",
+  "holdout_fraction": 0.15,
+  "split_date": "2026-07-08",
+  "random_state": 42
+}
