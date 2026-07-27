@@ -191,9 +191,21 @@ def test_both_parts_valid_month_date_defaults_to_month_first(seeded, shift_perfo
     assert stored[0]["date"] == "2026-07-06"
 
 
-def test_slash_date_with_invalid_month_position_rejected(seeded, shift_performance_repo, import_batch_repo):
-    # "13/7/2026" -- 13 can't be a month either; D/M/YYYY isn't supported.
+def test_unambiguous_day_first_slash_date_accepted(seeded, shift_performance_repo, import_batch_repo):
+    # "13/7/2026" -- 13 can't be a month, but IS a valid day, so this is
+    # unambiguously D/M/YYYY (July 13th), not rejected.
     file_bytes = _csv_bytes([_row(9001, date="13/7/2026")])
+    result = _import(seeded, file_bytes, shift_performance_repo, import_batch_repo)
+
+    assert result["rows_processed"] == 1
+    assert result["rows_rejected"] == 0
+    stored = shift_performance_repo.get_for_employee(EMPLOYEE_ID)
+    assert stored[0]["date"] == "2026-07-13"
+
+
+def test_both_parts_invalid_as_month_slash_date_rejected(seeded, shift_performance_repo, import_batch_repo):
+    # "21/25/2026" -- neither 21 nor 25 can be a month; genuinely invalid.
+    file_bytes = _csv_bytes([_row(9001, date="21/25/2026")])
     result = _import(seeded, file_bytes, shift_performance_repo, import_batch_repo)
 
     assert result["rows_processed"] == 0

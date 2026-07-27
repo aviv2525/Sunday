@@ -61,9 +61,18 @@ def run(state, provider=None, prompt_version="v1"):
         {"role": "user", "content": state["question"]},
     ]
 
-    with tracing.start_observation("synthesis", as_type="generation", input=messages, model=None) as span:
+    with tracing.start_observation("generate-response", as_type="generation", input=messages) as span:
         result = provider.chat(messages)
-        span.update(output=result.get("content") if result.get("ok") else result.get("reason"))
+        usage_details = {
+            key: value
+            for key, value in {"input": result.get("prompt_eval_count"), "output": result.get("eval_count")}.items()
+            if value is not None
+        }
+        span.update(
+            output=result.get("content") if result.get("ok") else result.get("reason"),
+            model=result.get("model"),
+            usage_details=usage_details or None,
+        )
 
     if not result.get("ok"):
         state["answer"] = f"The AI model is unavailable right now: {result.get('reason')}"

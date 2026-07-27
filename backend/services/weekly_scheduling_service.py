@@ -150,12 +150,32 @@ def _load_objective_weights():
     return _objective_weights_cache
 
 
-def _required_counts_for_branch(branch_id, override=None):
-    defaults = _load_staffing_config()["default_required_employee_count"].get(str(branch_id), {})
-    counts = {"Morning": defaults.get("Morning", 3), "Evening": defaults.get("Evening", 3)}
-    if override:
-        counts.update({k: int(v) for k, v in override.items()})
-    return counts
+def _required_count_for(branch_id, weekday, shift_type, override=None):
+    """Required headcount for one (branch, weekday, shift_type) slot, or
+    None if the branch has no shift at all for that slot (e.g. closed that
+    day/shift -- see config/staffing_requirements.json's per-weekday shape).
+
+    A branch's config entry is either the legacy flat shape
+    ({"Morning": N, "Evening": N}, same requirement every day) or a
+    per-weekday shape ({"Sunday": {...}, ..., "Friday": {"Morning": N}} --
+    a weekday dict that omits a shift_type means no shift exists then).
+    `override` is the optional flat per-request {shift_type: count} body:
+    it replaces the default count for that shift_type on days the branch
+    already has a shift, but can never invent one on a day it's closed.
+    """
+    defaults = _load_staffing_config()["default_required_employee_count"].get(str(branch_id))
+    if defaults is None:
+        default_count = 3  # branch missing from config entirely -- historical fallback
+    elif "Morning" in defaults or "Evening" in defaults:
+        default_count = defaults.get(shift_type, 3)  # legacy flat shape: same every day
+    else:
+        default_count = defaults.get(weekday, {}).get(shift_type)  # per-weekday shape
+
+    if default_count is None:
+        return None
+    if override and shift_type in override:
+        return int(override[shift_type])
+    return default_count
 
 
 # ---------------------------------------------------------------------------
@@ -342,6 +362,30 @@ def _avg(values):
     return sum(values) / len(values) if values else 0.0
 
 
+def _closed_shift(week_date, shift_type, branch_id):
+    """A shift slot the branch has no shift for at all (e.g. closed that
+    day/shift) -- distinct from "unfilled" (a real shift with zero
+    eligible/assigned staff). required_employee_count=0 so it's naturally
+    excluded from coverage/unfilled/gross-profit totals; staffing_status
+    "closed" so the UI can show it distinctly from a genuine staffing gap.
+    """
+    return {
+        "date": week_date.isoformat(),
+        "day_of_week": week_date.strftime("%A"),
+        "shift_type": shift_type,
+        "branch_id": branch_id,
+        "required_employee_count": 0,
+        "assigned_employees": [],
+        "team_score": 0.0,
+        "chemistry_score": 0.0,
+        "reliability_score": 0.0,
+        "sales_readiness_score": 0.0,
+        "service_score": 0.0,
+        "risk_flags": [],
+        "staffing_status": "closed",
+    }
+
+
 def _build_shift(
     week_date, shift_type, branch_id, required_count, pool, weights, fairness_penalty_rate,
     assigned_counts, assigned_dates, chemistry_lookup, constraints, available_shift_types, population_avgs,
@@ -432,7 +476,7 @@ def _build_shift(
 
 
 def _build_schedule(
-    label, objective, week_dates, branch_id, branch_city, required_counts,
+    label, objective, week_dates, branch_id, branch_city, staffing_override,
     submissions, employees_by_id, twins_by_id, chemistry_lookups, constraints,
     branch_stats, population_avgs, objective_weights_config, baseline_weekly_gross_profit_ils,
 ):
@@ -449,9 +493,13 @@ def _build_schedule(
         chemistry_lookup = chemistry_lookups.get(weekday, {})
         for shift_type in VALID_SHIFT_TYPES:
             date_str = week_date.isoformat()
+            required_count = _required_count_for(branch_id, weekday, shift_type, staffing_override)
+            if required_count is None:
+                shifts.append(_closed_shift(week_date, shift_type, branch_id))
+                continue
             pool = _eligible_pool(date_str, shift_type, branch_id, submissions, employees_by_id, twins_by_id)
             shift = _build_shift(
-                week_date, shift_type, branch_id, required_counts[shift_type], pool, weights, fairness_penalty_rate,
+                week_date, shift_type, branch_id, required_count, pool, weights, fairness_penalty_rate,
                 assigned_counts, assigned_dates, chemistry_lookup, constraints, available_shift_types, population_avgs,
             )
             shifts.append(shift)
@@ -744,7 +792,6 @@ def generate_schedules(
     employees_by_id = {e["employee_id"]: e for e in employee_repo.list_all()}
     twins_by_id = {t["employee_id"]: t for t in digital_twin_repo.list_all()}
 
-    required_counts = _required_counts_for_branch(request["branch_id"], request["staffing_override"])
     constraints = _load_scheduling_constraints()
 
     chemistry_lookups = {
@@ -770,16 +817,20 @@ def generate_schedules(
     # Schedule-independent baseline ("fully staffed at required_count,
     # average-quality team, every day this week") so both alternatives'
     # gross_profit dimension scores are computed against the same reference
-    # point and stay comparable to each other.
+    # point and stay comparable to each other. Summed per-date (not
+    # required_count * 7) since a branch's required headcount can now vary
+    # by weekday, or be closed entirely for a given day/shift_type.
     baseline_weekly_gross_profit_ils = sum(
         branch_stats[shift_type]["avg_sales_per_hour"] * branch_stats[shift_type]["avg_hours_per_shift"]
-        * required_counts[shift_type] * branch_stats[shift_type]["avg_margin"]
+        * (_required_count_for(request["branch_id"], week_date.strftime("%A"), shift_type, request["staffing_override"]) or 0)
+        * branch_stats[shift_type]["avg_margin"]
+        for week_date in week_dates
         for shift_type in VALID_SHIFT_TYPES
-    ) * len(week_dates)
+    )
 
     candidate_schedules = [
         _build_schedule(
-            label, objective, week_dates, request["branch_id"], request["branch_city"], required_counts,
+            label, objective, week_dates, request["branch_id"], request["branch_city"], request["staffing_override"],
             submissions, employees_by_id, twins_by_id, chemistry_lookups, constraints,
             branch_stats, population_avgs, objective_weights_config, baseline_weekly_gross_profit_ils,
         )

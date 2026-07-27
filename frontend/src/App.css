@@ -990,6 +990,16 @@ html.dark .ai-chat-bubble th {
   color: rgba(255,255,255,0.8);
 }
 
+.ai-chat-trace-link {
+  color: inherit;
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+.ai-chat-trace-link:hover {
+  opacity: 1;
+}
+
 html.dark .ai-chat-scroll {
   background: #152035;
   border-color: var(--border);
@@ -1811,6 +1821,30 @@ html.dark .result-box.warning {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+input[type="file"] {
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button,
+input[type="file"]::-webkit-file-upload-button {
+  padding: 7px 14px;
+  margin-right: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--gradient-brand);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+input[type="file"]::file-selector-button:hover,
+input[type="file"]::-webkit-file-upload-button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
 /* ── Employee table ── */
 .emp-table-wrap {
   overflow-x: auto;
@@ -1902,6 +1936,24 @@ html.dark .result-box.warning {
 }
 
 /* ── Delete row button ── */
+.resume-btn {
+  background: none;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+
+.resume-btn:hover {
+  background: var(--accent-soft);
+}
+
 .delete-btn {
   background: none;
   border: 1px solid #fecaca;
@@ -2956,6 +3008,11 @@ html.dark .wizard-review-card {
   color: #991b1b;
 }
 
+.staffing-status-closed {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
 .fairness-flag {
   display: inline-block;
   margin-left: 6px;
@@ -3157,6 +3214,18 @@ html.dark .wizard-review-card {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.5;
+}
+
+.page-header-stats-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.page-header-updated {
+  font-size: 11px;
+  color: var(--muted);
 }
 
 .page-header-stats {

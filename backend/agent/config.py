@@ -12,8 +12,17 @@ AGENT_MODEL_PROVIDER = os.getenv("AGENT_MODEL_PROVIDER", "ollama")
 # -- Langfuse -----------------------------------------------------------------
 LANGFUSE_PUBLIC_KEY = os.getenv("LANGFUSE_PUBLIC_KEY", "")
 LANGFUSE_SECRET_KEY = os.getenv("LANGFUSE_SECRET_KEY", "")
-LANGFUSE_HOST = os.getenv("LANGFUSE_HOST", "https://cloud.langfuse.com")
+# LANGFUSE_BASE_URL is the current Langfuse-documented name (region-specific,
+# e.g. https://us.cloud.langfuse.com); LANGFUSE_HOST is the older SDK-era
+# name. Prefer BASE_URL so a region-specific project (US/EU cloud or
+# self-hosted) is never silently pointed at the wrong host.
+LANGFUSE_HOST = os.getenv("LANGFUSE_BASE_URL") or os.getenv("LANGFUSE_HOST", "https://cloud.langfuse.com")
 LANGFUSE_ENABLED = bool(LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY)
+# Keeps this dev/test box's traces filterable away from any future
+# real-deployment traces in the same Langfuse project (see best-practices
+# guidance on the environment attribute) -- defaults to "development" since
+# no production Langfuse deployment exists yet.
+LANGFUSE_ENVIRONMENT = os.getenv("LANGFUSE_ENVIRONMENT", "development")
 
 # -- Session memory -----------------------------------------------------------
 # How long an AgentSessions record lives before DynamoDB TTL reclaims it.

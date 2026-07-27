@@ -14,6 +14,7 @@ answer.
 import logging
 import re
 
+from agent.observability import tracing
 from services import branch_service
 
 logger = logging.getLogger("agent.router")
@@ -231,8 +232,11 @@ def run(state):
     if state.get("blocked"):
         return state
 
-    intent = classify_intent(state["question"])
-    plan = build_plan(intent, state["question"], state)
+    with tracing.start_observation("classify-intent", as_type="span", input=state["question"]) as span:
+        intent = classify_intent(state["question"])
+        plan = build_plan(intent, state["question"], state)
+        span.update(output={"intent": intent, "planned_tool_calls": plan})
+
     state["intent"] = intent
     state["planned_tool_calls"] = plan
 

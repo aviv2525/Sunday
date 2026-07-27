@@ -21,7 +21,7 @@ function timeAgo(isoString) {
   return `${Math.round(diffHours / 24)}d ago`;
 }
 
-export default function OverviewDashboard({ onOpenShiftSubmissions, onOpenWeeklySchedules, onOpenSimulation, onOpenDigitalTwinCenter, onOpenEmployees }) {
+export default function OverviewDashboard({ onOpenWeeklySchedules, onOpenSimulation, onOpenDigitalTwinCenter, onOpenEmployees }) {
   const [overview, setOverview] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -120,7 +120,6 @@ export default function OverviewDashboard({ onOpenShiftSubmissions, onOpenWeekly
         <div className="dash-panel">
           <p className="dash-panel-title">Quick Actions</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            <button className="secondary-btn" onClick={onOpenShiftSubmissions}>▤ Upload Shift Submissions</button>
             <button className="secondary-btn" onClick={onOpenWeeklySchedules}>▶ Generate Weekly Schedules</button>
             <button className="secondary-btn" onClick={onOpenSimulation}>▶ Run Simulation</button>
             <button className="secondary-btn" onClick={onOpenDigitalTwinCenter}>◈ Digital Twin Center</button>

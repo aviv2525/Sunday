@@ -7,6 +7,7 @@ import uuid
 
 from agent import config
 from agent.graph import run_turn
+from agent.observability import tracing
 from agent.providers.ollama_provider import OllamaProvider
 from agent.state import new_state
 from repositories.agent_session_repository import AgentSessionRepository
@@ -29,7 +30,29 @@ def ask(question, session_id=None, user_id=None, branch_id=None, selected_week=N
         planning_context=session.get("planning_context", {}),
     )
 
-    response, final_state = run_turn(state, provider=provider)
+    # One trace per turn (see agent/observability/tracing.py) -- every node's
+    # own start_observation() call (guardrails, classify-intent, tool calls,
+    # the generation) nests under this root instead of becoming its own
+    # disconnected trace, and evaluation.py's score_trace() lands on this
+    # same trace since it runs while this root observation is still active.
+    with tracing.start_trace(
+        "handle-agent-turn", user_id=user_id, session_id=session_id, input=question, tags=["ai-agent"],
+    ) as trace_span:
+        state["trace_id"] = tracing.get_trace_id()
+        response, final_state = run_turn(state, provider=provider)
+        trace_span.update(
+            output=response.get("answer"),
+            metadata={
+                "intent": final_state.get("intent"),
+                "model": final_state.get("model"),
+                "mode": final_state.get("mode"),
+                "prompt_version": final_state.get("prompt_version"),
+                "confidence": final_state.get("confidence"),
+                "branch_id": final_state.get("branch_id"),
+                "selected_week": final_state.get("selected_week"),
+                "blocked": final_state.get("blocked", False),
+            },
+        )
 
     _persist_session_updates(session_repo, session_id, session, branch_id, selected_week, final_state)
 

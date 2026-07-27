@@ -168,7 +168,11 @@ def _validate_and_normalize_rows(raw_rows, employee_repo, shift_performance_repo
         raw_date = (row.get("date") or "").strip()
         parsed_date = None
         try:
-            parsed_date = parse_flexible_date(raw_date)
+            # No lower bound here -- a completed-shift import can legitimately
+            # reference an old shift, so "plausible" just means "not in the
+            # future." This lets an ambiguous slash-date resolve to whichever
+            # reading isn't a future date instead of defaulting blindly.
+            parsed_date = parse_flexible_date(raw_date, is_plausible=lambda d: d <= today, reference_date=today)
             if parsed_date > today:
                 errors.append(
                     f"date {raw_date} is in the future -- only completed shifts can be imported")

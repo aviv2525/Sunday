@@ -501,9 +501,29 @@ def test_metrics_present_and_reasonable(repos):
 def test_staffing_coverage_matches_config(repos):
     _seed_employee(repos, 9301)
     result = _run(repos, file_bytes=_csv_bytes([_row(1, 9301, d=MONDAY, shift_type="Morning")]))
-    required = scheduling_svc._required_counts_for_branch(BRANCH_ID)["Morning"]
+    required = scheduling_svc._required_count_for(BRANCH_ID, MONDAY.strftime("%A"), "Morning")
     assert result["shifts"][0]["required_employee_count"] == required
     assert result["staffing_coverage_percentage"] == round(1 / required * 100, 1)
+
+
+def test_staffing_coverage_uses_per_weekday_requirement(repos):
+    # Branch 5 (Haifa) requires 3 for Thursday Evening under the new
+    # per-weekday config, not the old flat default.
+    today = date.today()
+    thursday = today + timedelta(days=((3 - today.weekday()) % 7 or 7))
+    _seed_employee(repos, 9302)
+    result = _run(repos, file_bytes=_csv_bytes([_row(1, 9302, d=thursday, shift_type="Evening", branch_id=5)]))
+    assert result["shifts"][0]["required_employee_count"] == 3
+
+
+def test_staffing_coverage_zero_required_on_closed_day(repos):
+    # Branch 5 (Haifa) has no Friday Evening shift at all -- required is 0,
+    # not fabricated from a flat default.
+    today = date.today()
+    friday = today + timedelta(days=((4 - today.weekday()) % 7 or 7))
+    _seed_employee(repos, 9303)
+    result = _run(repos, file_bytes=_csv_bytes([_row(1, 9303, d=friday, shift_type="Evening", branch_id=5)]))
+    assert result["shifts"][0]["required_employee_count"] == 0
 
 
 def test_single_member_shift_has_no_chemistry_score(repos):

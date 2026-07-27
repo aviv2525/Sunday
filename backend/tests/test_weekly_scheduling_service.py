@@ -342,8 +342,32 @@ def test_unavailable_employee_never_assigned(repos):
 
 
 def test_required_staffing_counts_from_config(repos):
-    counts = svc._required_counts_for_branch(BRANCH_ID)
-    assert counts == {"Morning": 4, "Evening": 4}  # real historical average from shifts.csv, see config file
+    # Branch 1 (Tel Aviv) uses the legacy flat shape -- same every day.
+    assert svc._required_count_for(BRANCH_ID, "Monday", "Morning") == 4
+    assert svc._required_count_for(BRANCH_ID, "Friday", "Evening") == 4  # real historical average from shifts.csv, see config file
+
+
+def test_required_staffing_counts_per_weekday_shape(repos):
+    # Branch 5 (Haifa) uses the new per-weekday shape.
+    assert svc._required_count_for(5, "Sunday", "Morning") == 2
+    assert svc._required_count_for(5, "Sunday", "Evening") == 2
+    assert svc._required_count_for(5, "Thursday", "Morning") == 2
+    assert svc._required_count_for(5, "Thursday", "Evening") == 3
+    assert svc._required_count_for(5, "Friday", "Morning") == 3
+    assert svc._required_count_for(5, "Friday", "Evening") is None  # closed
+    assert svc._required_count_for(5, "Saturday", "Morning") == 2
+    assert svc._required_count_for(5, "Saturday", "Evening") == 3
+
+
+def test_required_staffing_override_applies_to_open_day_not_closed_day():
+    # An override still applies to open slots...
+    assert svc._required_count_for(5, "Sunday", "Morning", override={"Morning": 4}) == 4
+    # ...but can never conjure a shift on a day the branch is closed.
+    assert svc._required_count_for(5, "Friday", "Evening", override={"Evening": 4}) is None
+
+
+def test_required_staffing_counts_missing_branch_falls_back_to_default():
+    assert svc._required_count_for(9999, "Monday", "Morning") == 3
 
 
 def test_unfilled_shift_handling(repos):
@@ -665,3 +689,92 @@ def test_csv_export_matches_historical_shifts_csv_format(repos):
 
     for line in lines[1:]:
         assert "UNFILLED" not in line
+
+
+# ---------------------------------------------------------------------------
+# Per-weekday staffing requirements + closed shifts (branch 5 / Haifa)
+# ---------------------------------------------------------------------------
+
+def _next_sunday():
+    today = date.today()
+    days_ahead = (6 - today.weekday()) % 7  # Monday=0 ... Sunday=6
+    days_ahead = days_ahead or 7
+    return today + timedelta(days=days_ahead)
+
+
+HAIFA_BRANCH_ID = 5
+HAIFA_BRANCH_CITY = "Haifa"
+HAIFA_WEEK_START = _next_sunday()
+HAIFA_WEEK_DATES = [HAIFA_WEEK_START + timedelta(days=i) for i in range(7)]
+HAIFA_EMPLOYEES = [9201, 9202, 9203, 9204, 9205, 9206]
+
+
+def _seed_haifa_employees_and_twins(repos):
+    for eid in HAIFA_EMPLOYEES:
+        repos["employee_repo"].create({
+            "employee_id": eid, "full_name": f"Haifa Emp {eid}", "gender": "Female", "age": 28,
+            "role": "employee", "branch_id": HAIFA_BRANCH_ID, "branch_city": HAIFA_BRANCH_CITY,
+            "tenure_months": 12, "status": "active",
+        })
+        repos["digital_twin_repo"].create({"employee_id": eid, **BASE_TWIN})
+
+
+def _confirmed_haifa_batch_full_week(repos):
+    batch = repos["batch_repo"].create({"batch_id": f"haifa-batch-{'-'.join(map(str, HAIFA_EMPLOYEES))}"})
+    for week_date in HAIFA_WEEK_DATES:
+        for shift_type in ("Morning", "Evening"):
+            for eid in HAIFA_EMPLOYEES:
+                repos["submission_repo"].create({
+                    "employee_id": eid, "date": week_date.isoformat(), "shift_type": shift_type,
+                    "available": True, "batch_id": batch["batch_id"],
+                })
+    repos["batch_repo"].confirm(batch["batch_id"])
+    return batch
+
+
+def test_friday_evening_is_closed_not_unfilled(repos):
+    _seed_haifa_employees_and_twins(repos)
+    batch = _confirmed_haifa_batch_full_week(repos)
+
+    result = _generate(repos, {"branch_id": HAIFA_BRANCH_ID, "submission_batch_id": batch["batch_id"]})
+
+    for schedule in result["schedules"]:
+        friday_evening = next(
+            s for s in schedule["shifts"] if s["day_of_week"] == "Friday" and s["shift_type"] == "Evening"
+        )
+        assert friday_evening["required_employee_count"] == 0
+        assert friday_evening["staffing_status"] == "closed"
+        assert friday_evening["assigned_employees"] == []
+        assert friday_evening["risk_flags"] == []
+        # A closed slot is neither "unfilled" nor counted as a staffing gap.
+        assert not any(
+            u["day_of_week"] == "Friday" and u["shift_type"] == "Evening" for u in schedule["unfilled_shifts"]
+        )
+
+
+def test_per_weekday_required_counts_reflected_in_totals(repos):
+    _seed_haifa_employees_and_twins(repos)
+    batch = _confirmed_haifa_batch_full_week(repos)
+
+    result = _generate(repos, {"branch_id": HAIFA_BRANCH_ID, "submission_batch_id": batch["batch_id"]})
+
+    # Sun-Wed 2+2, Thu 2+3, Fri 3+0 (closed evening), Sat 2+3 = 4*4 + 5 + 3 + 5 = 29
+    expected_total_required = 29
+    for schedule in result["schedules"]:
+        assert schedule["total_required_assignments"] == expected_total_required
+        # 6 employees, all available every day -- fully covers the (now much
+        # smaller) real requirement, unlike the old flat 3/4 default which
+        # required more people than this branch realistically needs.
+        assert schedule["coverage_percentage"] == 100.0
+        assert schedule["unfilled_shifts"] == []
+
+        thursday_evening = next(
+            s for s in schedule["shifts"] if s["day_of_week"] == "Thursday" and s["shift_type"] == "Evening"
+        )
+        assert thursday_evening["required_employee_count"] == 3
+        assert len(thursday_evening["assigned_employees"]) == 3
+
+        friday_morning = next(
+            s for s in schedule["shifts"] if s["day_of_week"] == "Friday" and s["shift_type"] == "Morning"
+        )
+        assert friday_morning["required_employee_count"] == 3

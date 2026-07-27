@@ -73,8 +73,8 @@ def check_availability(timeout_seconds=5):
 def _chat_once(messages, model, timeout_seconds):
     """One real HTTP call to /api/chat for a specific model. Never raises.
 
-    Returns {"ok": True, "content", "model", "latency_ms", "eval_count"} or
-    {"ok": False, "reason", "latency_ms"}.
+    Returns {"ok": True, "content", "model", "latency_ms", "eval_count",
+    "prompt_eval_count"} or {"ok": False, "reason", "latency_ms"}.
     """
     started = time.monotonic()
     try:
@@ -97,7 +97,7 @@ def _chat_once(messages, model, timeout_seconds):
 
         return {
             "ok": True, "content": content, "model": model, "latency_ms": latency_ms,
-            "eval_count": data.get("eval_count"),
+            "eval_count": data.get("eval_count"), "prompt_eval_count": data.get("prompt_eval_count"),
         }
     except requests.exceptions.ConnectionError:
         return {"ok": False, "reason": f"Could not connect to Ollama at {OLLAMA_BASE_URL} -- is it running?", "latency_ms": round((time.monotonic() - started) * 1000, 1)}
@@ -116,8 +116,9 @@ def chat(messages, mode=None, timeout_seconds=None):
     outage still leaves the assistant usable (slowly) rather than dead.
 
     Returns {"ok": True, "content", "model", "mode", "fallback_used",
-    "latency_ms", "eval_count"} on success, or {"ok": False, "reason",
-    "mode", "fallback_used", "latency_ms"} on failure -- never raises.
+    "latency_ms", "eval_count", "prompt_eval_count"} on success, or
+    {"ok": False, "reason", "mode", "fallback_used", "latency_ms"} on
+    failure -- never raises.
     """
     mode = mode or OLLAMA_MODE
     timeout_seconds = timeout_seconds or DEFAULT_TIMEOUT_SECONDS

@@ -8,6 +8,14 @@ import logging
 import os
 import sys
 
+# Must run before any repositories/services/agent import below -- several of
+# those modules (e.g. agent/config.py) read env vars as module-level
+# constants at import time, so loading .env any later leaves them frozen at
+# their no-value defaults for the life of the process (confirmed live: this
+# is why LANGFUSE_ENABLED was always False despite real keys in .env).
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
+
 # Diagnosability for the AI Agent: routing/tool-execution decisions are
 # logged (agent.router / agent.tool_execution loggers) so a live-traffic
 # issue -- "why did this question get no answer" -- is diagnosable from
@@ -75,9 +83,6 @@ def _parse_employee_id(raw):
 
 REACT_BUILD_DIR = os.path.join(os.path.dirname(__file__), "static", "react")
 
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
 
 app = Flask(__name__)
 CORS(app)

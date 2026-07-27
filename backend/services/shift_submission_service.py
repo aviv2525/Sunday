@@ -103,7 +103,14 @@ def _validate_rows(raw_rows, active_employees_by_id):
 
         raw_date = (row.get("date") or "").strip()
         try:
-            parsed_date = parse_flexible_date(raw_date)
+            # No upper bound -- a Shift Request is inherently forward-looking,
+            # so "plausible" here just means "not stale by more than the
+            # configured window." This lets an ambiguous slash-date (e.g.
+            # "2/8/2026") resolve to whichever reading is actually a
+            # near-term date instead of defaulting to a stale one.
+            parsed_date = parse_flexible_date(
+                raw_date, is_plausible=lambda d: d >= earliest_allowed_date, reference_date=today,
+            )
             if parsed_date < earliest_allowed_date:
                 errors.append(
                     f"date {raw_date} is more than {SHIFT_REQUEST_MAX_PAST_DAYS} days in the past"

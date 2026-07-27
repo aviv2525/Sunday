@@ -206,7 +206,7 @@ export default function AgentChat({ branchId, selectedWeek, onNavigate }) {
       } else {
         setMessages((prev) => [...prev, {
           role: "assistant", content: data.answer, model: data.model, mode: data.mode,
-          confidence: data.confidence, toolCalls: data.tool_calls_made,
+          confidence: data.confidence, toolCalls: data.tool_calls_made, traceUrl: data.trace_url,
         }]);
         setLastActivity(data.tool_calls_made ?? []);
       }
@@ -269,6 +269,14 @@ export default function AgentChat({ branchId, selectedWeek, onNavigate }) {
                         <div className="ai-chat-meta">
                           via {modeLabel(m.mode)} ({m.model})
                           {m.confidence && m.confidence !== "high" ? ` · ${m.confidence} confidence` : ""}
+                          {m.traceUrl && (
+                            <>
+                              {" · "}
+                              <a href={m.traceUrl} target="_blank" rel="noopener noreferrer" className="ai-chat-trace-link">
+                                View trace ↗
+                              </a>
+                            </>
+                          )}
                         </div>
                       )}
                     </div>

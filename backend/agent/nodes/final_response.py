@@ -1,3 +1,5 @@
+from agent.observability import tracing
+
 # Tools whose result is rendered as a rich UI card in the frontend (not
 # just described in prose). Deliberately a small, explicit allowlist --
 # every field here is already fully exposed by an existing REST endpoint
@@ -28,5 +30,8 @@ def run(state):
         "model": state.get("model"),
         "mode": state.get("mode"),
         "trace_id": state.get("trace_id"),
+        # None whenever Langfuse isn't configured (get_trace_url no-ops) --
+        # frontend only renders the "View trace" link when this is set.
+        "trace_url": tracing.get_trace_url(state.get("trace_id")) if state.get("trace_id") else None,
         "session_id": state.get("session_id"),
     }

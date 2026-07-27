@@ -18,18 +18,31 @@ function getBranchCity(b) {
   return b.branch_city ?? b.city ?? "";
 }
 
-export default function OnboardingWizard({ onCancel, onComplete }) {
-  const [step, setStep] = useState(1);
+export default function OnboardingWizard({ onCancel, onComplete, resumeEmployee }) {
+  // Resuming a previously-created "pending_questionnaire" employee skips
+  // Step 1 (their basic details were already submitted and saved) and
+  // starts straight at the Questionnaire step.
+  const [step, setStep] = useState(resumeEmployee ? 2 : 1);
 
   const [branches, setBranches] = useState([]);
   const [catalog, setCatalog] = useState(null);
   const [catalogError, setCatalogError] = useState(null);
 
-  const [details, setDetails] = useState(EMPTY_DETAILS);
+  const [details, setDetails] = useState(() =>
+    resumeEmployee
+      ? {
+          full_name: resumeEmployee.full_name ?? "",
+          gender: resumeEmployee.gender ?? "Male",
+          age: resumeEmployee.age ?? "",
+          role: resumeEmployee.role ?? "",
+          branch_id: resumeEmployee.branch_id ?? "",
+        }
+      : EMPTY_DETAILS
+  );
   const [startSubmitting, setStartSubmitting] = useState(false);
   const [startError, setStartError] = useState(null);
 
-  const [employeeId, setEmployeeId] = useState(null);
+  const [employeeId, setEmployeeId] = useState(resumeEmployee?.employee_id ?? null);
   const [answers, setAnswers] = useState({});
 
   const [answersSubmitting, setAnswersSubmitting] = useState(false);

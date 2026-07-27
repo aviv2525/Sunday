@@ -8,6 +8,7 @@ export default function DigitalTwinsPage() {
   const [search, setSearch] = useState("");
   const [branchFilter, setBranchFilter] = useState("all");
   const [selected, setSelected] = useState(null);
+  const [lastUpdated, setLastUpdated] = useState(null);
 
   useEffect(() => {
     fetch("/employees")
@@ -15,6 +16,7 @@ export default function DigitalTwinsPage() {
       .then((data) => {
         if (data.error) throw new Error(data.error);
         setEmployees(data.employees ?? []);
+        setLastUpdated(new Date());
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
@@ -40,14 +42,19 @@ export default function DigitalTwinsPage() {
           <h1>Digital Twins</h1>
           <p>Live, evidence-weighted employee profiles -- read straight from DynamoDB, updated incrementally after every completed week.</p>
         </div>
-        <div className="page-header-stats">
-          <div className="page-header-stat">
-            <span className="page-header-stat-value">{employees.length}</span>
-            <span className="page-header-stat-label">Active twins</span>
-          </div>
-          <div className="page-header-stat">
-            <span className="page-header-stat-value tone-low-text">{lowConfidenceCount}</span>
-            <span className="page-header-stat-label">Low confidence</span>
+        <div className="page-header-stats-wrap">
+          {lastUpdated && (
+            <span className="page-header-updated">Last update: {lastUpdated.toLocaleTimeString()}</span>
+          )}
+          <div className="page-header-stats">
+            <div className="page-header-stat">
+              <span className="page-header-stat-value">{employees.length}</span>
+              <span className="page-header-stat-label">Active twins</span>
+            </div>
+            <div className="page-header-stat">
+              <span className="page-header-stat-value tone-low-text">{lowConfidenceCount}</span>
+              <span className="page-header-stat-label">Low confidence</span>
+            </div>
           </div>
         </div>
       </div>

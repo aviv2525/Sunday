@@ -6,7 +6,6 @@ import ChemistryPage from "./components/ChemistryPage";
 import WeeklyPlanningPage from "./components/WeeklyPlanningPage";
 import OverviewDashboard from "./components/OverviewDashboard";
 import EmployeeSection from "./components/EmployeeSection";
-import ShiftSubmissionsModal from "./components/ShiftSubmissionsModal";
 import ShiftSimulationModal from "./components/ShiftSimulationModal";
 import CloudSync from "./components/CloudSync";
 import AutomationCenter from "./components/AutomationCenter";
@@ -40,7 +39,6 @@ const NAV_ITEMS = [
   { key: "chemistry", label: "Employee Chemistry", icon: "◈" },
   { key: "planning", label: "Weekly Planning", icon: "▤" },
   { key: "simulations", label: "Simulations", icon: "⟳" },
-  { key: "shiftSubmissions", label: "Data Imports", icon: "▦" },
   { key: "infrastructure", label: "System Monitoring", icon: "▣" },
   { key: "cloudSync", label: "Cloud Sync", icon: "☁" },
   { key: "automation", label: "Automation", icon: "⚙" },
@@ -118,7 +116,6 @@ function SidebarUpload({ onUploaded }) {
 export default function App() {
   const [activePage, setActivePage] = useState("assistant");
   const [employeeOpen, setEmployeeOpen] = useState(false);
-  const [shiftSubmissionsOpen, setShiftSubmissionsOpen] = useState(false);
   const [cloudSyncOpen, setCloudSyncOpen] = useState(false);
   const [automationOpen, setAutomationOpen] = useState(false);
   const [infrastructureOpen, setInfrastructureOpen] = useState(false);
@@ -152,7 +149,6 @@ export default function App() {
     workforce: () => setActivePage("workforce"),
     simulations: () => { setSimulationTarget(null); setSimulationOpen(true); },
     employees: () => setEmployeeOpen(true),
-    shiftSubmissions: () => setShiftSubmissionsOpen(true),
     cloudSync: () => setCloudSyncOpen(true),
     automation: () => setAutomationOpen(true),
     infrastructure: () => setInfrastructureOpen(true),
@@ -163,7 +159,6 @@ export default function App() {
   return (
     <div className="app-shell">
       {employeeOpen && <EmployeeSection onClose={() => setEmployeeOpen(false)} onEmployeeAdded={() => {}} />}
-      {shiftSubmissionsOpen && <ShiftSubmissionsModal onClose={() => setShiftSubmissionsOpen(false)} />}
       {cloudSyncOpen && <CloudSync onClose={() => setCloudSyncOpen(false)} />}
       {automationOpen && <AutomationCenter onClose={() => setAutomationOpen(false)} />}
       {infrastructureOpen && <InfrastructureStatus onClose={() => setInfrastructureOpen(false)} />}
@@ -236,7 +231,6 @@ export default function App() {
           {activePage === "workforce" && (
             <div className="page-shell">
               <OverviewDashboard
-                onOpenShiftSubmissions={() => setShiftSubmissionsOpen(true)}
                 onOpenWeeklySchedules={() => setActivePage("planning")}
                 onOpenSimulation={() => setSimulationOpen(true)}
                 onOpenDigitalTwinCenter={() => setActivePage("digitalTwins")}

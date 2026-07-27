@@ -9,6 +9,7 @@ export default function EmployeeSection({ onClose, onEmployeeAdded }) {
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(false);
   const [wizardOpen, setWizardOpen] = useState(false);
+  const [resumeEmployee, setResumeEmployee] = useState(null);
   const [deletingId, setDeletingId] = useState(null);
   const [notice, setNotice] = useState(null);
 
@@ -62,9 +63,16 @@ export default function EmployeeSection({ onClose, onEmployeeAdded }) {
 
   const handleOnboardingComplete = () => {
     setWizardOpen(false);
+    setResumeEmployee(null);
     setNotice({ ok: true, message: "Employee onboarded successfully." });
     fetchEmployees();
     onEmployeeAdded?.();
+  };
+
+  const handleResumeOnboarding = (emp) => {
+    setResumeEmployee(emp);
+    setWizardOpen(true);
+    setNotice(null);
   };
 
   return (
@@ -107,7 +115,7 @@ export default function EmployeeSection({ onClose, onEmployeeAdded }) {
                 )}
                 <button
                   className="primary-btn"
-                  onClick={() => { setWizardOpen((o) => !o); setNotice(null); }}
+                  onClick={() => { setWizardOpen((o) => !o); setResumeEmployee(null); setNotice(null); }}
                   style={{ marginTop: 0, padding: "8px 18px", fontSize: 13 }}
                 >
                   {wizardOpen ? "✕ Cancel" : "+ Add Employee"}
@@ -124,7 +132,8 @@ export default function EmployeeSection({ onClose, onEmployeeAdded }) {
 
             {wizardOpen ? (
               <OnboardingWizard
-                onCancel={() => setWizardOpen(false)}
+                resumeEmployee={resumeEmployee}
+                onCancel={() => { setWizardOpen(false); setResumeEmployee(null); }}
                 onComplete={handleOnboardingComplete}
               />
             ) : loading ? (
@@ -177,6 +186,15 @@ export default function EmployeeSection({ onClose, onEmployeeAdded }) {
                           </span>
                         </td>
                         <td>
+                          {emp.status === "pending" && (
+                            <button
+                              className="resume-btn"
+                              onClick={() => handleResumeOnboarding(emp)}
+                              title="Complete the onboarding questionnaire to generate this employee's Digital Twin"
+                            >
+                              Resume Onboarding
+                            </button>
+                          )}
                           <button
                             className="delete-btn"
                             onClick={() => handleDelete(emp.employee_id, emp.full_name)}

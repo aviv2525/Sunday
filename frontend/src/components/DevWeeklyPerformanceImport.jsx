@@ -128,10 +128,7 @@ export default function DevWeeklyPerformanceImport() {
     <div className="dev-import-card">
       <div className="dev-import-header">
         <div>
-          <div className="dev-import-title-row">
-            <h3>Development: Weekly Performance Import</h3>
-            <span className="dev-only-badge">DEV ONLY</span>
-          </div>
+          <h3>Weekly Performance Import</h3>
           <p>Manually upload a completed weekly performance CSV to update Employee Digital Twins.</p>
         </div>
       </div>

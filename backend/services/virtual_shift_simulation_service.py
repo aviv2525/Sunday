@@ -375,8 +375,15 @@ def _avg(values):
     return sum(values) / len(values) if values else 0.0
 
 
-def _compute_shift_metrics(shift, twins_by_id, chemistry_lookup, staffing_config):
-    required = staffing_config.get(str(shift["branch_id"]), {}).get(shift["shift_type"], 3)
+def _compute_shift_metrics(shift, twins_by_id, chemistry_lookup):
+    # Weekday-aware -- a branch can require a different headcount per day,
+    # or have no shift at all for a given day/shift_type (e.g. closed).
+    # An uploaded/hand-edited schedule can still include a shift on a day
+    # the branch is closed; that's treated as requiring 0 (nothing to
+    # cover), not fabricated as understaffed.
+    required = weekly_scheduling_service._required_count_for(
+        shift["branch_id"], shift["day_of_week"], shift["shift_type"],
+    ) or 0
 
     members = []
     for a in shift["assignments"]:
@@ -464,7 +471,6 @@ def _finalize_simulation(shifts, employee_repo, digital_twin_repo):
     }
 
     constraints = weekly_scheduling_service._load_scheduling_constraints()
-    staffing_config = weekly_scheduling_service._load_staffing_config()["default_required_employee_count"]
     branch_cities = branch_service.get_branch_city_map()
 
     chemistry_cache = {}
@@ -487,7 +493,7 @@ def _finalize_simulation(shifts, employee_repo, digital_twin_repo):
     predicted_weekly_sales_ils = 0.0
     for shift in shifts:
         chem_key = (branch_cities.get(shift["branch_id"], ""), shift["day_of_week"])
-        metrics = _compute_shift_metrics(shift, twins_by_id, chemistry_cache[chem_key], staffing_config)
+        metrics = _compute_shift_metrics(shift, twins_by_id, chemistry_cache[chem_key])
 
         stats = branch_stats_cache[(shift["branch_id"], shift["shift_type"])]
         avg_hours = _avg([a["hours_worked"] for a in shift["assignments"]])

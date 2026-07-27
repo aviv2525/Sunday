@@ -156,10 +156,24 @@ def test_both_parts_valid_month_date_defaults_to_month_first(
     assert stored[0]["date"] == f"{future_year}-07-09"
 
 
-def test_slash_date_with_invalid_month_rejected(seeded, weekly_shift_submission_repo, shift_submission_batch_repo):
-    # "21/7/YYYY" -- 21 can't be a month either; D/M/YYYY isn't supported.
+def test_unambiguous_day_first_slash_date_accepted(seeded, weekly_shift_submission_repo, shift_submission_batch_repo):
+    # "21/7/YYYY" -- 21 can't be a month, but IS a valid day, so this is
+    # unambiguously D/M/YYYY (July 21st), not rejected.
     future_year = date.today().year + 1
     file_bytes = _csv_bytes([_row(9101, date_str=f"21/7/{future_year}")])
+    batch = _upload(seeded, file_bytes, weekly_shift_submission_repo, shift_submission_batch_repo)
+    assert batch["rows_valid"] == 1
+    assert batch["rows_invalid"] == 0
+    stored = weekly_shift_submission_repo.list_all()
+    assert stored[0]["date"] == f"{future_year}-07-21"
+
+
+def test_both_parts_invalid_as_month_slash_date_rejected(
+    seeded, weekly_shift_submission_repo, shift_submission_batch_repo,
+):
+    # "21/25/YYYY" -- neither 21 nor 25 can be a month; genuinely invalid.
+    future_year = date.today().year + 1
+    file_bytes = _csv_bytes([_row(9101, date_str=f"21/25/{future_year}")])
     batch = _upload(seeded, file_bytes, weekly_shift_submission_repo, shift_submission_batch_repo)
     assert batch["rows_valid"] == 0
     assert batch["rows_invalid"] == 1
@@ -293,3 +307,30 @@ def test_list_batches_includes_branch_breakdown_and_request_count(
     assert listed["request_count"] == 3
     breakdown = {b["branch_id"]: b["employee_count"] for b in listed["branch_breakdown"]}
     assert breakdown == {1: 2, 2: 1}
+
+
+# ---------------------------------------------------------------------------
+# Cross-batch storage (regression: an older batch must never block a newer
+# one from storing its own answer for the same employee/date/shift)
+# ---------------------------------------------------------------------------
+
+def test_same_slot_in_a_later_batch_is_stored_not_silently_dropped(
+    seeded, weekly_shift_submission_repo, shift_submission_batch_repo,
+):
+    first_file = _csv_bytes([_row(9101)])
+    first_batch = _upload(seeded, first_file, weekly_shift_submission_repo, shift_submission_batch_repo)
+    assert first_batch["stored_count"] == 1
+
+    # Different file (different bytes -> different batch), but employee
+    # 9101's row is for the exact same date+shift as the first upload.
+    second_file = _csv_bytes([_row(9101), _row(9102)])
+    second_batch = _upload(seeded, second_file, weekly_shift_submission_repo, shift_submission_batch_repo)
+
+    assert second_batch["stored_count"] == 2
+    assert second_batch["duplicates_already_stored"] == 0
+
+    rows_for_9101_in_second_batch = [
+        r for r in weekly_shift_submission_repo.get_for_employee(9101)
+        if r["batch_id"] == second_batch["batch_id"]
+    ]
+    assert len(rows_for_9101_in_second_batch) == 1
