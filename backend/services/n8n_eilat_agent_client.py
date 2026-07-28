@@ -35,6 +35,16 @@ logger = logging.getLogger("agent.branch_agent")
 
 VALID_BRANCH_AGENTS = ("eilat", "jerusalem", "beersheva")
 
+# Display label for the frontend's "via <mode> (<model>)" meta line (see
+# AgentChat.jsx) -- purely cosmetic, not read from n8n at runtime. All three
+# branches currently share the same underlying model; update here if that
+# changes per-branch.
+BRANCH_AGENT_MODEL_LABEL = "google gemini 3.5 flash lite"
+
+
+def model_label(agent):
+    return f"{agent} Agent - {BRANCH_AGENT_MODEL_LABEL}"
+
 
 def _extract_answer(data):
     """n8n's "Respond to Webhook" node commonly wraps a single result in a

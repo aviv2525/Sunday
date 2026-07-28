@@ -30,24 +30,25 @@ const BRANCH_DEMO_QUESTIONS = [
     agent: "eilat",
     label: "Eilat",
     questions: [
-      "According to the latest Eilat shift report, what was the biggest operational incident during the evening shift?",
-      "Based on the latest Eilat Digital Twin report, which employee demonstrated the strongest leadership and why?",
+      "Summarize the latest Eilat shift report.",
+      "What are the main insights from the latest Eilat Digital Twin report?",
+      "What happened during the latest Eilat shift, and what should the branch manager pay attention to?"
     ],
   },
   {
     agent: "jerusalem",
     label: "Jerusalem",
     questions: [
-      "Summarize the latest Jerusalem shift report and highlight the team's biggest achievement.",
-      "According to the latest Jerusalem Digital Twin report, which employee has the highest promotion potential?",
+      "What are the key takeaways from the latest Jerusalem shift report?",
+      "Summarize the latest Jerusalem Digital Twin report.",
     ],
   },
   {
     agent: "beersheva",
     label: "Beer Sheva",
     questions: [
-      "According to the latest Beer Sheva shift report, what operational problems occurred during the shift?",
-      "Based on the latest Beer Sheva Digital Twin report, which employees require coaching and what should they improve?",
+      "What are the main recommendations from the latest Beer Sheva Digital Twin report?",
+      "Summarize the latest Beer Sheva shift report.",
     ],
   },
 ];

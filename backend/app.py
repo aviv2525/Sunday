@@ -819,7 +819,7 @@ def ai_agent_eilat_route():
 
     return jsonify({
         "answer": result["answer"],
-        "model": "eilat-agent",
+        "model": n8n_eilat_agent_client.model_label("eilat"),
         "mode": "n8n",
         "session_id": body.get("session_id"),
     })
@@ -860,7 +860,7 @@ def ai_agent_branch_route():
 
     return jsonify({
         "answer": result["answer"],
-        "model": f"{agent}-agent",
+        "model": n8n_eilat_agent_client.model_label(agent),
         "mode": "n8n",
         "session_id": body.get("session_id"),
     })
