@@ -10,6 +10,63 @@ const MARKDOWN_COMPONENTS = {
 
 const SESSION_STORAGE_KEY = "sunday_agent_session_id";
 
+// Explicit, non-routed assistant selector -- no automatic routing/intent
+// classification exists. "general" keeps going through the normal
+// /ai-agent/chat flow below, unchanged; the three branch agents call
+// POST /ai-agent/branch instead (see backend app.py). agent: null means
+// "general" -- kept null rather than the string "general" so it's never
+// mistaken for a branch value when building the n8n "@<agent>" prefix.
+const ASSISTANT_OPTIONS = [
+  { agent: null, label: "General AI — GPT-OSS 120B" },
+  { agent: "eilat", label: "Eilat Branch Agent" },
+  { agent: "jerusalem", label: "Jerusalem Branch Agent" },
+  { agent: "beersheva", label: "Beer Sheva Branch Agent" },
+];
+
+// Quick-demo shortcuts shown in the right sidebar -- one click both selects
+// the matching branch agent and sends the question, for fast live demos.
+const BRANCH_DEMO_QUESTIONS = [
+  {
+    agent: "eilat",
+    label: "Eilat",
+    questions: [
+      "According to the latest Eilat shift report, what was the biggest operational incident during the evening shift?",
+      "Based on the latest Eilat Digital Twin report, which employee demonstrated the strongest leadership and why?",
+    ],
+  },
+  {
+    agent: "jerusalem",
+    label: "Jerusalem",
+    questions: [
+      "Summarize the latest Jerusalem shift report and highlight the team's biggest achievement.",
+      "According to the latest Jerusalem Digital Twin report, which employee has the highest promotion potential?",
+    ],
+  },
+  {
+    agent: "beersheva",
+    label: "Beer Sheva",
+    questions: [
+      "According to the latest Beer Sheva shift report, what operational problems occurred during the shift?",
+      "Based on the latest Beer Sheva Digital Twin report, which employees require coaching and what should they improve?",
+    ],
+  },
+];
+
+// /ai-agent/chat reaches Flask via a relative fetch because vite.config.js
+// proxies "/ai-agent" to the backend during `npm run dev`. Branch-agent calls
+// go straight to the Flask backend instead, bypassing that proxy, in dev
+// only -- VITE_BACKEND_BASE_URL overrides the default for non-default local
+// setups (same convention as VITE_ENABLE_DEV_IMPORT). In production the
+// built frontend is served by Flask itself (see Dockerfile), so both
+// requests are already same-origin there -- stays relative, unchanged.
+// IMPORTANT: default is 127.0.0.1, not localhost -- on this dev machine
+// "localhost" resolves to ::1 first, which wslrelay owns but doesn't proxy
+// to the Docker backend, producing a silent ERR_EMPTY_RESPONSE. 127.0.0.1
+// forces IPv4, which Docker Desktop's port publishing actually answers.
+const BACKEND_BASE_URL = import.meta.env.DEV
+  ? (import.meta.env.VITE_BACKEND_BASE_URL || "http://127.0.0.1:5000")
+  : "";
+
 // Every one of these was individually run against the live agent (real
 // Ollama Cloud + real DynamoDB data) and verified to return a grounded,
 // non-generic answer -- see docs/ (final report) for the full pass/fail
@@ -23,7 +80,6 @@ const SUGGESTED_PROMPTS = [
   { icon: "◐", text: "Tell me about employee 101" },
   { icon: "⇄", text: "Compare employee 101 and employee 104" },
   { icon: "☾", text: "Which employees prefer the evening shift?" },
-  { icon: "▲", text: "Which employees have low confidence Digital Twins?" },
   { icon: "◈", text: "Show me the best employee pairs by chemistry" },
   { icon: "⚠", text: "What are the workforce risks for this week?" },
 ];
@@ -35,6 +91,15 @@ const MORE_SUGGESTIONS = [
   "Which shift managers have the highest sales readiness?",
   "What are the main workforce risks next week?",
   "What is the branch summary for Tel Aviv?",
+  "Who is a good fit to be branch manager in Eilat?",
+];
+
+// Temporary: every suggestion (both the original icon cards and the
+// sidebar rotation list) shown in one place for review, so it's easy to
+// see the full set and decide what to keep/cut/replace.
+const ALL_SUGGESTIONS = [
+  ...SUGGESTED_PROMPTS,
+  ...MORE_SUGGESTIONS.map((text) => ({ icon: "◇", text })),
 ];
 
 const EXPLORE_CARDS = [
@@ -65,10 +130,6 @@ function getSessionId() {
     sessionStorage.setItem(SESSION_STORAGE_KEY, id);
   }
   return id;
-}
-
-function shuffled(arr) {
-  return [...arr].sort(() => Math.random() - 0.5);
 }
 
 function AmbientActivity() {
@@ -172,7 +233,7 @@ export default function AgentChat({ branchId, selectedWeek, onNavigate }) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [lastActivity, setLastActivity] = useState([]);
-  const [suggestions, setSuggestions] = useState(() => shuffled(MORE_SUGGESTIONS).slice(0, 4));
+  const [selectedAgent, setSelectedAgent] = useState(null); // null = General AI
   const sessionIdRef = useRef(getSessionId());
   const scrollRef = useRef(null);
   const textareaRef = useRef(null);
@@ -181,22 +242,29 @@ export default function AgentChat({ branchId, selectedWeek, onNavigate }) {
     if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
   }, [messages, loading]);
 
-  async function handleSend(question) {
+  async function sendMessage(question, agentOverride) {
     const trimmed = (question ?? input).trim();
     if (!trimmed || loading) return;
+
+    // agentOverride lets a demo-question click select its branch and send in
+    // the same action, without waiting on the setSelectedAgent re-render --
+    // selectedAgent alone would still hold the previous value at this point.
+    const agent = agentOverride !== undefined ? agentOverride : selectedAgent;
+    const agentLabel = ASSISTANT_OPTIONS.find((o) => o.agent === agent)?.label ?? "assistant";
 
     setMessages((prev) => [...prev, { role: "user", content: trimmed }]);
     setInput("");
     setLoading(true);
 
     try {
-      const res = await fetch("/ai-agent/chat", {
+      const url = agent ? `${BACKEND_BASE_URL}/ai-agent/branch` : "/ai-agent/chat";
+      const body = agent
+        ? { agent, question: trimmed, session_id: sessionIdRef.current, branch_id: branchId ?? null, selected_week: selectedWeek ?? null }
+        : { question: trimmed, session_id: sessionIdRef.current, branch_id: branchId ?? null, selected_week: selectedWeek ?? null };
+      const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          question: trimmed, session_id: sessionIdRef.current,
-          branch_id: branchId ?? null, selected_week: selectedWeek ?? null,
-        }),
+        body: JSON.stringify(body),
       });
       const data = await res.json();
       if (data.error) {
@@ -211,10 +279,19 @@ export default function AgentChat({ branchId, selectedWeek, onNavigate }) {
         setLastActivity(data.tool_calls_made ?? []);
       }
     } catch {
-      setMessages((prev) => [...prev, { role: "assistant", isError: true, content: "Could not reach the Sunday backend." }]);
+      setMessages((prev) => [...prev, { role: "assistant", isError: true, content: agent ? `Could not reach the ${agentLabel}.` : "Could not reach the Sunday backend." }]);
     } finally {
       setLoading(false);
     }
+  }
+
+  function handleSend(question) {
+    return sendMessage(question);
+  }
+
+  function handleDemoQuestion(agent, question) {
+    setSelectedAgent(agent);
+    return sendMessage(question, agent);
   }
 
   function handleKeyDown(e) {
@@ -238,7 +315,7 @@ export default function AgentChat({ branchId, selectedWeek, onNavigate }) {
         </div>
 
         <div className="agent-suggestions">
-          {SUGGESTED_PROMPTS.map((p) => (
+          {ALL_SUGGESTIONS.map((p) => (
             <button key={p.text} onClick={() => handleSend(p.text)}>
               <span className="agent-suggestion-icon">{p.icon}</span>
               {p.text}
@@ -247,6 +324,19 @@ export default function AgentChat({ branchId, selectedWeek, onNavigate }) {
         </div>
 
         <div className="agent-chat-panel">
+          <div className="agent-selector-row">
+            <label htmlFor="agent-selector" className="agent-selector-label">Assistant</label>
+            <select
+              id="agent-selector"
+              value={selectedAgent ?? ""}
+              onChange={(e) => setSelectedAgent(e.target.value || null)}
+              disabled={loading}
+            >
+              {ASSISTANT_OPTIONS.map((opt) => (
+                <option key={opt.label} value={opt.agent ?? ""}>{opt.label}</option>
+              ))}
+            </select>
+          </div>
           <div className="ai-chat-scroll agent-chat-scroll" ref={scrollRef}>
             {messages.length === 0 ? (
               <div className="agent-empty-state">
@@ -321,6 +411,26 @@ export default function AgentChat({ branchId, selectedWeek, onNavigate }) {
 
       <aside className="agent-right-col">
         <div className="agent-side-card">
+          <h4>Branch Demo Questions</h4>
+          {BRANCH_DEMO_QUESTIONS.map((branch) => (
+            <div key={branch.agent} className="branch-demo-group">
+              <p className="branch-demo-group-label">{branch.label}</p>
+              {branch.questions.map((q) => (
+                <button
+                  key={q}
+                  type="button"
+                  className="branch-demo-question-btn"
+                  onClick={() => handleDemoQuestion(branch.agent, q)}
+                  disabled={loading}
+                >
+                  {q}
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <div className="agent-side-card">
           <h4>Context</h4>
           <div className="agent-context-row"><span>Branch</span><strong>{branchId ? `#${branchId}` : "All branches"}</strong></div>
           <div className="agent-context-row"><span>Week</span><strong>{selectedWeek ?? "Current"}</strong></div>
@@ -343,17 +453,6 @@ export default function AgentChat({ branchId, selectedWeek, onNavigate }) {
           )}
         </div>
 
-        <div className="agent-side-card">
-          <h4>Suggested Questions</h4>
-          <div className="agent-side-suggestions">
-            {suggestions.map((s) => (
-              <button key={s} onClick={() => handleSend(s)}>{s}</button>
-            ))}
-          </div>
-          <button type="button" className="secondary-btn" style={{ width: "100%", marginTop: 10 }} onClick={() => setSuggestions(shuffled(MORE_SUGGESTIONS).slice(0, 4))}>
-            ⟳ Refresh Suggestions
-          </button>
-        </div>
       </aside>
     </div>
   );

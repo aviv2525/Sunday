@@ -38,6 +38,7 @@ from services import infrastructure_status_service as infrastructure_status
 from services import cloud_sync_service as cloud_sync
 from services import ai_assistant_service
 from services import ai_context_builder
+from services import n8n_eilat_agent_client
 from agent import service as agent_service
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -773,6 +774,96 @@ def ai_agent_chat_route():
         return jsonify(result)
     except Exception as e:
         return jsonify({"error": f"AI Agent request failed: {e}"}), 503
+
+
+branch_agent_logger = logging.getLogger("agent.branch_router")
+
+# User-facing text for ANY branch-agent failure (n8n unreachable, workflow
+# error, disabled/unconfigured, timeout, bad response shape, etc.) -- the
+# real reason is always logged server-side (see below) for debugging, but
+# users see this friendly, non-technical message instead of a raw error like
+# "HTTP 500: {\"message\":\"Error in workflow\"}".
+BRANCH_AGENT_ERROR_MESSAGE = (
+    "The service is receiving too many requests right now. Sorry -- looks "
+    "like we're out of tokens. We can continue using the local model instead."
+)
+
+
+@app.route("/ai-agent/eilat", methods=["POST"])
+def ai_agent_eilat_route():
+    """Legacy, Eilat-only entry point -- kept working for backward
+    compatibility. New frontend code should prefer POST /ai-agent/branch
+    with {"agent": "eilat", ...} below; this route is a fixed-agent shortcut
+    over the same shared n8n client. Entirely separate from /ai-agent/chat
+    above: no automatic routing/intent classification decides this, and the
+    LangGraph agent's own behavior is unchanged.
+    See services/n8n_eilat_agent_client.py.
+    """
+    body = request.get_json(silent=True) or {}
+    question = body.get("question", "")
+    if not question or not str(question).strip():
+        return jsonify({"error": "question is required"}), 400
+
+    branch_agent_logger.info("agent selected=eilat route=/ai-agent/eilat (legacy)")
+
+    result = n8n_eilat_agent_client.ask(
+        agent="eilat",
+        question=question,
+        session_id=body.get("session_id"),
+        branch_id=body.get("branch_id"),
+        selected_week=body.get("selected_week"),
+    )
+    if not result.get("ok"):
+        branch_agent_logger.warning("agent=eilat route=/ai-agent/eilat (legacy) failed: %s", result.get("reason"))
+        return jsonify({"error": BRANCH_AGENT_ERROR_MESSAGE}), 503
+
+    return jsonify({
+        "answer": result["answer"],
+        "model": "eilat-agent",
+        "mode": "n8n",
+        "session_id": body.get("session_id"),
+    })
+
+
+@app.route("/ai-agent/branch", methods=["POST"])
+def ai_agent_branch_route():
+    """Generic branch-specialist entry point backing the frontend's assistant
+    selector: POST {"agent": "eilat"|"jerusalem"|"beersheva", "question": ...}.
+    Converts to the "@<agent> <question>" format n8n's shared agent-router
+    webhook expects and reuses the same client as the legacy /ai-agent/eilat
+    route above (kept for backward compatibility). Entirely separate from
+    /ai-agent/chat: no automatic routing/intent classification decides this,
+    and the LangGraph agent's own behavior is unchanged.
+    See services/n8n_eilat_agent_client.py.
+    """
+    body = request.get_json(silent=True) or {}
+    agent = str(body.get("agent", "")).strip().lower()
+    question = body.get("question", "")
+
+    if agent not in n8n_eilat_agent_client.VALID_BRANCH_AGENTS:
+        return jsonify({"error": f"agent must be one of {list(n8n_eilat_agent_client.VALID_BRANCH_AGENTS)}"}), 400
+    if not question or not str(question).strip():
+        return jsonify({"error": "question is required"}), 400
+
+    branch_agent_logger.info("agent selected=%s route=/ai-agent/branch", agent)
+
+    result = n8n_eilat_agent_client.ask(
+        agent=agent,
+        question=question,
+        session_id=body.get("session_id"),
+        branch_id=body.get("branch_id"),
+        selected_week=body.get("selected_week"),
+    )
+    if not result.get("ok"):
+        branch_agent_logger.warning("agent=%s route=/ai-agent/branch failed: %s", agent, result.get("reason"))
+        return jsonify({"error": BRANCH_AGENT_ERROR_MESSAGE}), 503
+
+    return jsonify({
+        "answer": result["answer"],
+        "model": f"{agent}-agent",
+        "mode": "n8n",
+        "session_id": body.get("session_id"),
+    })
 
 
 @app.route("/dashboard/workforce-intelligence", methods=["GET"])

@@ -248,41 +248,60 @@ nav a.nav-active {
   font-weight: 600;
 }
 
-.topbar-week {
+.topbar-spacer { flex: 1; }
+
+.topbar-model-field {
+  position: relative;
+}
+
+.topbar-model-row {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.topbar-week-btn {
+.topbar-model-arrow {
   border: 1px solid var(--border);
   background: var(--surface);
-  color: var(--text);
+  color: var(--muted);
   border-radius: var(--radius-sm);
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   display: grid;
   place-items: center;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 11px;
 }
 
-.topbar-week-btn:hover { background: var(--surface-2); }
+.topbar-model-arrow:hover { background: var(--surface-2); color: var(--text); }
 
-.topbar-today-btn {
+.topbar-model-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 140px;
+  background: var(--card);
   border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
   border-radius: var(--radius-sm);
-  padding: 7px 14px;
+  box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.15));
+  padding: 4px;
+  z-index: 20;
+}
+
+.topbar-model-menu-item {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 10px;
   font-size: 13px;
   font-weight: 600;
+  color: var(--accent);
   cursor: pointer;
 }
 
-.topbar-today-btn:hover { background: var(--surface-2); }
-
-.topbar-spacer { flex: 1; }
+.topbar-model-menu-item:hover { background: var(--accent-soft); }
 
 .topbar-status-pill {
   display: flex;
@@ -4104,6 +4123,29 @@ html.dark .dev-only-badge {
   white-space: nowrap;
 }
 
+.agent-selector-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.agent-selector-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.agent-selector-row select {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
 /* ── AI Assistant page: 2-column layout (chat + right context panel) ── */
 .agent-page {
   display: grid;
@@ -4327,6 +4369,53 @@ html.dark .dev-only-badge {
   padding: 7px 0;
   border-bottom: 1px solid var(--border);
   font-size: 12px;
+}
+
+.branch-demo-group {
+  margin-bottom: 14px;
+}
+
+.branch-demo-group:last-child {
+  margin-bottom: 0;
+}
+
+.branch-demo-group-label {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.branch-demo-question-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  margin-bottom: 6px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.branch-demo-question-btn:last-child {
+  margin-bottom: 0;
+}
+
+.branch-demo-question-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.branch-demo-question-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .agent-context-row:last-child { border-bottom: none; }

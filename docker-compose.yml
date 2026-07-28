@@ -26,6 +26,12 @@ services:
     environment:
       DYNAMODB_ENDPOINT_URL: "http://dynamodb-local:8000"
       MIGRATION_DATA_DIR: "/app/data"
+      # .env's OLLAMA_BASE_URL=http://localhost:11434 is correct for running
+      # app.py natively on the host, but inside this container "localhost"
+      # is the container's own loopback, not the Windows host running
+      # Ollama. host.docker.internal is Docker Desktop's built-in DNS name
+      # for the host machine (Windows/Mac; no extra_hosts needed).
+      OLLAMA_BASE_URL: "http://host.docker.internal:11434"
     depends_on:
       dynamodb-local:
         condition: service_healthy

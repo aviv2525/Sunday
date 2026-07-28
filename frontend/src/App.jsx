@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import TopBar, { startOfWeek } from "./components/TopBar";
+import TopBar from "./components/TopBar";
 import AgentChat from "./components/AgentChat";
 import DigitalTwinsPage from "./components/DigitalTwinsPage";
 import ChemistryPage from "./components/ChemistryPage";
@@ -125,11 +125,6 @@ export default function App() {
     () => localStorage.getItem("darkMode") === "true"
   );
 
-  // Shared context: which branch/week the AI Agent and planning pages are
-  // currently scoped to -- surfaced in the top bar, matching the approved
-  // reference design.
-  const [branchId, setBranchId] = useState(null);
-  const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
   const [agentStatus, setAgentStatus] = useState(null);
 
   useEffect(() => {
@@ -153,8 +148,6 @@ export default function App() {
     automation: () => setAutomationOpen(true),
     infrastructure: () => setInfrastructureOpen(true),
   };
-
-  const weekStartIso = weekStart.toISOString().slice(0, 10);
 
   return (
     <div className="app-shell">
@@ -211,17 +204,11 @@ export default function App() {
       </aside>
 
       <main className="main-content">
-        <TopBar
-          branchId={branchId}
-          onBranchChange={setBranchId}
-          weekStart={weekStart}
-          onWeekChange={setWeekStart}
-          agentStatus={agentStatus}
-        />
+        <TopBar agentStatus={agentStatus} />
 
         <div className="main-content-body">
           {activePage === "assistant" && (
-            <AgentChat branchId={branchId} selectedWeek={weekStartIso} onNavigate={(key) => setActivePage(key)} />
+            <AgentChat onNavigate={(key) => setActivePage(key)} />
           )}
           {activePage === "digitalTwins" && <DigitalTwinsPage />}
           {activePage === "chemistry" && <ChemistryPage />}
