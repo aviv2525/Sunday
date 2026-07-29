@@ -1,9 +1,14 @@
+import AvatarIllustration, { EMPLOYEE_AVATAR_PRESETS } from "./AvatarIllustration";
+
 const ROLE_LABELS = { shift_manager: "Shift Manager", employee: "Employee" };
 
-function initials(fullName) {
-  if (!fullName) return "?";
-  const parts = fullName.trim().split(/\s+/);
-  return parts.slice(0, 2).map((p) => p[0]?.toUpperCase() ?? "").join("");
+function PersonIcon() {
+  return (
+    <svg className="employee-card-avatar-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="8" r="4.5" fill="currentColor" />
+      <path d="M3.5 21c0-4.7 3.8-7.5 8.5-7.5s8.5 2.8 8.5 7.5" fill="currentColor" />
+    </svg>
+  );
 }
 
 function scoreTone(score) {
@@ -60,7 +65,13 @@ export default function EmployeeCard({ employee, onClick, selected }) {
       onClick={() => onClick?.(employee)}
     >
       <div className="employee-card-top">
-        <div className="employee-card-avatar">{initials(employee.full_name)}</div>
+        <div className="employee-card-avatar">
+          {EMPLOYEE_AVATAR_PRESETS[employee.employee_id] ? (
+            <AvatarIllustration {...EMPLOYEE_AVATAR_PRESETS[employee.employee_id]} />
+          ) : (
+            <PersonIcon />
+          )}
+        </div>
         <div className="employee-card-identity">
           <span className="employee-card-name">{employee.full_name}</span>
           <span className={`employee-card-role role-${employee.role}`}>

@@ -12,6 +12,24 @@ import AutomationCenter from "./components/AutomationCenter";
 import InfrastructureStatus from "./components/InfrastructureStatus";
 import "./App.css";
 
+function SunLogoIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <circle cx="22" cy="22" r="9" fill="white" />
+      <g stroke="white" strokeWidth="3" strokeLinecap="round">
+        <line x1="22" y1="4" x2="22" y2="9" />
+        <line x1="22" y1="35" x2="22" y2="40" />
+        <line x1="4" y1="22" x2="9" y2="22" />
+        <line x1="35" y1="22" x2="40" y2="22" />
+        <line x1="9.4" y1="9.4" x2="12.8" y2="12.8" />
+        <line x1="31.2" y1="31.2" x2="34.6" y2="34.6" />
+        <line x1="9.4" y1="34.6" x2="12.8" y2="31.2" />
+        <line x1="31.2" y1="12.8" x2="34.6" y2="9.4" />
+      </g>
+    </svg>
+  );
+}
+
 const KNOWN_FIELDS = [
   "branches", "employees", "products", "branch_inventory",
   "shifts", "shift_requests", "sales", "daily_branch_cash",
@@ -165,7 +183,7 @@ export default function App() {
 
       <aside className="sidebar">
         <div className="logo">
-          <span className="logo-icon">S</span>
+          <span className="logo-icon"><SunLogoIcon /></span>
           <div>
             <h2>sunday</h2>
             <p>AI Workforce Planning</p>

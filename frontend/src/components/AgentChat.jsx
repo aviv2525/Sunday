@@ -80,19 +80,11 @@ const BACKEND_BASE_URL = import.meta.env.DEV
 const SUGGESTED_PROMPTS = [
   { icon: "◐", text: "Tell me about employee 101" },
   { icon: "⇄", text: "Compare employee 101 and employee 104" },
-  { icon: "☾", text: "Which employees prefer the evening shift?" },
   { icon: "◈", text: "Show me the best employee pairs by chemistry" },
   { icon: "⚠", text: "What are the workforce risks for this week?" },
 ];
 
 const MORE_SUGGESTIONS = [
-  "Which employees have the highest overall Twin score?",
-  "Who has the lowest reliability score in Tel Aviv?",
-  "Which employees in Jerusalem have a reliability score below 70?",
-  "Which shift managers have the highest sales readiness?",
-  "What are the main workforce risks next week?",
-  "What is the branch summary for Tel Aviv?",
-  "Who is a good fit to be branch manager in Eilat?",
 ];
 
 // Temporary: every suggestion (both the original icon cards and the

@@ -3351,6 +3351,11 @@ html.dark .wizard-review-card {
   font-weight: 800;
   font-size: 15px;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.employee-card-avatar-icon {
+  opacity: 0.9;
 }
 
 .employee-card-identity {
